@@ -1,0 +1,1058 @@
+{
+ "setup": {
+  "common_sr": 4096,
+  "window_s": 1.0,
+  "max_windows_per_recording": 20,
+  "feature_band_hz": [
+   20.0,
+   1600.0
+  ],
+  "model": "HistGradientBoostingClassifier",
+  "params": {
+   "learning_rate": 0.05,
+   "max_iter": 200,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 20,
+   "l2_regularization": 1.0,
+   "class_weight": "balanced",
+   "random_state": 0
+  },
+  "threshold": 0.5,
+  "datasets": {
+   "hongkong": {
+    "windows": 1614,
+    "recordings": 140,
+    "groups": 50,
+    "leak_windows": 784,
+    "noleak_windows": 830
+   },
+   "dongguan": {
+    "windows": 1000,
+    "recordings": 658,
+    "groups": 319,
+    "leak_windows": 500,
+    "noleak_windows": 500
+   },
+   "testbed": {
+    "windows": 2440,
+    "recordings": 122,
+    "groups": 61,
+    "leak_windows": 1920,
+    "noleak_windows": 520
+   }
+  },
+  "grouping": {
+   "hongkong": "hydrophone campaign.sensor id / noise-logger id",
+   "dongguan": "file-name metadata key (material-region-pressure-flow-device)",
+   "testbed": "run (topology+leak type+flow), H1/H2 together"
+  }
+ },
+ "variants": {
+  "v1": {
+   "tried": "HistGradientBoosting on 46 hand features (log relative band energies 20-1600 Hz, centroid, flatness, rolloff, ZCR, kurtosis, 13 MFCC-like cepstra, frame-to-frame stability, log RMS)",
+   "n_features": 46,
+   "within_dataset_cv": {
+    "hongkong": {
+     "folds": 5,
+     "n_groups": 50,
+     "model": {
+      "window": {
+       "n": 1614,
+       "n_leak": 784,
+       "n_noleak": 830,
+       "accuracy": 0.7459727385377943,
+       "catch_rate": 0.6709183673469388,
+       "false_alarm_rate": 0.18313253012048192,
+       "roc_auc": 0.8181306860093435
+      },
+      "recording": {
+       "n": 140,
+       "n_leak": 70,
+       "n_noleak": 70,
+       "accuracy": 0.7642857142857142,
+       "catch_rate": 0.6571428571428571,
+       "false_alarm_rate": 0.12857142857142856,
+       "roc_auc": 0.8438775510204081
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 1614,
+       "n_leak": 784,
+       "n_noleak": 830,
+       "accuracy": 0.4857496902106567,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 140,
+       "n_leak": 70,
+       "n_noleak": 70,
+       "accuracy": 0.5,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "window": {
+       "n": 1614,
+       "n_leak": 784,
+       "n_noleak": 830,
+       "accuracy": 0.45229244114002476,
+       "catch_rate": 0.1913265306122449,
+       "false_alarm_rate": 0.30120481927710846,
+       "roc_auc": 0.44506085566756826
+      },
+      "recording": {
+       "n": 140,
+       "n_leak": 70,
+       "n_noleak": 70,
+       "accuracy": 0.5071428571428571,
+       "catch_rate": 0.21428571428571427,
+       "false_alarm_rate": 0.2,
+       "roc_auc": 0.5071428571428571
+      }
+     }
+    },
+    "dongguan": {
+     "folds": 5,
+     "n_groups": 319,
+     "model": {
+      "window": {
+       "n": 1000,
+       "n_leak": 500,
+       "n_noleak": 500,
+       "accuracy": 0.938,
+       "catch_rate": 0.96,
+       "false_alarm_rate": 0.084,
+       "roc_auc": 0.977272
+      },
+      "recording": {
+       "n": 658,
+       "n_leak": 499,
+       "n_noleak": 159,
+       "accuracy": 0.9513677811550152,
+       "catch_rate": 0.9599198396793587,
+       "false_alarm_rate": 0.07547169811320754,
+       "roc_auc": 0.9795944089436734
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 1000,
+       "n_leak": 500,
+       "n_noleak": 500,
+       "accuracy": 0.5,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 658,
+       "n_leak": 499,
+       "n_noleak": 159,
+       "accuracy": 0.7583586626139818,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "window": {
+       "n": 1000,
+       "n_leak": 500,
+       "n_noleak": 500,
+       "accuracy": 0.498,
+       "catch_rate": 0.6,
+       "false_alarm_rate": 0.604,
+       "roc_auc": 0.498
+      },
+      "recording": {
+       "n": 658,
+       "n_leak": 499,
+       "n_noleak": 159,
+       "accuracy": 0.5455927051671733,
+       "catch_rate": 0.6012024048096193,
+       "false_alarm_rate": 0.6289308176100629,
+       "roc_auc": 0.4861357935997782
+      }
+     }
+    },
+    "testbed": {
+     "folds": 5,
+     "n_groups": 61,
+     "model": {
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.9258196721311476,
+       "catch_rate": 0.9614583333333333,
+       "false_alarm_rate": 0.20576923076923076,
+       "roc_auc": 0.9655288461538462
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.9508196721311475,
+       "catch_rate": 0.9791666666666666,
+       "false_alarm_rate": 0.15384615384615385,
+       "roc_auc": 0.9811698717948718
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
+    }
+   },
+   "cross_dataset_transfer": {
+    "train_dongguan+testbed__test_hongkong": {
+     "model": {
+      "window": {
+       "n": 1614,
+       "n_leak": 784,
+       "n_noleak": 830,
+       "accuracy": 0.49814126394052044,
+       "catch_rate": 0.5778061224489796,
+       "false_alarm_rate": 0.5771084337349398,
+       "roc_auc": 0.49120205311040077
+      },
+      "recording": {
+       "n": 140,
+       "n_leak": 70,
+       "n_noleak": 70,
+       "accuracy": 0.4857142857142857,
+       "catch_rate": 0.5857142857142857,
+       "false_alarm_rate": 0.6142857142857143,
+       "roc_auc": 0.4920408163265306
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 1614,
+       "n_leak": 784,
+       "n_noleak": 830,
+       "accuracy": 0.4857496902106567,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 140,
+       "n_leak": 70,
+       "n_noleak": 70,
+       "accuracy": 0.5,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "class": "leak",
+      "window": {
+       "n": 1614,
+       "n_leak": 784,
+       "n_noleak": 830,
+       "accuracy": 0.4857496902106567,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 140,
+       "n_leak": 70,
+       "n_noleak": 70,
+       "accuracy": 0.5,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
+    },
+    "train_hongkong+testbed__test_dongguan": {
+     "model": {
+      "window": {
+       "n": 1000,
+       "n_leak": 500,
+       "n_noleak": 500,
+       "accuracy": 0.562,
+       "catch_rate": 0.802,
+       "false_alarm_rate": 0.678,
+       "roc_auc": 0.647792
+      },
+      "recording": {
+       "n": 658,
+       "n_leak": 499,
+       "n_noleak": 159,
+       "accuracy": 0.6838905775075987,
+       "catch_rate": 0.8016032064128257,
+       "false_alarm_rate": 0.6855345911949685,
+       "roc_auc": 0.6729811824907677
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 1000,
+       "n_leak": 500,
+       "n_noleak": 500,
+       "accuracy": 0.5,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 658,
+       "n_leak": 499,
+       "n_noleak": 159,
+       "accuracy": 0.7583586626139818,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "class": "leak",
+      "window": {
+       "n": 1000,
+       "n_leak": 500,
+       "n_noleak": 500,
+       "accuracy": 0.5,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 658,
+       "n_leak": 499,
+       "n_noleak": 159,
+       "accuracy": 0.7583586626139818,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
+    },
+    "train_hongkong+dongguan__test_testbed": {
+     "model": {
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.2528688524590164,
+       "catch_rate": 0.11614583333333334,
+       "false_alarm_rate": 0.2423076923076923,
+       "roc_auc": 0.41010516826923077
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.21311475409836064,
+       "catch_rate": 0.041666666666666664,
+       "false_alarm_rate": 0.15384615384615385,
+       "roc_auc": 0.39062500000000006
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "class": "no_leak",
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.21311475409836064,
+       "catch_rate": 0.0,
+       "false_alarm_rate": 0.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.21311475409836064,
+       "catch_rate": 0.0,
+       "false_alarm_rate": 0.0,
+       "roc_auc": 0.5
+      }
+     }
+    }
+   },
+   "pooled_cv": {
+    "folds": 5,
+    "n_groups": 430,
+    "model": {
+     "window": {
+      "n": 5054,
+      "n_leak": 3204,
+      "n_noleak": 1850,
+      "accuracy": 0.8777206173328057,
+      "catch_rate": 0.9126092384519351,
+      "false_alarm_rate": 0.1827027027027027,
+      "roc_auc": 0.938270742652765
+     },
+     "recording": {
+      "n": 920,
+      "n_leak": 665,
+      "n_noleak": 255,
+      "accuracy": 0.9163043478260869,
+      "catch_rate": 0.9443609022556391,
+      "false_alarm_rate": 0.1568627450980392,
+      "roc_auc": 0.9601061477222468
+     }
+    },
+    "always_leak": {
+     "window": {
+      "n": 5054,
+      "n_leak": 3204,
+      "n_noleak": 1850,
+      "accuracy": 0.6339533043134151,
+      "catch_rate": 1.0,
+      "false_alarm_rate": 1.0,
+      "roc_auc": 0.5
+     },
+     "recording": {
+      "n": 920,
+      "n_leak": 665,
+      "n_noleak": 255,
+      "accuracy": 0.7228260869565217,
+      "catch_rate": 1.0,
+      "false_alarm_rate": 1.0,
+      "roc_auc": 0.5
+     }
+    },
+    "majority_class": {
+     "window": {
+      "n": 5054,
+      "n_leak": 3204,
+      "n_noleak": 1850,
+      "accuracy": 0.6339533043134151,
+      "catch_rate": 1.0,
+      "false_alarm_rate": 1.0,
+      "roc_auc": 0.5
+     },
+     "recording": {
+      "n": 920,
+      "n_leak": 665,
+      "n_noleak": 255,
+      "accuracy": 0.7228260869565217,
+      "catch_rate": 1.0,
+      "false_alarm_rate": 1.0,
+      "roc_auc": 0.5
+     }
+    }
+   },
+   "minutes": 1.25
+  },
+  "v2": {
+   "tried": "v1 minus absolute level features, and every feature z-scored within its own dataset (per-source standardisation, no test labels used)",
+   "n_features": 44,
+   "within_dataset_cv": {
+    "hongkong": {
+     "folds": 5,
+     "n_groups": 50,
+     "model": {
+      "window": {
+       "n": 1614,
+       "n_leak": 784,
+       "n_noleak": 830,
+       "accuracy": 0.6908302354399009,
+       "catch_rate": 0.5994897959183674,
+       "false_alarm_rate": 0.22289156626506024,
+       "roc_auc": 0.7712610646668305
+      },
+      "recording": {
+       "n": 140,
+       "n_leak": 70,
+       "n_noleak": 70,
+       "accuracy": 0.75,
+       "catch_rate": 0.6428571428571429,
+       "false_alarm_rate": 0.14285714285714285,
+       "roc_auc": 0.8073469387755102
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 1614,
+       "n_leak": 784,
+       "n_noleak": 830,
+       "accuracy": 0.4857496902106567,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 140,
+       "n_leak": 70,
+       "n_noleak": 70,
+       "accuracy": 0.5,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "window": {
+       "n": 1614,
+       "n_leak": 784,
+       "n_noleak": 830,
+       "accuracy": 0.45229244114002476,
+       "catch_rate": 0.1913265306122449,
+       "false_alarm_rate": 0.30120481927710846,
+       "roc_auc": 0.44506085566756826
+      },
+      "recording": {
+       "n": 140,
+       "n_leak": 70,
+       "n_noleak": 70,
+       "accuracy": 0.5071428571428571,
+       "catch_rate": 0.21428571428571427,
+       "false_alarm_rate": 0.2,
+       "roc_auc": 0.5071428571428571
+      }
+     }
+    },
+    "dongguan": {
+     "folds": 5,
+     "n_groups": 319,
+     "model": {
+      "window": {
+       "n": 1000,
+       "n_leak": 500,
+       "n_noleak": 500,
+       "accuracy": 0.929,
+       "catch_rate": 0.954,
+       "false_alarm_rate": 0.096,
+       "roc_auc": 0.9647640000000001
+      },
+      "recording": {
+       "n": 658,
+       "n_leak": 499,
+       "n_noleak": 159,
+       "accuracy": 0.9483282674772037,
+       "catch_rate": 0.9539078156312625,
+       "false_alarm_rate": 0.06918238993710692,
+       "roc_auc": 0.9696121803355138
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 1000,
+       "n_leak": 500,
+       "n_noleak": 500,
+       "accuracy": 0.5,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 658,
+       "n_leak": 499,
+       "n_noleak": 159,
+       "accuracy": 0.7583586626139818,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "window": {
+       "n": 1000,
+       "n_leak": 500,
+       "n_noleak": 500,
+       "accuracy": 0.498,
+       "catch_rate": 0.6,
+       "false_alarm_rate": 0.604,
+       "roc_auc": 0.498
+      },
+      "recording": {
+       "n": 658,
+       "n_leak": 499,
+       "n_noleak": 159,
+       "accuracy": 0.5455927051671733,
+       "catch_rate": 0.6012024048096193,
+       "false_alarm_rate": 0.6289308176100629,
+       "roc_auc": 0.4861357935997782
+      }
+     }
+    },
+    "testbed": {
+     "folds": 5,
+     "n_groups": 61,
+     "model": {
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.9020491803278688,
+       "catch_rate": 0.9317708333333333,
+       "false_alarm_rate": 0.2076923076923077,
+       "roc_auc": 0.9308804086538462
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.9508196721311475,
+       "catch_rate": 0.96875,
+       "false_alarm_rate": 0.11538461538461539,
+       "roc_auc": 0.9563301282051282
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
+    }
+   },
+   "cross_dataset_transfer": {
+    "train_dongguan+testbed__test_hongkong": {
+     "model": {
+      "window": {
+       "n": 1614,
+       "n_leak": 784,
+       "n_noleak": 830,
+       "accuracy": 0.5315985130111525,
+       "catch_rate": 0.4451530612244898,
+       "false_alarm_rate": 0.38674698795180723,
+       "roc_auc": 0.5595632530120482
+      },
+      "recording": {
+       "n": 140,
+       "n_leak": 70,
+       "n_noleak": 70,
+       "accuracy": 0.5428571428571428,
+       "catch_rate": 0.37142857142857144,
+       "false_alarm_rate": 0.2857142857142857,
+       "roc_auc": 0.626734693877551
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 1614,
+       "n_leak": 784,
+       "n_noleak": 830,
+       "accuracy": 0.4857496902106567,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 140,
+       "n_leak": 70,
+       "n_noleak": 70,
+       "accuracy": 0.5,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "class": "leak",
+      "window": {
+       "n": 1614,
+       "n_leak": 784,
+       "n_noleak": 830,
+       "accuracy": 0.4857496902106567,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 140,
+       "n_leak": 70,
+       "n_noleak": 70,
+       "accuracy": 0.5,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
+    },
+    "train_hongkong+testbed__test_dongguan": {
+     "model": {
+      "window": {
+       "n": 1000,
+       "n_leak": 500,
+       "n_noleak": 500,
+       "accuracy": 0.497,
+       "catch_rate": 0.562,
+       "false_alarm_rate": 0.568,
+       "roc_auc": 0.52124
+      },
+      "recording": {
+       "n": 658,
+       "n_leak": 499,
+       "n_noleak": 159,
+       "accuracy": 0.5151975683890577,
+       "catch_rate": 0.56312625250501,
+       "false_alarm_rate": 0.6352201257861635,
+       "roc_auc": 0.5183574696562938
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 1000,
+       "n_leak": 500,
+       "n_noleak": 500,
+       "accuracy": 0.5,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 658,
+       "n_leak": 499,
+       "n_noleak": 159,
+       "accuracy": 0.7583586626139818,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "class": "leak",
+      "window": {
+       "n": 1000,
+       "n_leak": 500,
+       "n_noleak": 500,
+       "accuracy": 0.5,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 658,
+       "n_leak": 499,
+       "n_noleak": 159,
+       "accuracy": 0.7583586626139818,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
+    },
+    "train_hongkong+dongguan__test_testbed": {
+     "model": {
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.49221311475409835,
+       "catch_rate": 0.48072916666666665,
+       "false_alarm_rate": 0.4653846153846154,
+       "roc_auc": 0.516699719551282
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.5409836065573771,
+       "catch_rate": 0.5,
+       "false_alarm_rate": 0.3076923076923077,
+       "roc_auc": 0.5172275641025641
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "class": "no_leak",
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.21311475409836064,
+       "catch_rate": 0.0,
+       "false_alarm_rate": 0.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.21311475409836064,
+       "catch_rate": 0.0,
+       "false_alarm_rate": 0.0,
+       "roc_auc": 0.5
+      }
+     }
+    }
+   },
+   "pooled_cv": {
+    "folds": 5,
+    "n_groups": 430,
+    "model": {
+     "window": {
+      "n": 5054,
+      "n_leak": 3204,
+      "n_noleak": 1850,
+      "accuracy": 0.7679066086268302,
+      "catch_rate": 0.7871410736579276,
+      "false_alarm_rate": 0.2654054054054054,
+      "roc_auc": 0.8263602928771467
+     },
+     "recording": {
+      "n": 920,
+      "n_leak": 665,
+      "n_noleak": 255,
+      "accuracy": 0.8380434782608696,
+      "catch_rate": 0.8526315789473684,
+      "false_alarm_rate": 0.2,
+      "roc_auc": 0.8912870411322423
+     }
+    },
+    "always_leak": {
+     "window": {
+      "n": 5054,
+      "n_leak": 3204,
+      "n_noleak": 1850,
+      "accuracy": 0.6339533043134151,
+      "catch_rate": 1.0,
+      "false_alarm_rate": 1.0,
+      "roc_auc": 0.5
+     },
+     "recording": {
+      "n": 920,
+      "n_leak": 665,
+      "n_noleak": 255,
+      "accuracy": 0.7228260869565217,
+      "catch_rate": 1.0,
+      "false_alarm_rate": 1.0,
+      "roc_auc": 0.5
+     }
+    },
+    "majority_class": {
+     "window": {
+      "n": 5054,
+      "n_leak": 3204,
+      "n_noleak": 1850,
+      "accuracy": 0.6339533043134151,
+      "catch_rate": 1.0,
+      "false_alarm_rate": 1.0,
+      "roc_auc": 0.5
+     },
+     "recording": {
+      "n": 920,
+      "n_leak": 665,
+      "n_noleak": 255,
+      "accuracy": 0.7228260869565217,
+      "catch_rate": 1.0,
+      "false_alarm_rate": 1.0,
+      "roc_auc": 0.5
+     }
+    }
+   },
+   "minutes": 1.21
+  }
+ },
+ "shortcut_probe_v1_features": {
+  "predict_original_sample_rate_hk_hydrophones": {
+   "n": 748,
+   "n_leak": 468,
+   "n_noleak": 280,
+   "accuracy": 0.946524064171123,
+   "catch_rate": 1.0,
+   "false_alarm_rate": 0.14285714285714285,
+   "roc_auc": 0.9821428571428572
+  },
+  "leak_vs_noleak_hk_hydrophones_8192Hz_only": {
+   "window": {
+    "n": 468,
+    "n_leak": 108,
+    "n_noleak": 360,
+    "accuracy": 0.8867521367521367,
+    "catch_rate": 0.6481481481481481,
+    "false_alarm_rate": 0.041666666666666664,
+    "roc_auc": 0.8794753086419753
+   },
+   "recording": {
+    "n": 52,
+    "n_leak": 12,
+    "n_noleak": 40,
+    "accuracy": 0.9038461538461539,
+    "catch_rate": 0.6666666666666666,
+    "false_alarm_rate": 0.025,
+    "roc_auc": 0.8604166666666666
+   }
+  },
+  "note": "HK hydrophone leak files are mostly 4096 Hz, no-leak all 8192 Hz, and leak/no-leak come from different campaign numbers (1,3 vs 2): a recorder/campaign shortcut is possible there."
+ },
+ "hk_accelerometer_within_cv": {
+  "note": "sample rate not stated in the files; assumed 4096 Hz (no resampling); 5 sensor groups, each with leak and no-leak recordings",
+  "folds": 5,
+  "n_groups": 5,
+  "model": {
+   "window": {
+    "n": 381,
+    "n_leak": 181,
+    "n_noleak": 200,
+    "accuracy": 0.6010498687664042,
+    "catch_rate": 0.4861878453038674,
+    "false_alarm_rate": 0.295,
+    "roc_auc": 0.652403314917127
+   },
+   "recording": {
+    "n": 20,
+    "n_leak": 10,
+    "n_noleak": 10,
+    "accuracy": 0.65,
+    "catch_rate": 0.6,
+    "false_alarm_rate": 0.3,
+    "roc_auc": 0.6700000000000002
+   }
+  },
+  "always_leak": {
+   "window": {
+    "n": 381,
+    "n_leak": 181,
+    "n_noleak": 200,
+    "accuracy": 0.47506561679790027,
+    "catch_rate": 1.0,
+    "false_alarm_rate": 1.0,
+    "roc_auc": 0.5
+   },
+   "recording": {
+    "n": 20,
+    "n_leak": 10,
+    "n_noleak": 10,
+    "accuracy": 0.5,
+    "catch_rate": 1.0,
+    "false_alarm_rate": 1.0,
+    "roc_auc": 0.5
+   }
+  },
+  "majority_class": {
+   "window": {
+    "n": 381,
+    "n_leak": 181,
+    "n_noleak": 200,
+    "accuracy": 0.4225721784776903,
+    "catch_rate": 0.0055248618784530384,
+    "false_alarm_rate": 0.2,
+    "roc_auc": 0.4027624309392266
+   },
+   "recording": {
+    "n": 20,
+    "n_leak": 10,
+    "n_noleak": 10,
+    "accuracy": 0.45,
+    "catch_rate": 0.1,
+    "false_alarm_rate": 0.2,
+    "roc_auc": 0.45000000000000007
+   }
+  }
+ },
+ "minutes_total": 6.34
+}

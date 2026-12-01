@@ -486,7 +486,12 @@ def _log(res, df):
         lesson += ("Transfer across sites/sensors is the weak point: what separates leak from no-leak inside one "
                    "dataset does not carry over to a new place and sensor." if hid_auc is not None and hid_auc < 0.7
                    else "Transfer holds up reasonably across sites.")
-        outcome = "better" if best_hidden is None or (hid_auc or 0) > best_hidden else "worse"
+        if best_hidden is None:
+            outcome = "better"
+        elif abs((hid_auc or 0) - best_hidden) < 0.05:
+            outcome = "same"     # transfer AUC changes under 0.05 are noise at these sizes
+        else:
+            outcome = "better" if (hid_auc or 0) > best_hidden else "worse"
         if name == "v1":
             outcome = "better"   # first real model, compared with the baseline
         best_hidden = max(best_hidden or 0, hid_auc or 0)

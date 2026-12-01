@@ -16,3 +16,9 @@ course/roses2020/_tmp/
 benchmarks/force2020/hidden_predictions*.csv
 records/site/
 outreach/site/
+# Outreach records hold other people's names, addresses and replies: kept on this machine only
+outreach/contacts.csv
+outreach/sent_log.csv
+outreach/replies.md
+outreach/do_not_contact.txt
+outreach/batch*_send.json

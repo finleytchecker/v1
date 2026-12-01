@@ -688,3 +688,255 @@
   verified: true
   priority: 7
   notes: "The anonymous download returns HTTP 400. Needs a free CO2DataShare account and licence acceptance. The whole package is about 48 MB (grid 34.7 MB). Nothing downloaded."
+# New Leak-module candidates (fibre DAS + water-pipe leak). Same style as config/datasets.yaml. Checked 2026-12-01 from this container.
+# Do not merge blindly: entries with verified:false are metadata-only or partially fetched.
+#
+# ---------------------------------------------------------------------------
+# Part B: water-pipe leak datasets (labelled leak / no-leak)
+# ---------------------------------------------------------------------------
+- id: leak-wdn-hongkong-field-acoustic-mendeley
+  dataset: leak-wdn-hongkong-field-acoustic-mendeley
+  module: leak
+  title: "Hong Kong field leak/no-leak acoustics from ~90 real leak sites: noise loggers, hydrophones, MEMS accelerometers"
+  url: "https://data.mendeley.com/public-api/datasets/hkn8mxcjyz"
+  method: "http"
+  size_bytes: 257238788
+  size_source: "mendeley-api"
+  license: "CC-BY-4.0"
+  labels: "Folder = label. Hydrophones Leak 40 / No-Leak 40; Noise Loggers Leak/NoLeak x Metal/NonMetal 15 each; MEMS Accelerometers Leak 10 / No-Leak 10 (xlsx). No-leak recorded at the same site after repair."
+  label_url: "https://data.mendeley.com/datasets/hkn8mxcjyz/1"
+  needs_login: false
+  verified: true
+  priority: 1
+  notes: "REAL buried mains, not a lab. WAV 4096 Hz or '8092' Hz, 10-20 s, mono 16-bit. MEMS files are xlsx with no sample rate given. Split by site/logger id. Downloaded to data/real/leak-wdn-hongkong-field-acoustic-mendeley (file_index.csv)."
+
+- id: leak-wdn-dongguan-acoustic-zenodo
+  dataset: leak-wdn-dongguan-acoustic-zenodo
+  module: leak
+  title: "Dongguan leak-training-base 1 s acoustic clips: 500 leak / 386 no-leak / 114 environmental noise"
+  url: "https://zenodo.org/api/records/18631450"
+  method: "http"
+  size_bytes: 5651250
+  size_source: "zenodo-api"
+  license: "CC-BY-4.0"
+  labels: "Folder = leak / no leak / environmental noise. File name = PipeMaterial-Region-Pressure(MPa)-FlowRate(m/s)-Device (noise logger | hydrophone). labels.csv written."
+  label_url: "https://doi.org/10.5281/zenodo.18631450"
+  needs_login: false
+  verified: true
+  priority: 1
+  notes: "WAV 8 kHz mono 16-bit, exactly 1.0 s. RAR archives, extracted with libarchive (ctypes). Short clips from one site; many clips per recording, so split by recording. Noise clips mostly from dlmeasure.com."
+
+- id: leak-battledim-ltown-zenodo
+  dataset: leak-battledim-ltown-zenodo
+  module: leak
+  title: "BattLeDIM 2020 L-Town benchmark: 5-min SCADA pressure (33), flow (3), level, AMR demand (82) for 2018-2019, with leak ground truth"
+  url: "https://zenodo.org/api/records/4017659"
+  method: "http"
+  size_bytes: 188866507
+  size_source: "local-du (CSV + inp + yaml subset; full record 550540974)"
+  license: "CC-BY-4.0"
+  labels: "2018_Leakages.csv / 2019_Leakages.csv: leak outflow m3/h per pipe every 5 min. dataset_configuration.yaml: 33 leaks (pipe, start, end, diameter, incipient/abrupt, peak)."
+  label_url: "https://zenodo.org/records/4017659/files/dataset_configuration.yaml"
+  needs_login: false
+  verified: true
+  priority: 2
+  notes: "SIMULATED (EPANET/WNTR), network-scale hydraulics, not acoustic or fibre. Skipped the 2 xlsx files (duplicates of the CSVs, 92 MB each) and L-TOWN_Real.inp (177 MB). LeakDB (same KIOS group, simulated) was not fetched."
+
+- id: leak-waterpipe-testbed-mendeley-accel-pressure
+  dataset: other
+  module: leak
+  title: "Same Aghashahi/Sela/Banks testbed as leak-waterpipe-hydrophone-mendeley: the Accelerometer and Dynamic Pressure zips not yet downloaded"
+  url: "https://data.mendeley.com/public-api/datasets/tbrnp6vrnj"
+  method: "http"
+  size_bytes: 1086023760
+  size_source: "mendeley-api (whole record; Accelerometer.zip 459278311 + Dynamic Pressure Sensor.zip 562748973 per existing notes)"
+  license: "CC-BY-4.0"
+  labels: "Same 4 leak types + no-leak labels as the hydrophone set."
+  needs_login: false
+  verified: false
+  priority: 3
+  notes: "tbrnp6vrnj v1 and xw44wv2g88 v2 have identical file lists and sizes. This is a duplicate of what we already have; only the other sensors are missing. Not downloaded."
+
+- id: leak-pvc-vibration-lda-mendeley
+  dataset: other
+  module: leak
+  title: "Vibration-based pipeline leak detection (MPU6050 on 1.0/1.5/2.0 m PVC, healthy vs leaking)"
+  url: "https://data.mendeley.com/public-api/datasets/575fy2tm7k"
+  method: "http"
+  size_bytes: 824586
+  size_source: "mendeley-api"
+  license: "CC-BY-4.0"
+  labels: "healthy vs defective windows (feature xlsx + Basedata.CSV)"
+  needs_login: false
+  verified: false
+  priority: 4
+  notes: "Tiny bench rig; mostly extracted features, not raw signal. Not downloaded."
+
+# ---------------------------------------------------------------------------
+# Part A: fibre-optic DAS
+# ---------------------------------------------------------------------------
+- id: hfts2-das-hfp-cwc
+  dataset: hfts2-das-hfp-cwc
+  module: leak
+  title: "HFTS-2 OptaSense DAS: frac-stage flow profiling (50-200 Hz band energy + pump rate per second, 50 stages on B3H/B4H) + cross-well 1 Hz DAS sample with frac-hit picks"
+  url: "https://edx.netl.doe.gov/api/3/action/package_show?id=fiber-optic-data"
+  method: "http-range-zip (Deflate64 members)"
+  size_bytes: 674231449
+  size_source: "local-du (subset; full resources: 5898698984 + 46583123032 + 106937810976 + 43000520805 + 27557052840)"
+  license: "CC-BY (EDX resource license_type cc-by)"
+  labels: "Pump clean/slurry rate per second, so flow on/off ground truth aligned to DAS energy; perforation-cluster depths; OptaSense per-cluster fluid/proppant split (DAS-derived soft label). CWC: Fracture Map xlsx with stage start (UTC) and frac-hit depths."
+  label_url: "https://edx.netl.doe.gov/dataset/fiber-optic-data"
+  needs_login: false
+  verified: true
+  priority: 1
+  notes: "Closest public 'fluid exiting a hole seen on fibre' data found. It is frac injection, not a water leak. Files are pulled from huge zips by HTTP range; members are Deflate64 and need a custom inflater (scratchpad digfiber/inf64.py). Interference-test DAS zip is 5.9 GB (over the limit). Microseismic geophone catalogues are in microseismic-data-and-reports/05_Post_Processing.zip (1.58 GB)."
+
+- id: das-campus-events-tomasov-figshare
+  dataset: das-campus-events-tomasov-figshare
+  module: leak
+  title: "Campus buried-fibre DAS event dataset (OptaSense ODH-F, 20 kHz, 1700 ch): car, construction, fence, longboard, manipulation, openclose, regular, running, walk"
+  url: "https://springernature.figshare.com/articles/dataset/27004732 (single zip https://ndownloader.figshare.com/files/52736258)"
+  method: "http-range-zip (figshare S3 URL re-signed every request, X-Amz-Expires=10)"
+  size_bytes: 2108636000
+  size_source: "local (2 h5 + all labels); full zip 47120418495"
+  license: "CC-BY (data); GPL-3.0 (python loader)"
+  labels: "Per recording: boolean bitmap .npy (windows x 1700 channels) marking event cells + .json annotation curves; folder = class. Labels for all 25 recordings downloaded."
+  label_url: "https://www.nature.com/articles/s41597-025-05088-4"
+  needs_login: false
+  verified: true
+  priority: 1
+  notes: "Best labelled DAS event set found (real buried fibre). No leak class. Downloaded fence_2023-04-17T123117 (1.01 GB) and car/auto2_2023-04-17T124510 (1.08 GB). Other h5 files are 1.2-5.7 GB each and can be fetched one at a time with rzip.py."
+
+- id: das-phi-otdr-6class-bjtu
+  dataset: das-phi-otdr-6class-bjtu
+  module: leak
+  title: "BJTU Phi-OTDR 6-class event dataset (background, dig, knock, water, shake, walk); 15,419 samples of 12 ch x 10000 t"
+  url: "https://drive.google.com/drive/folders/1-4jGDVrGP-KZ-EvLlURN8Y2fJ_IDux-e (from github.com/BJTUSensor/Phi-OTDR_dataset_and_codes)"
+  method: "http (public Google Drive, per-file drive.usercontent download)"
+  size_bytes: 434724215
+  size_source: "local (entire test split, 3084 files; train split ~1.75 GB not downloaded)"
+  license: "No formal licence. README: free for non-commercial scientific research with citation (Cao et al. 2023, Results in Optics 100372); commercial use needs permission."
+  labels: "Folder = class: 01_background 2946, 02_dig 2512, 03_knock 2530, 04_water 2253, 05_shake 2728, 06_walk 2450; train/test 8:2."
+  needs_login: false
+  verified: true
+  priority: 2
+  notes: ".mat key 'data' uint16 (10000, 12): 12 spatial points x 10 m, 0.8 s (5 km fibre) or 1.25 s (10 km). The 'watering' class is the only water-related fibre label found (water poured on the ground over the fibre, not a pipe leak). The upstream README once had watering and shaking swapped (fixed 2024-06-28). One upstream file is 0 bytes. Google Drive file ids are in gdrive_file_index.txt."
+
+- id: das-finwhale-labeled-3sites-zenodo
+  dataset: das-finwhale-labeled-3sites-zenodo
+  module: leak
+  title: "Fin-whale 20 Hz call DAS dataset at 3 sites (OOI South, MedSea/MEUST, Svalbard) with manual call annotations"
+  url: "https://zenodo.org/api/records/15008561"
+  method: "http-range-zip"
+  size_bytes: 1895862303
+  size_source: "zenodo-api (whole data.zip); local subset is MedSea data + Svalbard 123957.hdf5 + all annotations/positions"
+  license: "CC-BY-4.0"
+  labels: "One annotation row per file: whale apex (m along cable), offset (m), call start (s), side. One annotated file per site."
+  needs_login: false
+  verified: true
+  priority: 3
+  notes: "Very few labels (a single call file per site). Useful for checking the HDF5 readers for ASN/OptaSense formats. OOI South h5 (1.19 GB) not downloaded."
+
+- id: ntnu-das-svalbard-whale-ship-h8mnkt
+  dataset: ntnu-das-svalbard-whale-ship-h8mnkt
+  module: leak
+  title: "NTNU 'silent whales' Svalbard OptoDAS strain (Kvitungen ship 1200 s @100 Hz; whale 2400 s @156 Hz) + AIS ship tracks projected onto fibre"
+  url: "https://dataverse.no/api/datasets/:persistentId/?persistentId=doi:10.18710/H8MNKT"
+  method: "http"
+  size_bytes: 1403340250
+  size_source: "local-du (full record 2957288787)"
+  license: "CC0-1.0"
+  labels: "AIS projection .mat per ship: distProj (m along fibre) vs timeProj (s), ship-cable distance and speed, giving a moving-source event track. Raw AIS CSVs (lat/lng header swapped)."
+  needs_login: false
+  verified: true
+  priority: 2
+  notes: "Charcot, ODEN, HelmerHanssen strain files (480-504 MB each) not downloaded. dataverse.no's WAF returned 403 for about 15 min after a burst of downloads. Bundled .py are untrusted (text only)."
+
+- id: ntnu-das-svalbard-whale-tracking-q8oson
+  dataset: ntnu-das-svalbard-whale-tracking-q8oson
+  module: leak
+  title: "NTNU DAS4Tracking: 2-cable Svalbard strain, whales 2022-08-22 (78 Hz) and ships 2022-09-06 (125 Hz)"
+  url: "https://dataverse.no/api/datasets/:persistentId/?persistentId=doi:10.18710/Q8OSON"
+  method: "http"
+  size_bytes: 264159698753
+  size_source: "dataverse-api"
+  license: "CC-BY-NC-4.0"
+  labels: "Folder-level only (Whales vs Ship). No per-event table."
+  needs_login: false
+  verified: false
+  priority: 4
+  notes: "159 x 1.35-1.93 GB .mat files. Only README + file_list.csv downloaded. Non-commercial licence."
+
+- id: ntnu-das-svalbard-microseism-vprd2h
+  dataset: ntnu-das-svalbard-microseism-vprd2h
+  module: leak
+  title: "NTNU DAS4Microseism: Svalbard ocean-bottom DAS 2020, hourly 300 s, 50 Hz"
+  url: "https://dataverse.no/api/datasets/:persistentId/?persistentId=doi:10.18710/VPRD2H"
+  method: "http"
+  size_bytes: 195614327263
+  size_source: "dataverse-api"
+  license: "CC0-1.0"
+  labels: "none (oceanographic signals, storms)"
+  needs_login: false
+  verified: false
+  priority: 5
+  notes: "520 x 367 MB hourly files. Metadata only."
+
+- id: ntnu-das-svalbard-swave-resonance-ongbev
+  dataset: ntnu-das-svalbard-swave-resonance-ongbev
+  module: leak
+  title: "NTNU Svalbard DAS shear-wave resonance (4 interrogators, 1200 s all-channel strain)"
+  url: "https://dataverse.no/api/datasets/:persistentId/?persistentId=doi:10.18710/ONGBEV"
+  method: "http"
+  size_bytes: 9710810939
+  size_source: "dataverse-api"
+  license: "CC0-1.0"
+  labels: "none (site characterisation)"
+  needs_login: false
+  verified: false
+  priority: 5
+  notes: "Metadata only."
+
+- id: gfz-grsk-3d-das-vsp
+  dataset: gfz-grsk-3d-das-vsp
+  module: leak
+  title: "GFZ Groß Schönebeck 3D DAS-VSP 2017: raw uncorrelated vibroseis SEG-Y, 2 wells, 61 VPs"
+  url: "https://datapub.gfz.de/download/10.5880.GFZ.4.8.2022.014-Nvewifu/"
+  method: "http (open directory listing)"
+  size_bytes: 89032125816
+  size_source: "head (79 SEG-Y files, 771 MB to 2.3 GB each)"
+  license: "CC-BY-4.0"
+  labels: "none (each file = one known active shot; source coordinates in Vibro-point-coordinates.csv)"
+  needs_login: false
+  verified: false
+  priority: 5
+  notes: "Only description PDF, Sweeps.sgy and Geometry CSVs downloaded (497 KB). Controlled-source VSP; no event/leak labels."
+
+- id: das10-ofdr-playback-zenodo
+  dataset: other
+  module: leak
+  title: "DAS-10: lab TGD-OFDR fibre excited by loudspeaker playback, 10 sound classes, 2 s x 10 ch @50 kHz"
+  url: "https://zenodo.org/api/records/23043546"
+  method: "http"
+  size_bytes: 2930832630
+  size_source: "zenodo-api"
+  license: "CC-BY-4.0"
+  labels: "10 classes (rain, thunderstorm, train, background, chainsaw, door knock, drilling, glass breaking, hand saw, jackhammer)"
+  needs_login: false
+  verified: false
+  priority: 5
+  notes: "Only test_1_per_class.zip is published (one ~145 MB .mat pair per class). Lab playback, not field. Not downloaded."
+
+- id: pubdas
+  dataset: other
+  module: leak
+  title: "PubDAS (Univ. Michigan) multi-experiment DAS repository"
+  url: "https://doi.org/10.1785/0220220279"
+  method: "globus"
+  size_bytes: null
+  license: "per dataset"
+  labels: "mostly none; seismic/urban DAS"
+  needs_login: true
+  verified: false
+  priority: 5
+  notes: "Access is via Globus; the authors' slides say to create a Globus ID first. Not pursued (no accounts)."

@@ -50,6 +50,7 @@
  "variants": {
   "v1": {
    "tried": "HistGradientBoosting on 46 hand features (log relative band energies 20-1600 Hz, centroid, flatness, rolloff, ZCR, kurtosis, 13 MFCC-like cepstra, frame-to-frame stability, log RMS)",
+   "why": "first honest leak/no-leak test on real recordings; simple, fast, explainable features",
    "n_features": 46,
    "within_dataset_cv": {
     "hongkong": {
@@ -500,10 +501,11 @@
      }
     }
    },
-   "minutes": 1.29
+   "minutes": 1.28
   },
   "v2": {
    "tried": "v1 minus absolute level features, and every feature z-scored within its own dataset (per-source standardisation, no test labels used)",
+   "why": "three datasets use different sensors and gains; loudness and per-device offsets should not carry over, so remove them to help cross-site transfer",
    "n_features": 44,
    "within_dataset_cv": {
     "hongkong": {
@@ -954,7 +956,7 @@
      }
     }
    },
-   "minutes": 1.3
+   "minutes": 1.25
   }
  },
  "shortcut_probe_v1_features": {
@@ -1054,5 +1056,5 @@
    }
   }
  },
- "minutes_total": 3.14
+ "minutes_total": 3.06
 }

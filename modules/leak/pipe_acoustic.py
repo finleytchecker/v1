@@ -425,7 +425,7 @@ def run(rebuild: bool = False, log_records: bool = True) -> dict:
                   for s in SOURCES}
         tr = transfer(df, v["cols"], v["domain_norm"])
         pooled = grouped_cv(df, v["cols"], v["domain_norm"])
-        res["variants"][name] = {"tried": v["tried"], "n_features": len(v["cols"]), "within_dataset_cv": within,
+        res["variants"][name] = {"tried": v["tried"], "why": v["why"], "n_features": len(v["cols"]), "within_dataset_cv": within,
                                  "cross_dataset_transfer": tr, "pooled_cv": pooled,
                                  "minutes": round((time.time() - t) / 60, 2)}
         print(f"\n[{name}] catch | false alarm | acc | AUC   (window level)")

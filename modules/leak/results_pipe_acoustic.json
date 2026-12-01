@@ -500,7 +500,7 @@
      }
     }
    },
-   "minutes": 1.25
+   "minutes": 1.29
   },
   "v2": {
    "tried": "v1 minus absolute level features, and every feature z-scored within its own dataset (per-source standardisation, no test labels used)",
@@ -954,7 +954,7 @@
      }
     }
    },
-   "minutes": 1.21
+   "minutes": 1.3
   }
  },
  "shortcut_probe_v1_features": {
@@ -1054,5 +1054,5 @@
    }
   }
  },
- "minutes_total": 6.34
+ "minutes_total": 3.14
 }

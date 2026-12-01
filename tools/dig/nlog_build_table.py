@@ -51,7 +51,7 @@ def read_one(path):
         if std is None:
             continue
         try:
-            v = to_standard_units(std, np.asarray(c.data, dtype=float), c.unit)
+            v = to_standard_units(std, np.asarray(c.data, dtype=float), c.unit, c.mnemonic)
         except Exception:
             continue
         if np.isfinite(v).sum() < 10:

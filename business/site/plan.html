@@ -1,0 +1,149 @@
+<title>V1 Launch Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one column field-notebook; status strip, then dated plan, then who-to-call tables. */
+:root{
+  --bg:#f4f6f5; --panel:#ffffff; --fg:#14201c; --muted:#56655f; --line:#d5ddd9;
+  --accent:#1f7a5a; --warn:#b7650b; --crit:#b3261e; --ok:#1f7a5a; --chip:#e6efeb;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --panel:#161f1c; --fg:#e9f0ed; --muted:#9aaba4; --line:#2a3833;
+  --accent:#4fc59a; --warn:#f0a24a; --crit:#ff7a70; --ok:#4fc59a; --chip:#1d2a26; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --panel:#161f1c; --fg:#e9f0ed; --muted:#9aaba4; --line:#2a3833;
+  --accent:#4fc59a; --warn:#f0a24a; --crit:#ff7a70; --ok:#4fc59a; --chip:#1d2a26; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
+main{max-width:1000px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+h1{font:700 2.1rem/1.1 var(--display);margin:0;text-wrap:balance}
+h2{font:700 1.3rem/1.2 var(--display);margin:0 0 10px;text-wrap:balance}
+p{margin:0;color:var(--muted);max-width:68ch}
+.eyebrow{font:600 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:4px;min-width:0}
+.stat b{font:700 1.6rem/1 var(--display);font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted)}
+.alert{border:1px solid var(--crit);border-left-width:6px;background:var(--panel);border-radius:10px;padding:14px 16px;display:grid;gap:6px}
+.alert strong{color:var(--crit)}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.week{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.week h3{font:700 1rem var(--display);margin:0 0 8px}
+ul.chk{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+ul.chk li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}
+.pill{font:600 .68rem var(--mono);padding:2px 7px;border-radius:999px;white-space:nowrap;background:var(--chip);color:var(--muted)}
+.pill.done{color:var(--ok)} .pill.run{color:var(--warn)} .pill.you{color:var(--crit)} .pill.me{color:var(--accent)}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td.c{font-family:var(--mono);font-size:.8rem;user-select:all;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:.85rem;color:var(--muted)}
+a{color:var(--accent)}
+</style>
+<main>
+  <header style="display:grid;gap:8px">
+    <span class="eyebrow">GeoSlopes · new division · updated Dec 1, 2026</span>
+    <h1>V1 launch plan</h1>
+    <p>From a self-teaching rock and water model to paying customers in BC. Who to call, what to sign up for, what money is available, and what Claude is doing in the background.</p>
+    <div class="legend"><span class="pill done">done</span><span class="pill run">running</span><span class="pill you">you</span><span class="pill me">Claude</span></div>
+  </header>
+
+  <section class="strip" aria-label="Where things stand">
+    <div class="stat"><small>Benchmark vs 14 pro teams</small><b>3rd</b><small>79.3% vs winner 80.5% · v7 test running</small></div>
+    <div class="stat"><small>Data-request emails</small><b>222 / 500</b><small>~25 real replies, 0 opt-outs</small></div>
+    <div class="stat"><small>BC water wells collected</small><b>133,866</b><small>+ 454,215 Alberta wells, aquifers, airborne EM</small></div>
+    <div class="stat"><small>Thank-you replies sent</small><b>17</b><small>today, in each original thread</small></div>
+  </section>
+
+  <section class="alert">
+    <strong>Deadline: Thursday Dec 3, 11:59 pm PT</strong>
+    <span>Canada Summer Jobs 2027: the government pays part of a summer hire's wage (age 15–30). GeoSlopes needs a CRA payroll (RP) account and ≤ 50 full-time staff. Apply in GCOS on canada.ca.</span>
+  </section>
+
+  <section>
+    <h2>The plan</h2>
+    <div class="weeks">
+      <div class="week"><h3>This week</h3><ul class="chk">
+        <li><span class="pill run">running</span><span>Finish data digging: well logs (NLOG, KTB, GFZ), fiber cable recordings, pipe-leak recordings</span></li>
+        <li><span class="pill run">running</span><span>Push benchmark toward 2nd place (v7: textbook rock clues for anhydrite and limestone)</span></li>
+        <li><span class="pill me">Claude</span><span>Build the BC water finder with an honest test: whole areas held out, never seen in training</span></li>
+        <li><span class="pill you">you</span><span>Sign up to CNSOER (free), download the first well packages, share via Drive. Don't send the password in chat</span></li>
+        <li><span class="pill you">you</span><span>Canada Summer Jobs application (by Dec 3)</span></li>
+        <li><span class="pill you">you</span><span>Check the EGBC firm directory: does GeoSlopes already hold a Permit to Practice?</span></li>
+      </ul></div>
+      <div class="week"><h3>Weeks 2–3</h3><ul class="chk">
+        <li><span class="pill me">Claude</span><span>Make free 2-page sample reads on a public well in each top-10 target's own area</span></li>
+        <li><span class="pill me">Claude</span><span>1-page proof sheet: benchmark result, well picture, turnaround, price</span></li>
+        <li><span class="pill you">you</span><span>Shortlist and call 3–5 P.Geo candidates (petrophysics + hydrogeology)</span></li>
+        <li><span class="pill you">you</span><span>Call NRC IRAP 1-877-994-4727 for an advisor meeting (before Apr 1)</span></li>
+        <li><span class="pill you">you</span><span>Join SPE (1st year free), Geothermal Canada ($50), CSEG mentorship</span></li>
+      </ul></div>
+      <div class="week"><h3>Month 1–2</h3><ul class="chk">
+        <li><span class="pill you">you</span><span>Name request ($30) → register the division as a trade name under GeoSlopes</span></li>
+        <li><span class="pill you">you</span><span>Sign contract Responsible Registrant (P.Geo); get or extend the EGBC permit ($350 + $250/yr)</span></li>
+        <li><span class="pill you">you</span><span>Professional liability quotes (est. $2–6k/yr) from 2–3 brokers</span></li>
+        <li><span class="pill me">Claude</span><span>Send sample reads to top-10; offer fixed-price pilot with money-back accuracy check</span></li>
+        <li><span class="pill you">you</span><span>AME Roundup free Discovery Day, Jan 24, 2027, Vancouver</span></li>
+        <li><span class="pill me">Claude</span><span>Keep SR&amp;ED records: experiment book, time logs, costs per project</span></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Who to approach first</h2>
+    <p style="margin-bottom:10px">Publicly listed general contacts, checked Dec 1. First touch is a free sample read on their own area. No selling until the permit is in place.</p>
+    <div class="tw"><table>
+      <tr><th>#</th><th>Who</th><th>Why them</th><th>Contact</th></tr>
+      <tr><td>1</td><td>Coelacanth Energy</td><td>NE BC Montney junior stepping out new wells; needs fast log reads</td><td class="c">info@coelacanth.ca · (403) 705-4525</td></tr>
+      <tr><td>2</td><td>Logan Energy</td><td>Montney at Flatrock BC; buys wells, needs quick log reviews</td><td class="c">info@loganenergycorp.com · 587-770-2011</td></tr>
+      <tr><td>3</td><td>Tu Deh-Kah Geothermal (Fort Nelson FN)</td><td>Re-reading old NE BC gas-well logs for geothermal</td><td class="c">info@tudehkah.com</td></tr>
+      <tr><td>4</td><td>Canadian Discovery Ltd.</td><td>Multi-client Montney studies; subcontract partner</td><td class="c">403-269-3644 · contact form</td></tr>
+      <tr><td>5</td><td>Aptian Technical</td><td>Small petrophysics shop with overflow; also a P.Geo partner candidate</td><td class="c">aptiantechnical.com contact form</td></tr>
+      <tr><td>6</td><td>E3 Lithium</td><td>Needs Leduc aquifer reads from legacy logs</td><td class="c">(587) 324-2775 · contact form</td></tr>
+      <tr><td>7</td><td>Alberta No. 1</td><td>Geothermal in the Peace region, next to BC</td><td class="c">info@albertano1.ca</td></tr>
+      <tr><td>8</td><td>Carbon Mountain Drilling</td><td>Fort St. John water-well driller; groundwater pilot</td><td class="c">office@carbondrilling.ca · (250) 785-3598</td></tr>
+      <tr><td>9</td><td>Regional District of Nanaimo</td><td>Well-owner program; rebate reopens Jan 2027</td><td class="c">waterprotection@rdn.bc.ca</td></tr>
+      <tr><td>10</td><td>Kodiak Copper</td><td>BC junior with lots of core to log</td><td class="c">ir@kodiakcoppercorp.com · 604-646-8351</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Connections and introductions</h2>
+    <div class="tw"><table>
+      <tr><th>Where</th><th>When / cost</th><th>Why</th></tr>
+      <tr><td>AME Mineral Exploration Roundup, Vancouver</td><td>Jan 25–28, 2027 · free Discovery Day Jan 24</td><td>BC explorers, Geoscience BC, survey staff in one room</td></tr>
+      <tr><td>BC Ground Water Association convention, Kamloops</td><td>April 2027 (confirm dates)</td><td>Drillers and hydrogeologists for the water finder; P.Geo candidates</td></tr>
+      <tr><td>GeoConvention, Calgary</td><td>May 17–19, 2027 · exhibit pass ~$60</td><td>Operators, petrophysicists, CWLS/CSEG/CSPG</td></tr>
+      <tr><td>CEGA (now includes the well-logging society CWLS)</td><td>$135/yr</td><td>Petrophysics talks and mentors</td></tr>
+      <tr><td>UBC Innovation Partnerships</td><td class="c">partnerships@innovation.ubc.ca</td><td>Student projects, validation, intros</td></tr>
+      <tr><td>U Calgary industry liaison</td><td class="c">ilo.research@ucalgary.ca</td><td>Same, Alberta side</td></tr>
+      <tr><td>Our outreach repliers</td><td>Coady Roach (Dalhousie), Joseph Bravo (U Sask), Sam Thiele (HZDR)</td><td>Already helpful; ask for feedback once a sample read exists</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Money that's available</h2>
+    <div class="tw"><table>
+      <tr><th>Program</th><th>Type</th><th>Amount</th><th>First step</th></tr>
+      <tr><td>SR&amp;ED (federal + BC)</td><td>Refundable tax credit</td><td>35% + 10% of eligible R&amp;D</td><td>Keep records now; claim with accountant after year-end</td></tr>
+      <tr><td>NRC IRAP</td><td>Grant + youth hire</td><td>Project-based; youth hire ~ $30k (verify)</td><td>Call for an advisor meeting</td></tr>
+      <tr><td>Canada Summer Jobs</td><td>Wage subsidy</td><td>Part of a summer wage</td><td>Apply by Dec 3</td></tr>
+      <tr><td>Mitacs Accelerate</td><td>Research internship</td><td>$7.5k in → $15k unit</td><td>Pair with a UBC/SFU grad student</td></tr>
+      <tr><td>Futurpreneur + BDC</td><td>Loan + mentor</td><td>Up to $75k (age 18–39)</td><td>Check if a division qualifies; may need its own company</td></tr>
+      <tr><td>BC Employer Training Grant</td><td>Training</td><td>80% up to $10k/person</td><td>Use for P.Geo / petrophysics courses</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Rules to stay inside</h2>
+    <ul class="chk">
+      <li><span class="pill">permit</span><span>GeoSlopes holds the EGBC Permit to Practice; the division adds its own Responsible Registrant (can be a contracted P.Geo).</span></li>
+      <li><span class="pill">sign-off</span><span>The P.Geo must actually review the work. A stamp alone doesn't comply.</span></li>
+      <li><span class="pill">ads</span><span>Until the permit is active, don't advertise geoscience services.</span></li>
+      <li><span class="pill">data</span><span>BC open data (OGL-BC) is fine for paid reports. Alberta Energy Regulator web content and CC-BY-NC data are not.</span></li>
+      <li><span class="pill">Alberta</span><span>Selling to Alberta operators needs a separate APEGA permit. Start with BC.</span></li>
+    </ul>
+  </section>
+</main>

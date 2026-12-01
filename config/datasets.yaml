@@ -544,3 +544,147 @@
   verified: true
   priority: 1
   notes: "Unzips to a 2.1 GB .mdb; exported to csv.gz with mdbtools (owner/driller tables skipped). Imperial units; lithology Depth = interval bottom. Many locations are legal-subdivision centroids. Borders BC Peace region -> cross-province transfer test. Local: data/real/ab-awwid/."
+# Well-log datasets found 2026-12-01 (digwells agent). Same style as config/datasets.yaml. Not merged.
+- id: nlog-nl-wells-composite-las
+  dataset: nlog-nl-wells
+  module: fluid
+  title: "NLOG Netherlands: 100 wells, composite LAS + lithostratigraphy + core poro/perm + well result (GAS/OIL/DRY/WTR)"
+  url: "https://www.nlog.nl/nlog-mapviewer-api/rest/brh/logdocument/<documentBfileDbk>"
+  method: "http (POST /rest/brh/boreholes; POST /rest/brh/logdocuments body=<boreholeDbk>; GET /rest/brh/logdocument/<id>)"
+  size_bytes: 379164753
+  license: "NLOG disclaimer: free copy/download/disclosure; attribution 'NLOG.NL' required when processed (no named licence)"
+  labels: "Lithostrat formation/member intervals (2,771 in these wells; names encode lithology); well-level resultCode fluid (GAS 25, OIL 20, DRY 20, OAG 10, WTR 8, ...); 54,720 core plugs (poro, Kh, Kv, grain density)"
+  needs_login: false
+  verified: true
+  priority: 1
+  notes: "202 LAS files for 100 wells (lasio parses 201). GR 86, RHOB 78, NPHI 67, DT 89, resistivity >=40 wells; 33 wells have all five. More wells are available: 218 of 272 probed have a composite LAS. Mnemonics are not standard. Manifest: data/real/nlog-nl-wells/manifest_composite_las.json"
+- id: nlog-nl-thematic-borehole-data
+  dataset: nlog-nl-wells
+  module: fluid
+  title: "NLOG thematic borehole data (lithostratigraphy, poro/perm, gas composition, Rock-Eval, deviation) for all NL wells"
+  url: "https://www.nlog.nl/sites/default/files/2026-09/thematische_data_boringen.zip"
+  method: http
+  size_bytes: 56704710
+  license: "NLOG disclaimer (attribution NLOG.NL)"
+  labels: "Strat intervals for 6,517 wellbores; 219,667 core poro/perm plugs in 1,436 wells"
+  needs_login: false
+  verified: true
+  priority: 1
+  notes: "CSV uses ';' and decimal commas. The 212 MB deviation CSV is left inside the zip."
+- id: gfz-adlershof-btrkoe1-core-lithology
+  dataset: gfz-berlin-adlershof-btrkoe1
+  module: fluid
+  title: "GFZ Berlin Adlershof Gt BTrKoe 1/2021: wireline logs + 463 cored rock-type intervals + cuttings"
+  url: "https://datapub.gfz.de/download/10.5880.GFZ.4.8.2023.006-Cehibz/2023-006_Norden-et-al_Adlershof_other-files_20231129.zip"
+  method: http
+  size_bytes: 17606162
+  license: "CC-BY-4.0"
+  labels: "Core rock type (Clst 170, Sst 155, Sltst 111, Mrlst 17, Lst 7) 213-456 m; cuttings lithology; core porosity/density, MSCL"
+  needs_login: false
+  verified: true
+  priority: 2
+  notes: "1 well. Logs in ASCII .asc (GR, LLD/LLS, NN.POR, GG.D, FWS.DT, spectral GR). Aquifer water only. Image zips (1.5 GB) were not downloaded."
+- id: gfz-adlershof-btrkoe1a-sidetrack
+  dataset: gfz-berlin-adlershof-btrkoe1a
+  module: fluid
+  title: "GFZ Berlin Adlershof sidetrack Gt BTrKoe 1a/24 (Schwarze et al.): wireline logs + 1 m cuttings lithology"
+  url: "https://datapub.gfz.de/download/10.5880.GFZ.KHAG.2025.006-CWNou/2025-006_Norden-et-al_data-files.zip"
+  method: http
+  size_bytes: 48606375
+  license: "CC-BY-4.0"
+  labels: "Cuttings main lithology at 1 m (about 195 intervals); pXRF; formation water chemistry"
+  needs_login: false
+  verified: true
+  priority: 2
+  notes: "DOI 10.5880/gfz.khag.2025.006. Logs 200-456 m: CAL, LL-DEEP/SHALLOW, GR, NN.POR, GG.D, FWS.DT, U/Th/K, TEMP."
+- id: ktb-composite-logs
+  dataset: ktb-composite-logs
+  module: fluid
+  title: "KTB pilot + main hole composite logs (GR/NGS, RHOB, NPHI, PEF, DLL/DIL/MSFL/ARI, DTCO/DTSM) with ICDP lithology profiles"
+  url: "https://datapub.gfz.de/download/10.5880.GFZ.KTB.BM.compositedfgyg/2021_KTB_BM_Composite-logs_Data.zip"
+  method: http
+  size_bytes: 6900000
+  license: "CC-BY-4.0 (logs); ICDP lithology HTML tables have no explicit licence (cite KTB reports)"
+  labels: "Interval lithology: VB 701 intervals (German rock names), HB 123 general / 166 detail (English). No fluid."
+  needs_login: false
+  verified: true
+  priority: 3
+  notes: "2 wells, crystalline basement (gneiss/amphibolite/metabasite). Lithology from https://data.icdp-online.org/sites/ktb/data/geology/litholog/. Use as a domain-shift test only."
+- id: arbuckle-nmr-coreperm
+  dataset: arbuckle-nmr-coreperm
+  module: fluid
+  title: "Arbuckle carbonate (Kansas) Wellington + Cutter wells: wireline + NMR logs with core perm/poro/Sw/So (Lokesh & Ghanbarian 2026)"
+  url: "http://www.hydroshare.org/resource/308497f85d3344d4855c275ca71aa0de"
+  method: http
+  size_bytes: 1464899
+  license: "CC-BY-4.0"
+  labels: "About 690 core plugs: porosity, kmax/k90/kvert, grain density, Sw, So (46 Cutter plugs So>0). No lithology column (single carbonate facies)."
+  needs_login: false
+  verified: true
+  priority: 2
+  notes: "CSV logs: GR, DTC, NPHI, RHOB, PEF, RT, RXO, spectral GR, NMR T2 bins. arXiv:2611.11150."
+- id: hzdr-spremberg-hyperspectral-core
+  dataset: hzdr-thiele-hyperspectral-core
+  module: fluid
+  title: "HZDR Spremberg hyperspectral drill core (Thiele et al., Solid Earth 16:351)"
+  url: "https://doi.org/10.14278/rodare.2866"
+  method: http
+  size_bytes: 543496937219
+  license: "CC-BY-4.0"
+  labels: "None for logs. The density/sonic/GR training logs (KSL131/133/136) are not public."
+  needs_login: false
+  verified: true
+  priority: 9
+  notes: "543 GB of ENVI cubes. Not downloaded (over the 5 GB limit and no well logs). The supplement of Solid Earth 16:1249 (volcanic lab samples, spectra plus density/porosity/UCS, 14 MB) is saved in data/real/hzdr-thiele-hyperspectral-core/."
+- id: sask-geods-lithology
+  dataset: sask-geods-lithology
+  module: fluid
+  title: "Saskatchewan GeoDS drill-hole lithology intervals (201,558 intervals, 4,937 mineral holes)"
+  url: "https://geoscience-data-system.saskatchewan.ca/arcgis/rest/services/P_GeoDS_DrillingPage_EM/FeatureServer/26"
+  method: "arcgis-rest query (paged 5000)"
+  size_bytes: 16428806
+  license: "Government of Saskatchewan Standard Unrestricted Use Data Licence v2.0 (GeoAtlas; not confirmed on the GeoDS service)"
+  labels: "Lithology intervals only. No digital logs (table 25 is just an index of log types run)."
+  needs_login: false
+  verified: true
+  priority: 8
+  notes: "Not usable for log training without paired logs. SMAD assessment files are unstructured PDFs."
+- id: nb-borehole-well-reports
+  dataset: none
+  module: fluid
+  title: "New Brunswick petroleum well reports / LAS"
+  url: "https://www2.gnb.ca/content/gnb/en/departments/erd/energy/content/minerals/content/Oil_Gas/WellReports.html"
+  method: "purchase by email/phone"
+  size_bytes: null
+  license: "(c) Government of New Brunswick, all rights reserved"
+  labels: "Unknown"
+  needs_login: true
+  verified: true
+  priority: 9
+  notes: "LAS sold per well (CAD 18.50, 'when applicable'). The borehole database (www1.gnb.ca/0078/GeoscienceDatabase/Borehole/Search.asp) is a search index only. Nothing downloaded."
+- id: cnsoer-ns-offshore-wells
+  dataset: cnsoer-ns-offshore-index
+  module: fluid
+  title: "CNSOER DMC offshore Nova Scotia wells (217 wells; logs/core behind a free account)"
+  url: "https://cnsopbdigitaldata.ca/ixplor-admin/dmc/apply"
+  method: "account (application reviewed by CNSOER)"
+  size_bytes: 732306
+  license: "CNSOER DMC terms of use (no warranty, indemnity, access is monitored)"
+  labels: "Well classification (gas/oil/dry) in the public directory; logs and core expected after login (not verified)"
+  needs_login: true
+  verified: false
+  priority: 3
+  notes: "Only the public directory xlsx and PDFs are downloaded. The owner must apply for an account (see README)."
+- id: sleipner-2019-benchmark-wells
+  dataset: none
+  module: fluid
+  title: "Sleipner 2019 benchmark model: well data (15/9-A-16, 15/9-13)"
+  url: "https://co2datashare.org/dataset/sleipner-2019-benchmark-model"
+  method: "CKAN download after login"
+  size_bytes: 809092
+  license: "Sleipner CO2 Reference Dataset License (Equinor)"
+  labels: "Well logs for 2 wells; no lithology/fluid labels listed"
+  needs_login: true
+  verified: true
+  priority: 7
+  notes: "The anonymous download returns HTTP 400. Needs a free CO2DataShare account and licence acceptance. The whole package is about 48 MB (grid 34.7 MB). Nothing downloaded."

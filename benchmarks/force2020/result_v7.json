@@ -1,0 +1,25 @@
+{
+  "score": -0.46546279729078327,
+  "accuracy": 0.8056324909924263,
+  "clue_set": "+ both",
+  "per_class": {
+    "sandstone": 0.775,
+    "shale": 0.955,
+    "sandstone/shale": 0.301,
+    "limestone": 0.606,
+    "chalk": 0.352,
+    "dolomite": 0.0,
+    "marl": 0.353,
+    "anhydrite": 0.631,
+    "halite": 0.985,
+    "coal": 0.779,
+    "tuff": 0.825
+  },
+  "open": {
+    "baseline (v5 features)": -0.5630967350459842,
+    "+ rock clues": -0.5545423142719285,
+    "+ well-scaled logs": -0.5328122030032313,
+    "+ both": -0.4951155454505578
+  },
+  "minutes": 175.8
+}

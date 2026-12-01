@@ -117,10 +117,11 @@ def main():
                 h.append("<div class='nums'>" + "".join(f"<div class='n'><small>{a}</small>{b}</div>" for a, b in nums) + "</div>")
             if r["verified"]:
                 h.append(f"<div class='row'><span>Verified:</span> {E(r['verified'])}</div>")
-            if r["per_class"]:
+            pcn = {k: v for k, v in (r["per_class"] or {}).items() if isinstance(v, (int, float))}
+            if pcn:
                 chips = "".join(
                     f"<span style='background:hsl({int(120 * v)},70%,55%)'>{E(k)} {v:.0%}</span>"
-                    for k, v in sorted(r["per_class"].items(), key=lambda kv: -kv[1]))
+                    for k, v in sorted(pcn.items(), key=lambda kv: -kv[1]))
                 h.append(f"<div class='row'><span>Right per rock type:</span></div><div class='pc'>{chips}</div>")
             if r["lesson"]:
                 h.append(f"<div class='row'><span>Learned:</span> {E(r['lesson'])}</div>")

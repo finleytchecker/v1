@@ -114,6 +114,13 @@
       "rows_matched": 122397,
       "rows_total": 122397,
       "coverage": 1.0
+    },
+    "hidden_predictions_v7": {
+      "score": -0.4655,
+      "accuracy": 0.8056,
+      "rows_matched": 122397,
+      "rows_total": 122397,
+      "coverage": 1.0
     }
   }
 }

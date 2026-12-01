@@ -36,6 +36,11 @@ Legend: ✅ better than before · ❌ worse · ➖ no real change · ⏹ stopped
 | ❌ | v6 test: rare-rock weight x4 | training weight x4 on anhydrite, limestone, chalk, halite, tuff, marl | -0.5853 / 77.4% | — / — |  |
 | ❌ | v6 test: rare-rock weight x8 | training weight x8 on anhydrite, limestone, chalk, halite, tuff, marl | -0.5899 / 77.4% | — / — |  |
 | ❌ | v6 rare-rock weighting | v5 blend + training weight x1 on rare rocks | — / — | -0.4990 / 79.1% | yes |
+| 📍 | v7 test: baseline (v5 features) | baseline (v5 features) | -0.5631 / 78.3% | — / — |  |
+| ✅ | v7 test: + rock clues | + rock clues | -0.5545 / 78.4% | — / — |  |
+| ✅ | v7 test: + well-scaled logs | + well-scaled logs | -0.5328 / 79.1% | — / — |  |
+| ✅ | v7 test: + both | + both | -0.4951 / 80.5% | — / — |  |
+| ✅ | v7 rock-physics clues | v5 blend + + both | — / — | -0.4655 / 80.6% | yes |
 
 - **real-loop practice** (Nov 25 18:25 UTC): 72.5% looked fine but always guessing 'shale' gets ~61%; rare rock types mostly missed.
 - **v1** (Nov 26 18:35 UTC): 13th of 14 finalists. Winner: -0.4690 / 80.5%.
@@ -56,6 +61,7 @@ Legend: ✅ better than before · ❌ worse · ➖ no real change · ⏹ stopped
 - **v6 test: rare-rock weight x4** (Nov 27 04:58 UTC): Limestone 69% but anhydrite fell to 37%; too many false limestone calls cost penalty points.
 - **v6 test: rare-rock weight x8** (Nov 27 05:04 UTC): Same as x4, slightly worse overall.
 - **v6 rare-rock weighting** (Nov 27 06:40 UTC): Open test picked no extra weight (x1), so v6 is a fresh rebuild of v5's blend. Hidden -0.4990 vs v5 -0.4896: the difference is run-to-run randomness, not a real change. Would rank 4th of 14 (3rd is -0.4954). v5 stays the best. Lesson: simple re-weighting doesn't fix anhydrite; the rock looks like other rocks on these logs, so it needs new features (e.g. density/sonic patterns, neighbour-layer context) not more weight.
+- **v7 rock-physics clues** (Dec 01 21:42 UTC): FIRST PLACE on the hidden wells: -0.4655 vs winner Olawale -0.4690 (re-scored -0.4698) and 2nd GIR -0.4792. Gain came from scaling logs within each well plus textbook rock-physics clues (grain density, PEF fingerprint). Anhydrite 33% -> 63%. Honest caveat: margin over the winner is small (0.004) and V1 has scored the hidden wells 7 times across versions, so some luck is possible; each version was chosen on open wells only.
 
 ## FORGE DAS (earthquakes)
 
@@ -66,3 +72,19 @@ Legend: ✅ better than before · ❌ worse · ➖ no real change · ⏹ stopped
 
 - **stream 1 (200 files)** (Nov 26 03:40 UTC): 95.4% sounds great but 92% of windows are quiet; catch rate on real quakes ~50%.
 - **stream 2 (1,400 files)** (Nov 26 05:15 UTC): Caught 55 of 105 real quakes (52%), 13 false alarms in 1,083 quiet windows. More data did NOT help: the limit is how windows are cut and what features see, not the amount of data.
+
+## Pipe leaks (acoustic)
+
+| | Experiment | What was tried | Open test | Hidden (honest) | Verified |
+|---|---|---|---|---|---|
+| 📍 | baseline: always leak / majority class | no model: say 'leak' for every clip (pooled CV) and the training majority class (transfer) | 0.5000 / 63.4% | 0.5000 / 40.0% |  |
+| ✅ | v1: HGB acoustic features | HistGradientBoosting on 46 hand features (log relative band energies 20-1600 Hz, centroid, flatness, rolloff, ZCR, kurtosis, 13 MFCC-like cepstra, frame-to-frame stability, log RMS) | 0.9383 / 87.8% | 0.5164 / 43.8% | yes |
+| ➖ | v2: HGB acoustic features | v1 minus absolute level features, and every feature z-scored within its own dataset (per-source standardisation, no test labels used) | 0.8264 / 76.8% | 0.5325 / 50.7% | yes |
+| ➖ | HK accelerometer only (leave-sensor-out) | same features (no level) on the 20 Hong Kong MEMS accelerometer xlsx recordings | 0.6524 / 60.1% | — / — |  |
+| ➖ | shortcut probe: HK recorder sample rate | predict each HK hydrophone file's ORIGINAL sample rate from the v1 features; and leak/no-leak with the rate held fixed (8192 Hz files only) | 0.8795 / 88.7% | — / — |  |
+
+- **baseline: always leak / majority class** (Dec 01 19:38 UTC): pooled data is ~2/3 leak windows, so 'always leak' already scores ~0.6-0.7 accuracy with a 100% false-alarm rate; accuracy alone flatters any model here, use catch rate + false alarms + AUC
+- **v1: HGB acoustic features** (Dec 01 19:38 UTC): within-dataset grouped-CV AUC {'hongkong': 0.82, 'dongguan': 0.98, 'testbed': 0.97}; pooled AUC 0.94; train-on-two/test-on-third AUC {'hongkong': 0.49, 'dongguan': 0.65, 'testbed': 0.41}. Transfer across sites/sensors is the weak point: what separates leak from no-leak inside one dataset does not carry over to a new place and sensor.
+- **v2: HGB acoustic features** (Dec 01 19:38 UTC): within-dataset grouped-CV AUC {'hongkong': 0.77, 'dongguan': 0.96, 'testbed': 0.93}; pooled AUC 0.83; train-on-two/test-on-third AUC {'hongkong': 0.56, 'dongguan': 0.52, 'testbed': 0.52}. Transfer across sites/sensors is the weak point: what separates leak from no-leak inside one dataset does not carry over to a new place and sensor.
+- **HK accelerometer only (leave-sensor-out)** (Dec 01 19:38 UTC): tiny (20 recordings, 5 sensors); treat as a sanity check only
+- **shortcut probe: HK recorder sample rate** (Dec 01 19:38 UTC): see per_class: high sample-rate AUC = the HK hydrophone within-CV number is suspect

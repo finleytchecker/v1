@@ -44,6 +44,10 @@ def v1_results():
     if p6.exists():
         r = json.loads(p6.read_text())
         out.append(("V1 (v6 rebuild)", r["score"], r["accuracy"]))
+    p7 = BENCH / "result_v7.json"
+    if p7.exists() and json.loads(p7.read_text()).get("score") is not None:
+        r = json.loads(p7.read_text())
+        out.append(("V1 (v7 rock clues)", r["score"], r["accuracy"]))
     return out
 
 
@@ -97,7 +101,7 @@ def pic_well(save):
     """One hidden well: real answer vs the winning team vs V1."""
     hidden = COMP / "data/hidden_test.csv"
     win_dir = COMP / "final_scoring/Olawale"
-    v1p = BENCH / "hidden_predictions_v5.csv"  # best verified run so far (v5 -0.4896)
+    v1p = BENCH / "hidden_predictions_v7.csv"  # best verified run so far (v7 -0.4655, 1st place)
     if not v1p.exists():
         v1p = max(BENCH.glob("hidden_predictions_v*.csv"), default=BENCH / "none.csv")
     if not hidden.exists() or not win_dir.exists():

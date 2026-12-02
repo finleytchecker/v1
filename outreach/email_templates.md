@@ -87,3 +87,19 @@ Thank you for your time,
 Tobias Lee
 
 (If you'd rather not hear from me again, just reply and say so.)
+
+## Professors: advice-meeting request (from Dec 2)
+Subject: Short advice call? Well-log interpretation in BC
+
+Hi Professor {last_name},
+
+I'm a young entrepreneur in BC, and I came across {their_work}. I've been teaching myself well-log interpretation on public data, and I'm hoping to start a small geoscience business here.
+
+I've been practising on the public FORCE 2020 lithology competition data. My rock-type predictions on the competition's hidden test wells now score at the level of the 2020 winning team (-0.4655 against the winner's -0.4690, checked with the organizers' own scoring code).
+
+Would you have 20 minutes for a video call in the next few weeks? I'd value your advice on whether this is useful in practice, what I'm missing, and where it could help, especially for {their_area}. I'm happy to work around your schedule.
+
+Thank you for your time,
+Tobias Lee
+
+(If you'd rather not hear from me again, just reply and say so.)

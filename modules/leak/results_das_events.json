@@ -1,0 +1,2799 @@
+{
+ "licence": {
+  "campus": "CC BY (figshare)",
+  "bjtu": "NON-COMMERCIAL research only - results are research-only"
+ },
+ "campus": {
+  "recordings": {
+   "auto2_2023-04-17T124510+0100": {
+    "class": "car",
+    "cells": 1200,
+    "planned": 1200,
+    "source": "local",
+    "h5_bytes_read": 1015021568,
+    "rows_span": [
+     66,
+     207
+    ],
+    "rows_total": 221
+   },
+   "auto4_2023-06-06T144655+0100": {
+    "class": "car",
+    "cells": 1200,
+    "planned": 1200,
+    "source": "figshare-stream",
+    "h5_bytes_read": 553775746,
+    "rows_span": [
+     69,
+     106
+    ],
+    "rows_total": 585
+   },
+   "auto4_2023-06-06T145055+0100": {
+    "class": "car",
+    "cells": 1200,
+    "planned": 1200,
+    "source": "figshare-stream",
+    "h5_bytes_read": 549583244,
+    "rows_span": [
+     52,
+     106
+    ],
+    "rows_total": 585
+   },
+   "auto_2023-04-17T124152+0100": {
+    "class": "car",
+    "cells": 554,
+    "planned": 554,
+    "source": "figshare-stream",
+    "h5_bytes_read": 557969284,
+    "rows_span": [
+     91,
+     112
+    ],
+    "rows_total": 1141
+   },
+   "fence_2023-04-17T123117+0100": {
+    "class": "fence",
+    "cells": 1091,
+    "planned": 1091,
+    "source": "local",
+    "h5_bytes_read": 956301312,
+    "rows_span": [
+     16,
+     195
+    ],
+    "rows_total": 207
+   },
+   "kopani_plot_2023-11-07T150207Z": {
+    "class": "fence",
+    "cells": 1200,
+    "planned": 1200,
+    "source": "figshare-stream",
+    "h5_bytes_read": 549583374,
+    "rows_span": [
+     13,
+     111
+    ],
+    "rows_total": 241
+   },
+   "longboard_2023-04-17T123543+0100": {
+    "class": "longboard",
+    "cells": 1200,
+    "planned": 1200,
+    "source": "figshare-stream",
+    "h5_bytes_read": 545387930,
+    "rows_span": [
+     1,
+     111
+    ],
+    "rows_total": 383
+   },
+   "longboardroad_2023-04-17T123638+0100": {
+    "class": "longboard",
+    "cells": 1200,
+    "planned": 1200,
+    "source": "figshare-stream",
+    "h5_bytes_read": 541194569,
+    "rows_span": [
+     25,
+     111
+    ],
+    "rows_total": 752
+   },
+   "manipulation_2023-04-17T122847+0100": {
+    "class": "manipulation",
+    "cells": 898,
+    "planned": 898,
+    "source": "figshare-stream",
+    "h5_bytes_read": 557968315,
+    "rows_span": [
+     14,
+     112
+    ],
+    "rows_total": 749
+   },
+   "openingclosing_2023-04-17T122658+0100": {
+    "class": "openclose",
+    "cells": 1200,
+    "planned": 1200,
+    "source": "figshare-stream",
+    "h5_bytes_read": 532806913,
+    "rows_span": [
+     31,
+     108
+    ],
+    "rows_total": 398
+   },
+   "plot_2023-11-07T150119Z": {
+    "class": "fence",
+    "cells": 1200,
+    "planned": 1200,
+    "source": "figshare-stream",
+    "h5_bytes_read": 549582841,
+    "rows_span": [
+     4,
+     111
+    ],
+    "rows_total": 303
+   },
+   "reconstruction1_2023-06-06T150714+0100": {
+    "class": "construction",
+    "cells": 1200,
+    "planned": 1200,
+    "source": "figshare-stream",
+    "h5_bytes_read": 557972079,
+    "rows_span": [
+     1,
+     113
+    ],
+    "rows_total": 506
+   },
+   "regularshit_2023-04-17T130103+0100": {
+    "class": "regular",
+    "cells": 1200,
+    "planned": 1200,
+    "source": "figshare-stream",
+    "h5_bytes_read": 1615012477,
+    "rows_span": [
+     263,
+     329
+    ],
+    "rows_total": 1171
+   },
+   "running_2023-04-17T122413+0100": {
+    "class": "running",
+    "cells": 1200,
+    "planned": 1200,
+    "source": "figshare-stream",
+    "h5_bytes_read": 553775234,
+    "rows_span": [
+     30,
+     112
+    ],
+    "rows_total": 556
+   },
+   "walking2_2023-04-17T122153+0100": {
+    "class": "walk",
+    "cells": 1019,
+    "planned": 1019,
+    "source": "figshare-stream",
+    "h5_bytes_read": 553774822,
+    "rows_span": [
+     15,
+     112
+    ],
+    "rows_total": 812
+   },
+   "walking_2023-04-17T121933+0100": {
+    "class": "walk",
+    "cells": 408,
+    "planned": 408,
+    "source": "figshare-stream",
+    "h5_bytes_read": 474096274,
+    "rows_span": [
+     6,
+     96
+    ],
+    "rows_total": 1010
+   }
+  },
+  "features": [
+   "band_2_5",
+   "band_5_10",
+   "band_10_20",
+   "band_20_40",
+   "band_40_80",
+   "band_80_160",
+   "band_160_320",
+   "band_320_640",
+   "band_640_1280",
+   "band_1280_2500",
+   "band_2500_5000",
+   "band_5000_10000",
+   "lvl_total",
+   "lvl_lf",
+   "lvl_peak_lf",
+   "centroid_khz",
+   "flatness",
+   "log_centroid",
+   "kurt_lf",
+   "skew_lf",
+   "kurt_diff",
+   "crest_diff",
+   "zcr_lf",
+   "env_std",
+   "env_range",
+   "env_peak_pos",
+   "spat_contrast_lf",
+   "spat_spread_lf",
+   "spat_std_lf",
+   "spat_corr_lf",
+   "spat_lag"
+  ],
+  "cells": 17170,
+  "cells_per_class": {
+   "car": 4154,
+   "fence": 3491,
+   "longboard": 2400,
+   "manipulation": 898,
+   "openclose": 1200,
+   "construction": 1200,
+   "regular": 1200,
+   "running": 1200,
+   "walk": 1427
+  },
+  "v1_all_features": {
+   "strict_leave_one_recording_out": {
+    "model": {
+     "n": 11472,
+     "accuracy": 0.2882670850767085,
+     "macro_recall": 0.23425795554625098,
+     "per_class_recall": {
+      "car": 0.3704862782859894,
+      "fence": 0.3967344600401031,
+      "longboard": 0.14458333333333334,
+      "walk": 0.025227750525578137
+     },
+     "most_confused_with": {
+      "car": {
+       "fence": 678,
+       "construction": 395,
+       "walk": 358
+      },
+      "fence": {
+       "regular": 938,
+       "car": 597,
+       "longboard": 217
+      },
+      "longboard": {
+       "openclose": 864,
+       "fence": 557,
+       "car": 357
+      },
+      "walk": {
+       "car": 402,
+       "construction": 312,
+       "running": 294
+      }
+     },
+     "confusion": {
+      "labels": [
+       "car",
+       "construction",
+       "fence",
+       "longboard",
+       "manipulation",
+       "openclose",
+       "regular",
+       "running",
+       "walk"
+      ],
+      "matrix": [
+       [
+        1539,
+        395,
+        678,
+        159,
+        6,
+        337,
+        332,
+        350,
+        358
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        597,
+        146,
+        1385,
+        217,
+        3,
+        49,
+        938,
+        22,
+        134
+       ],
+       [
+        357,
+        89,
+        557,
+        347,
+        9,
+        864,
+        100,
+        66,
+        11
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        402,
+        312,
+        162,
+        4,
+        14,
+        196,
+        7,
+        294,
+        36
+       ]
+      ]
+     }
+    },
+    "majority_class": {
+     "n": 11472,
+     "accuracy": 0.048291492329149234,
+     "macro_recall": 0.033341357727491576,
+     "per_class_recall": {
+      "car": 0.1333654309099663,
+      "fence": 0.0,
+      "longboard": 0.0,
+      "walk": 0.0
+     },
+     "most_confused_with": {
+      "car": {
+       "fence": 3600
+      },
+      "fence": {
+       "car": 3491
+      },
+      "longboard": {
+       "car": 2400
+      },
+      "walk": {
+       "car": 1427
+      }
+     },
+     "confusion": {
+      "labels": [
+       "car",
+       "construction",
+       "fence",
+       "longboard",
+       "manipulation",
+       "openclose",
+       "regular",
+       "running",
+       "walk"
+      ],
+      "matrix": [
+       [
+        554,
+        0,
+        3600,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3491,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2400,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1427,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "tested_classes": [
+     "car",
+     "fence",
+     "longboard",
+     "walk"
+    ],
+    "untestable_single_recording_classes": [
+     "construction",
+     "manipulation",
+     "openclose",
+     "regular",
+     "running"
+    ]
+   },
+   "weaker_time_block_within_recording": {
+    "model": {
+     "n": 5152,
+     "accuracy": 0.609277950310559,
+     "macro_recall": 0.608206269560093,
+     "per_class_recall": {
+      "car": 0.5746388443017657,
+      "construction": 0.5194444444444445,
+      "fence": 0.6217765042979942,
+      "longboard": 0.7944444444444444,
+      "manipulation": 0.9703703703703703,
+      "openclose": 0.5138888888888888,
+      "regular": 0.48333333333333334,
+      "running": 0.5111111111111111,
+      "walk": 0.48484848484848486
+     },
+     "most_confused_with": {
+      "car": {
+       "fence": 168,
+       "running": 82,
+       "construction": 79
+      },
+      "construction": {
+       "car": 83,
+       "walk": 32,
+       "running": 22
+      },
+      "fence": {
+       "car": 155,
+       "regular": 90,
+       "longboard": 54
+      },
+      "longboard": {
+       "fence": 54,
+       "car": 45,
+       "regular": 20
+      },
+      "manipulation": {
+       "running": 4,
+       "walk": 2,
+       "car": 1
+      },
+      "openclose": {
+       "car": 60,
+       "running": 38,
+       "longboard": 26
+      },
+      "regular": {
+       "fence": 155,
+       "car": 23,
+       "longboard": 6
+      },
+      "running": {
+       "walk": 53,
+       "openclose": 50,
+       "car": 39
+      },
+      "walk": {
+       "car": 73,
+       "fence": 51,
+       "construction": 39
+      }
+     },
+     "confusion": {
+      "labels": [
+       "car",
+       "construction",
+       "fence",
+       "longboard",
+       "manipulation",
+       "openclose",
+       "regular",
+       "running",
+       "walk"
+      ],
+      "matrix": [
+       [
+        716,
+        79,
+        168,
+        19,
+        16,
+        56,
+        32,
+        82,
+        78
+       ],
+       [
+        83,
+        187,
+        19,
+        7,
+        0,
+        9,
+        1,
+        22,
+        32
+       ],
+       [
+        155,
+        44,
+        651,
+        54,
+        0,
+        13,
+        90,
+        7,
+        33
+       ],
+       [
+        45,
+        6,
+        54,
+        572,
+        0,
+        19,
+        20,
+        1,
+        3
+       ],
+       [
+        1,
+        0,
+        0,
+        1,
+        262,
+        0,
+        0,
+        4,
+        2
+       ],
+       [
+        60,
+        20,
+        8,
+        26,
+        8,
+        185,
+        0,
+        38,
+        15
+       ],
+       [
+        23,
+        2,
+        155,
+        6,
+        0,
+        0,
+        174,
+        0,
+        0
+       ],
+       [
+        39,
+        20,
+        2,
+        1,
+        11,
+        50,
+        0,
+        184,
+        53
+       ],
+       [
+        73,
+        39,
+        51,
+        3,
+        0,
+        23,
+        5,
+        27,
+        208
+       ]
+      ]
+     }
+    },
+    "majority_class": {
+     "n": 5152,
+     "accuracy": 0.2418478260869565,
+     "macro_recall": 0.1111111111111111,
+     "per_class_recall": {
+      "car": 1.0,
+      "construction": 0.0,
+      "fence": 0.0,
+      "longboard": 0.0,
+      "manipulation": 0.0,
+      "openclose": 0.0,
+      "regular": 0.0,
+      "running": 0.0,
+      "walk": 0.0
+     },
+     "most_confused_with": {
+      "car": {},
+      "construction": {
+       "car": 360
+      },
+      "fence": {
+       "car": 1047
+      },
+      "longboard": {
+       "car": 720
+      },
+      "manipulation": {
+       "car": 270
+      },
+      "openclose": {
+       "car": 360
+      },
+      "regular": {
+       "car": 360
+      },
+      "running": {
+       "car": 360
+      },
+      "walk": {
+       "car": 429
+      }
+     },
+     "confusion": {
+      "labels": [
+       "car",
+       "construction",
+       "fence",
+       "longboard",
+       "manipulation",
+       "openclose",
+       "regular",
+       "running",
+       "walk"
+      ],
+      "matrix": [
+       [
+        1246,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        360,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1047,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        720,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        270,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        360,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        360,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        360,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        429,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "note": "same recordings on both sides (time-separated): optimistic, shown so every class has a number"
+   }
+  },
+  "v2_no_level_features": {
+   "strict_leave_one_recording_out": {
+    "model": {
+     "n": 11472,
+     "accuracy": 0.2178347280334728,
+     "macro_recall": 0.18649075863704115,
+     "per_class_recall": {
+      "car": 0.24723158401540685,
+      "fence": 0.28272701231738756,
+      "longboard": 0.18166666666666667,
+      "walk": 0.03433777154870357
+     },
+     "most_confused_with": {
+      "car": {
+       "fence": 1058,
+       "construction": 426,
+       "regular": 395
+      },
+      "fence": {
+       "regular": 1080,
+       "car": 790,
+       "longboard": 199
+      },
+      "longboard": {
+       "openclose": 850,
+       "fence": 469,
+       "car": 334
+      },
+      "walk": {
+       "construction": 368,
+       "car": 353,
+       "running": 289
+      }
+     },
+     "confusion": {
+      "labels": [
+       "car",
+       "construction",
+       "fence",
+       "longboard",
+       "manipulation",
+       "openclose",
+       "regular",
+       "running",
+       "walk"
+      ],
+      "matrix": [
+       [
+        1027,
+        426,
+        1058,
+        170,
+        13,
+        359,
+        395,
+        375,
+        331
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        790,
+        174,
+        987,
+        199,
+        2,
+        40,
+        1080,
+        30,
+        189
+       ],
+       [
+        334,
+        76,
+        469,
+        436,
+        7,
+        850,
+        154,
+        60,
+        14
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        353,
+        368,
+        147,
+        3,
+        13,
+        189,
+        16,
+        289,
+        49
+       ]
+      ]
+     }
+    },
+    "majority_class": {
+     "n": 11472,
+     "accuracy": 0.048291492329149234,
+     "macro_recall": 0.033341357727491576,
+     "per_class_recall": {
+      "car": 0.1333654309099663,
+      "fence": 0.0,
+      "longboard": 0.0,
+      "walk": 0.0
+     },
+     "most_confused_with": {
+      "car": {
+       "fence": 3600
+      },
+      "fence": {
+       "car": 3491
+      },
+      "longboard": {
+       "car": 2400
+      },
+      "walk": {
+       "car": 1427
+      }
+     },
+     "confusion": {
+      "labels": [
+       "car",
+       "construction",
+       "fence",
+       "longboard",
+       "manipulation",
+       "openclose",
+       "regular",
+       "running",
+       "walk"
+      ],
+      "matrix": [
+       [
+        554,
+        0,
+        3600,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3491,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2400,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1427,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "tested_classes": [
+     "car",
+     "fence",
+     "longboard",
+     "walk"
+    ],
+    "untestable_single_recording_classes": [
+     "construction",
+     "manipulation",
+     "openclose",
+     "regular",
+     "running"
+    ]
+   },
+   "weaker_time_block_within_recording": {
+    "model": {
+     "n": 5152,
+     "accuracy": 0.5430900621118012,
+     "macro_recall": 0.5728095035670362,
+     "per_class_recall": {
+      "car": 0.42776886035313,
+      "construction": 0.4888888888888889,
+      "fence": 0.4899713467048711,
+      "longboard": 0.7819444444444444,
+      "manipulation": 0.9740740740740741,
+      "openclose": 0.4888888888888889,
+      "regular": 0.525,
+      "running": 0.5055555555555555,
+      "walk": 0.4731934731934732
+     },
+     "most_confused_with": {
+      "car": {
+       "fence": 259,
+       "walk": 93,
+       "running": 90
+      },
+      "construction": {
+       "car": 69,
+       "walk": 47,
+       "fence": 26
+      },
+      "fence": {
+       "car": 222,
+       "regular": 146,
+       "longboard": 52
+      },
+      "longboard": {
+       "car": 59,
+       "fence": 37,
+       "regular": 22
+      },
+      "manipulation": {
+       "running": 4,
+       "car": 1,
+       "longboard": 1
+      },
+      "openclose": {
+       "running": 54,
+       "car": 52,
+       "longboard": 30
+      },
+      "regular": {
+       "fence": 143,
+       "car": 18,
+       "longboard": 9
+      },
+      "running": {
+       "openclose": 55,
+       "walk": 50,
+       "car": 44
+      },
+      "walk": {
+       "car": 97,
+       "construction": 47,
+       "running": 27
+      }
+     },
+     "confusion": {
+      "labels": [
+       "car",
+       "construction",
+       "fence",
+       "longboard",
+       "manipulation",
+       "openclose",
+       "regular",
+       "running",
+       "walk"
+      ],
+      "matrix": [
+       [
+        533,
+        88,
+        259,
+        20,
+        14,
+        69,
+        80,
+        90,
+        93
+       ],
+       [
+        69,
+        176,
+        26,
+        8,
+        0,
+        11,
+        4,
+        19,
+        47
+       ],
+       [
+        222,
+        43,
+        513,
+        52,
+        0,
+        14,
+        146,
+        8,
+        49
+       ],
+       [
+        59,
+        7,
+        37,
+        563,
+        0,
+        19,
+        22,
+        3,
+        10
+       ],
+       [
+        1,
+        0,
+        0,
+        1,
+        263,
+        0,
+        0,
+        4,
+        1
+       ],
+       [
+        52,
+        18,
+        4,
+        30,
+        7,
+        176,
+        0,
+        54,
+        19
+       ],
+       [
+        18,
+        0,
+        143,
+        9,
+        0,
+        0,
+        189,
+        0,
+        1
+       ],
+       [
+        44,
+        20,
+        1,
+        0,
+        8,
+        55,
+        0,
+        182,
+        50
+       ],
+       [
+        97,
+        47,
+        26,
+        1,
+        1,
+        21,
+        6,
+        27,
+        203
+       ]
+      ]
+     }
+    },
+    "majority_class": {
+     "n": 5152,
+     "accuracy": 0.2418478260869565,
+     "macro_recall": 0.1111111111111111,
+     "per_class_recall": {
+      "car": 1.0,
+      "construction": 0.0,
+      "fence": 0.0,
+      "longboard": 0.0,
+      "manipulation": 0.0,
+      "openclose": 0.0,
+      "regular": 0.0,
+      "running": 0.0,
+      "walk": 0.0
+     },
+     "most_confused_with": {
+      "car": {},
+      "construction": {
+       "car": 360
+      },
+      "fence": {
+       "car": 1047
+      },
+      "longboard": {
+       "car": 720
+      },
+      "manipulation": {
+       "car": 270
+      },
+      "openclose": {
+       "car": 360
+      },
+      "regular": {
+       "car": 360
+      },
+      "running": {
+       "car": 360
+      },
+      "walk": {
+       "car": 429
+      }
+     },
+     "confusion": {
+      "labels": [
+       "car",
+       "construction",
+       "fence",
+       "longboard",
+       "manipulation",
+       "openclose",
+       "regular",
+       "running",
+       "walk"
+      ],
+      "matrix": [
+       [
+        1246,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        360,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1047,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        720,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        270,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        360,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        360,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        360,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        429,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "note": "same recordings on both sides (time-separated): optimistic, shown so every class has a number"
+   }
+  },
+  "day_probe": {
+   "accuracy_predicting_day_of_car_recordings": 0.4629272989889263,
+   "chance": 0.5777563793933558,
+   "days_by_class": {
+    "car": [
+     "2023-04-17",
+     "2023-06-06"
+    ],
+    "construction": [
+     "2023-06-06"
+    ],
+    "fence": [
+     "2023-04-17",
+     "2023-11-07"
+    ],
+    "longboard": [
+     "2023-04-17"
+    ],
+    "manipulation": [
+     "2023-04-17"
+    ],
+    "openclose": [
+     "2023-04-17"
+    ],
+    "regular": [
+     "2023-04-17"
+    ],
+    "running": [
+     "2023-04-17"
+    ],
+    "walk": [
+     "2023-04-17"
+    ]
+   },
+   "note": "high accuracy = the features carry a recording-day/setup fingerprint, so a class recorded on one day only (construction: 06-06) can be 'recognised' by its day"
+  }
+ },
+ "minutes_campus": 5.25,
+ "bjtu": {
+  "files": 15418,
+  "files_by_split": {
+   "test": 3083,
+   "train": 12335
+  },
+  "recordings": 441,
+  "class_counts": {
+   "background": 2945,
+   "dig": 2512,
+   "knock": 2530,
+   "water": 2253,
+   "shake": 2728,
+   "walk": 2450
+  },
+  "v1_all_features": {
+   "official_split": {
+    "model": {
+     "n": 3083,
+     "accuracy": 0.9571845604930262,
+     "macro_recall": 0.9554375136010269,
+     "per_class_recall": {
+      "background": 0.9948979591836735,
+      "dig": 0.950199203187251,
+      "knock": 0.9545454545454546,
+      "shake": 0.9871794871794872,
+      "walk": 0.8857142857142857,
+      "water": 0.9600886917960089
+     },
+     "most_confused_with": {
+      "background": {
+       "shake": 1,
+       "water": 1,
+       "walk": 1
+      },
+      "dig": {
+       "walk": 12,
+       "knock": 9,
+       "water": 4
+      },
+      "knock": {
+       "dig": 15,
+       "walk": 6,
+       "background": 1
+      },
+      "shake": {
+       "water": 6,
+       "walk": 1
+      },
+      "walk": {
+       "dig": 29,
+       "water": 13,
+       "knock": 13
+      },
+      "water": {
+       "walk": 9,
+       "shake": 4,
+       "dig": 3
+      }
+     },
+     "confusion": {
+      "labels": [
+       "background",
+       "dig",
+       "knock",
+       "shake",
+       "walk",
+       "water"
+      ],
+      "matrix": [
+       [
+        585,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        0,
+        477,
+        9,
+        0,
+        12,
+        4
+       ],
+       [
+        1,
+        15,
+        483,
+        0,
+        6,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        539,
+        1,
+        6
+       ],
+       [
+        1,
+        29,
+        13,
+        0,
+        434,
+        13
+       ],
+       [
+        0,
+        3,
+        2,
+        4,
+        9,
+        433
+       ]
+      ]
+     }
+    },
+    "majority_class": {
+     "n": 3083,
+     "accuracy": 0.1907233214401557,
+     "macro_recall": 0.16666666666666666,
+     "per_class_recall": {
+      "background": 1.0,
+      "dig": 0.0,
+      "knock": 0.0,
+      "shake": 0.0,
+      "walk": 0.0,
+      "water": 0.0
+     },
+     "most_confused_with": {
+      "background": {},
+      "dig": {
+       "background": 502
+      },
+      "knock": {
+       "background": 506
+      },
+      "shake": {
+       "background": 546
+      },
+      "walk": {
+       "background": 490
+      },
+      "water": {
+       "background": 451
+      }
+     },
+     "confusion": {
+      "labels": [
+       "background",
+       "dig",
+       "knock",
+       "shake",
+       "walk",
+       "water"
+      ],
+      "matrix": [
+       [
+        588,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        502,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        506,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        546,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        490,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        451,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "train_files": 12335,
+    "test_files": 3083,
+    "test_recordings_also_in_train": "423/424",
+    "note": "official split is a random FILE split: cuts of one recording sit on both sides"
+   },
+   "grouped_by_recording_5fold": {
+    "model": {
+     "n": 15418,
+     "accuracy": 0.9422752626799844,
+     "macro_recall": 0.9399565459962297,
+     "per_class_recall": {
+      "background": 0.9911714770797962,
+      "dig": 0.9156050955414012,
+      "knock": 0.933201581027668,
+      "shake": 0.9750733137829912,
+      "walk": 0.8983673469387755,
+      "water": 0.9263204616067465
+     },
+     "most_confused_with": {
+      "background": {
+       "walk": 13,
+       "water": 5,
+       "shake": 5
+      },
+      "dig": {
+       "walk": 94,
+       "knock": 83,
+       "water": 22
+      },
+      "knock": {
+       "walk": 87,
+       "dig": 75,
+       "background": 6
+      },
+      "shake": {
+       "water": 46,
+       "walk": 15,
+       "dig": 4
+      },
+      "walk": {
+       "dig": 146,
+       "water": 50,
+       "knock": 41
+      },
+      "water": {
+       "walk": 109,
+       "shake": 24,
+       "dig": 22
+      }
+     },
+     "confusion": {
+      "labels": [
+       "background",
+       "dig",
+       "knock",
+       "shake",
+       "walk",
+       "water"
+      ],
+      "matrix": [
+       [
+        2919,
+        0,
+        3,
+        5,
+        13,
+        5
+       ],
+       [
+        10,
+        2300,
+        83,
+        3,
+        94,
+        22
+       ],
+       [
+        6,
+        75,
+        2361,
+        0,
+        87,
+        1
+       ],
+       [
+        1,
+        4,
+        2,
+        2660,
+        15,
+        46
+       ],
+       [
+        7,
+        146,
+        41,
+        5,
+        2201,
+        50
+       ],
+       [
+        5,
+        22,
+        6,
+        24,
+        109,
+        2087
+       ]
+      ]
+     }
+    },
+    "majority_class": {
+     "n": 15418,
+     "accuracy": 0.19101050719937734,
+     "macro_recall": 0.16666666666666666,
+     "per_class_recall": {
+      "background": 1.0,
+      "dig": 0.0,
+      "knock": 0.0,
+      "shake": 0.0,
+      "walk": 0.0,
+      "water": 0.0
+     },
+     "most_confused_with": {
+      "background": {},
+      "dig": {
+       "background": 2512
+      },
+      "knock": {
+       "background": 2530
+      },
+      "shake": {
+       "background": 2728
+      },
+      "walk": {
+       "background": 2450
+      },
+      "water": {
+       "background": 2253
+      }
+     },
+     "confusion": {
+      "labels": [
+       "background",
+       "dig",
+       "knock",
+       "shake",
+       "walk",
+       "water"
+      ],
+      "matrix": [
+       [
+        2945,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2512,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2530,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2728,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2450,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2253,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "n_groups": 441,
+    "classes_missing_from_a_training_fold": []
+   },
+   "grouped_by_date_3fold": {
+    "model": {
+     "n": 15418,
+     "accuracy": 0.7118951874432482,
+     "macro_recall": 0.7032005256885289,
+     "per_class_recall": {
+      "background": 0.9813242784380306,
+      "dig": 0.570859872611465,
+      "knock": 0.658893280632411,
+      "shake": 0.7276392961876833,
+      "walk": 0.5840816326530612,
+      "water": 0.6964047936085219
+     },
+     "most_confused_with": {
+      "background": {
+       "walk": 23,
+       "knock": 13,
+       "shake": 10
+      },
+      "dig": {
+       "walk": 451,
+       "water": 284,
+       "background": 192
+      },
+      "knock": {
+       "dig": 431,
+       "walk": 269,
+       "background": 131
+      },
+      "shake": {
+       "water": 631,
+       "walk": 86,
+       "dig": 25
+      },
+      "walk": {
+       "water": 448,
+       "dig": 378,
+       "knock": 138
+      },
+      "water": {
+       "walk": 256,
+       "shake": 254,
+       "dig": 144
+      }
+     },
+     "confusion": {
+      "labels": [
+       "background",
+       "dig",
+       "knock",
+       "shake",
+       "walk",
+       "water"
+      ],
+      "matrix": [
+       [
+        2890,
+        1,
+        13,
+        10,
+        23,
+        8
+       ],
+       [
+        192,
+        1434,
+        148,
+        3,
+        451,
+        284
+       ],
+       [
+        131,
+        431,
+        1667,
+        0,
+        269,
+        32
+       ],
+       [
+        1,
+        25,
+        0,
+        1985,
+        86,
+        631
+       ],
+       [
+        34,
+        378,
+        138,
+        21,
+        1431,
+        448
+       ],
+       [
+        8,
+        144,
+        22,
+        254,
+        256,
+        1569
+       ]
+      ]
+     }
+    },
+    "majority_class": {
+     "n": 15418,
+     "accuracy": 0.163575042158516,
+     "macro_recall": 0.14511820239748932,
+     "per_class_recall": {
+      "background": 0.6760611205432937,
+      "dig": 0.0,
+      "knock": 0.0,
+      "shake": 0.19464809384164222,
+      "walk": 0.0,
+      "water": 0.0
+     },
+     "most_confused_with": {
+      "background": {
+       "shake": 954
+      },
+      "dig": {
+       "background": 1703,
+       "shake": 809
+      },
+      "knock": {
+       "background": 1555,
+       "shake": 975
+      },
+      "shake": {
+       "background": 2197
+      },
+      "walk": {
+       "background": 1661,
+       "shake": 789
+      },
+      "water": {
+       "background": 1551,
+       "shake": 702
+      }
+     },
+     "confusion": {
+      "labels": [
+       "background",
+       "dig",
+       "knock",
+       "shake",
+       "walk",
+       "water"
+      ],
+      "matrix": [
+       [
+        1991,
+        0,
+        0,
+        954,
+        0,
+        0
+       ],
+       [
+        1703,
+        0,
+        0,
+        809,
+        0,
+        0
+       ],
+       [
+        1555,
+        0,
+        0,
+        975,
+        0,
+        0
+       ],
+       [
+        2197,
+        0,
+        0,
+        531,
+        0,
+        0
+       ],
+       [
+        1661,
+        0,
+        0,
+        789,
+        0,
+        0
+       ],
+       [
+        1551,
+        0,
+        0,
+        702,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "n_groups": 21,
+    "classes_missing_from_a_training_fold": []
+   }
+  },
+  "v2_no_level_features": {
+   "official_split": {
+    "model": {
+     "n": 3083,
+     "accuracy": 0.9549140447615958,
+     "macro_recall": 0.9531407503669796,
+     "per_class_recall": {
+      "background": 0.9914965986394558,
+      "dig": 0.9462151394422311,
+      "knock": 0.958498023715415,
+      "shake": 0.9853479853479854,
+      "walk": 0.8816326530612245,
+      "water": 0.9556541019955654
+     },
+     "most_confused_with": {
+      "background": {
+       "walk": 4,
+       "water": 1
+      },
+      "dig": {
+       "walk": 14,
+       "knock": 11,
+       "water": 2
+      },
+      "knock": {
+       "dig": 12,
+       "walk": 8,
+       "water": 1
+      },
+      "shake": {
+       "water": 6,
+       "walk": 1,
+       "dig": 1
+      },
+      "walk": {
+       "dig": 27,
+       "knock": 17,
+       "water": 12
+      },
+      "water": {
+       "walk": 11,
+       "shake": 6,
+       "dig": 2
+      }
+     },
+     "confusion": {
+      "labels": [
+       "background",
+       "dig",
+       "knock",
+       "shake",
+       "walk",
+       "water"
+      ],
+      "matrix": [
+       [
+        583,
+        0,
+        0,
+        0,
+        4,
+        1
+       ],
+       [
+        0,
+        475,
+        11,
+        0,
+        14,
+        2
+       ],
+       [
+        0,
+        12,
+        485,
+        0,
+        8,
+        1
+       ],
+       [
+        0,
+        1,
+        0,
+        538,
+        1,
+        6
+       ],
+       [
+        2,
+        27,
+        17,
+        0,
+        432,
+        12
+       ],
+       [
+        0,
+        2,
+        1,
+        6,
+        11,
+        431
+       ]
+      ]
+     }
+    },
+    "majority_class": {
+     "n": 3083,
+     "accuracy": 0.1907233214401557,
+     "macro_recall": 0.16666666666666666,
+     "per_class_recall": {
+      "background": 1.0,
+      "dig": 0.0,
+      "knock": 0.0,
+      "shake": 0.0,
+      "walk": 0.0,
+      "water": 0.0
+     },
+     "most_confused_with": {
+      "background": {},
+      "dig": {
+       "background": 502
+      },
+      "knock": {
+       "background": 506
+      },
+      "shake": {
+       "background": 546
+      },
+      "walk": {
+       "background": 490
+      },
+      "water": {
+       "background": 451
+      }
+     },
+     "confusion": {
+      "labels": [
+       "background",
+       "dig",
+       "knock",
+       "shake",
+       "walk",
+       "water"
+      ],
+      "matrix": [
+       [
+        588,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        502,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        506,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        546,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        490,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        451,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "train_files": 12335,
+    "test_files": 3083,
+    "test_recordings_also_in_train": "423/424",
+    "note": "official split is a random FILE split: cuts of one recording sit on both sides"
+   },
+   "grouped_by_recording_5fold": {
+    "model": {
+     "n": 15418,
+     "accuracy": 0.9387080036321183,
+     "macro_recall": 0.9363046315448132,
+     "per_class_recall": {
+      "background": 0.9915110356536503,
+      "dig": 0.9084394904458599,
+      "knock": 0.925296442687747,
+      "shake": 0.9758064516129032,
+      "walk": 0.8873469387755102,
+      "water": 0.929427430093209
+     },
+     "most_confused_with": {
+      "background": {
+       "walk": 16,
+       "water": 5,
+       "knock": 4
+      },
+      "dig": {
+       "walk": 103,
+       "knock": 83,
+       "water": 29
+      },
+      "knock": {
+       "walk": 112,
+       "dig": 71,
+       "background": 5
+      },
+      "shake": {
+       "water": 41,
+       "walk": 17,
+       "dig": 5
+      },
+      "walk": {
+       "dig": 147,
+       "knock": 63,
+       "water": 48
+      },
+      "water": {
+       "walk": 104,
+       "shake": 22,
+       "dig": 20
+      }
+     },
+     "confusion": {
+      "labels": [
+       "background",
+       "dig",
+       "knock",
+       "shake",
+       "walk",
+       "water"
+      ],
+      "matrix": [
+       [
+        2920,
+        0,
+        4,
+        0,
+        16,
+        5
+       ],
+       [
+        12,
+        2282,
+        83,
+        3,
+        103,
+        29
+       ],
+       [
+        5,
+        71,
+        2341,
+        0,
+        112,
+        1
+       ],
+       [
+        2,
+        5,
+        1,
+        2662,
+        17,
+        41
+       ],
+       [
+        13,
+        147,
+        63,
+        5,
+        2174,
+        48
+       ],
+       [
+        3,
+        20,
+        10,
+        22,
+        104,
+        2094
+       ]
+      ]
+     }
+    },
+    "majority_class": {
+     "n": 15418,
+     "accuracy": 0.19101050719937734,
+     "macro_recall": 0.16666666666666666,
+     "per_class_recall": {
+      "background": 1.0,
+      "dig": 0.0,
+      "knock": 0.0,
+      "shake": 0.0,
+      "walk": 0.0,
+      "water": 0.0
+     },
+     "most_confused_with": {
+      "background": {},
+      "dig": {
+       "background": 2512
+      },
+      "knock": {
+       "background": 2530
+      },
+      "shake": {
+       "background": 2728
+      },
+      "walk": {
+       "background": 2450
+      },
+      "water": {
+       "background": 2253
+      }
+     },
+     "confusion": {
+      "labels": [
+       "background",
+       "dig",
+       "knock",
+       "shake",
+       "walk",
+       "water"
+      ],
+      "matrix": [
+       [
+        2945,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2512,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2530,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2728,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2450,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2253,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "n_groups": 441,
+    "classes_missing_from_a_training_fold": []
+   },
+   "grouped_by_date_3fold": {
+    "model": {
+     "n": 15418,
+     "accuracy": 0.7521727850564276,
+     "macro_recall": 0.7443156003662889,
+     "per_class_recall": {
+      "background": 0.9796264855687606,
+      "dig": 0.6134554140127388,
+      "knock": 0.7272727272727273,
+      "shake": 0.7914222873900293,
+      "walk": 0.6151020408163266,
+      "water": 0.7390146471371505
+     },
+     "most_confused_with": {
+      "background": {
+       "walk": 27,
+       "knock": 16,
+       "shake": 10
+      },
+      "dig": {
+       "walk": 404,
+       "water": 244,
+       "knock": 171
+      },
+      "knock": {
+       "dig": 332,
+       "walk": 235,
+       "background": 104
+      },
+      "shake": {
+       "water": 478,
+       "walk": 74,
+       "dig": 15
+      },
+      "walk": {
+       "dig": 411,
+       "water": 322,
+       "knock": 161
+      },
+      "water": {
+       "walk": 254,
+       "shake": 166,
+       "dig": 138
+      }
+     },
+     "confusion": {
+      "labels": [
+       "background",
+       "dig",
+       "knock",
+       "shake",
+       "walk",
+       "water"
+      ],
+      "matrix": [
+       [
+        2885,
+        1,
+        16,
+        10,
+        27,
+        6
+       ],
+       [
+        150,
+        1541,
+        171,
+        2,
+        404,
+        244
+       ],
+       [
+        104,
+        332,
+        1840,
+        0,
+        235,
+        19
+       ],
+       [
+        1,
+        15,
+        1,
+        2159,
+        74,
+        478
+       ],
+       [
+        26,
+        411,
+        161,
+        23,
+        1507,
+        322
+       ],
+       [
+        8,
+        138,
+        22,
+        166,
+        254,
+        1665
+       ]
+      ]
+     }
+    },
+    "majority_class": {
+     "n": 15418,
+     "accuracy": 0.163575042158516,
+     "macro_recall": 0.14511820239748932,
+     "per_class_recall": {
+      "background": 0.6760611205432937,
+      "dig": 0.0,
+      "knock": 0.0,
+      "shake": 0.19464809384164222,
+      "walk": 0.0,
+      "water": 0.0
+     },
+     "most_confused_with": {
+      "background": {
+       "shake": 954
+      },
+      "dig": {
+       "background": 1703,
+       "shake": 809
+      },
+      "knock": {
+       "background": 1555,
+       "shake": 975
+      },
+      "shake": {
+       "background": 2197
+      },
+      "walk": {
+       "background": 1661,
+       "shake": 789
+      },
+      "water": {
+       "background": 1551,
+       "shake": 702
+      }
+     },
+     "confusion": {
+      "labels": [
+       "background",
+       "dig",
+       "knock",
+       "shake",
+       "walk",
+       "water"
+      ],
+      "matrix": [
+       [
+        1991,
+        0,
+        0,
+        954,
+        0,
+        0
+       ],
+       [
+        1703,
+        0,
+        0,
+        809,
+        0,
+        0
+       ],
+       [
+        1555,
+        0,
+        0,
+        975,
+        0,
+        0
+       ],
+       [
+        2197,
+        0,
+        0,
+        531,
+        0,
+        0
+       ],
+       [
+        1661,
+        0,
+        0,
+        789,
+        0,
+        0
+       ],
+       [
+        1551,
+        0,
+        0,
+        702,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "n_groups": 21,
+    "classes_missing_from_a_training_fold": []
+   }
+  }
+ },
+ "minutes_bjtu": 1.97
+}

@@ -604,7 +604,7 @@
    }
   }
  },
- "minutes_detection": 0.56,
+ "minutes_detection": 0.55,
  "localisation": {
   "n_stages": 50,
   "mean_ft_perf_to_nearest_pick": 13.770211260094893,

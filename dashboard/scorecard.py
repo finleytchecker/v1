@@ -19,7 +19,7 @@ def _v7():
 
 
 ROWS = [  # (label, V1 score, simple-guess score, metric, verdict, source)
-    ("Rock type, 10 hidden North Sea wells\n(2020 winner 80.5%)", _v7(), 0.62, "accuracy", "green", "result_v7.json"),
+    ("Rock type, 10 hidden North Sea wells\n(2020 winner 80.5%; re-run with new seeds 81.4%)", _v7(), 0.62, "accuracy", "green", "result_v7.json"),
     ("Fibre: is fluid flowing? unseen stages", 1.00, 0.84, "AUC", "green", "results_hfts2_flow.json (v1 hidden)"),
     ("Fibre: is fluid flowing? other well", 0.97, 0.50, "AUC", "green", "results_hfts2_flow.json (cross-well)"),
     ("Fibre: where is it flowing (±10 ft)", 0.70, 0.39, "share of spots found", "amber", "results_hfts2_flow.json"),

@@ -1,0 +1,22 @@
+{
+  "score": -0.4540879269916746,
+  "accuracy": 0.8135493516997966,
+  "seeds": [
+    2,
+    3
+  ],
+  "per_class": {
+    "sandstone": 0.783,
+    "shale": 0.959,
+    "sandstone/shale": 0.305,
+    "limestone": 0.692,
+    "chalk": 0.322,
+    "dolomite": 0.007,
+    "marl": 0.364,
+    "anhydrite": 0.586,
+    "halite": 0.978,
+    "coal": 0.766,
+    "tuff": 0.776
+  },
+  "minutes": 116.7
+}

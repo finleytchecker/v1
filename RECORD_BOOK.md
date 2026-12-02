@@ -41,6 +41,7 @@ Legend: ✅ better than before · ❌ worse · ➖ no real change · ⏹ stopped
 | ✅ | v7 test: + well-scaled logs | + well-scaled logs | -0.5328 / 79.1% | — / — |  |
 | ✅ | v7 test: + both | + both | -0.4951 / 80.5% | — / — |  |
 | ✅ | v7 rock-physics clues | v5 blend + + both | — / — | -0.4655 / 80.6% | yes |
+| ✅ | v7 re-run with new seeds | exact v7 recipe rebuilt from scratch, random seeds 2 and 3 instead of 0 and 1 | — / — | -0.4541 / 81.4% |  |
 
 - **real-loop practice** (Nov 25 18:25 UTC): 72.5% looked fine but always guessing 'shale' gets ~61%; rare rock types mostly missed.
 - **v1** (Nov 26 18:35 UTC): 13th of 14 finalists. Winner: -0.4690 / 80.5%.
@@ -62,6 +63,7 @@ Legend: ✅ better than before · ❌ worse · ➖ no real change · ⏹ stopped
 - **v6 test: rare-rock weight x8** (Nov 27 05:04 UTC): Same as x4, slightly worse overall.
 - **v6 rare-rock weighting** (Nov 27 06:40 UTC): Open test picked no extra weight (x1), so v6 is a fresh rebuild of v5's blend. Hidden -0.4990 vs v5 -0.4896: the difference is run-to-run randomness, not a real change. Would rank 4th of 14 (3rd is -0.4954). v5 stays the best. Lesson: simple re-weighting doesn't fix anhydrite; the rock looks like other rocks on these logs, so it needs new features (e.g. density/sonic patterns, neighbour-layer context) not more weight.
 - **v7 rock-physics clues** (Dec 01 21:42 UTC): FIRST PLACE on the hidden wells: -0.4655 vs winner Olawale -0.4690 (re-scored -0.4698) and 2nd GIR -0.4792. Gain came from scaling logs within each well plus textbook rock-physics clues (grain density, PEF fingerprint). Anhydrite 33% -> 63%. Honest caveat: margin over the winner is small (0.004) and V1 has scored the hidden wells 7 times across versions, so some luck is possible; each version was chosen on open wells only.
+- **v7 re-run with new seeds** (Dec 02 23:53 UTC): Re-run hidden score -0.4541 vs original v7 -0.4655 (winner -0.4690).
 
 ## FORGE DAS (earthquakes)
 

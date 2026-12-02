@@ -1,0 +1,50 @@
+"""One picture with every honest held-out result V1 has, next to the simple guess it has to beat.
+
+Numbers come from the result files / record book (see each row's source). Colour = verdict:
+green = proven on unseen data, amber = works but limited, red = not working on new places yet.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _v7():
+    p = ROOT / "benchmarks/force2020/result_v7.json"
+    return json.loads(p.read_text())["accuracy"] if p.exists() else 0.806
+
+
+ROWS = [  # (label, V1 score, simple-guess score, metric, verdict, source)
+    ("Rock type, 10 hidden North Sea wells\n(2020 winner 80.5%)", _v7(), 0.62, "accuracy", "green", "result_v7.json"),
+    ("Fibre: is fluid flowing? unseen stages", 1.00, 0.84, "AUC", "green", "results_hfts2_flow.json (v1 hidden)"),
+    ("Fibre: is fluid flowing? other well", 0.97, 0.50, "AUC", "green", "results_hfts2_flow.json (cross-well)"),
+    ("Fibre: where is it flowing (±10 ft)", 0.70, 0.39, "share of spots found", "amber", "results_hfts2_flow.json"),
+    ("Pipe leak, same city, new recordings", 0.98, 0.50, "AUC", "amber", "results_pipe_acoustic.json (Dongguan CV)"),
+    ("Pipe leak, a city it never heard", 0.50, 0.50, "AUC", "red", "results_pipe_acoustic.json (transfer)"),
+    ("Fibre event type, unseen days (research-only data)", 0.75, 0.17, "accuracy", "amber", "results_das_events.json (BJTU)"),
+    ("Fibre event type, unseen campus recordings", 0.29, 0.05, "accuracy", "red", "results_das_events.json (campus)"),
+]
+COL = {"green": "#3ee07f", "amber": "#ffb74d", "red": "#ff6b6b"}
+
+
+def pic_scorecard(save):
+    plt.rcParams.update({"figure.facecolor": "#000", "axes.facecolor": "#0b0b0b", "text.color": "#fff",
+                         "axes.labelcolor": "#fff", "xtick.color": "#ddd", "ytick.color": "#ddd", "font.size": 13})
+    fig, ax = plt.subplots(figsize=(12, 7.2))
+    n = len(ROWS)
+    for i, (lab, v, g, metric, verdict, _) in enumerate(ROWS):
+        y = n - 1 - i
+        ax.barh(y + 0.18, v, height=0.34, color=COL[verdict])
+        ax.barh(y - 0.18, g, height=0.34, color="#555")
+        ax.text(v + 0.01, y + 0.18, f"V1 {v:.1%}" if metric != "AUC" else f"V1 {v:.2f} AUC", va="center", fontsize=11)
+        ax.text(g + 0.01, y - 0.18, f"simple guess {g:.1%}" if metric != "AUC" else f"guess {g:.2f}", va="center",
+                fontsize=10, color="#bbb")
+    ax.set_yticks(range(n)); ax.set_yticklabels([r[0] for r in ROWS][::-1])
+    ax.set_xlim(0, 1.25); ax.set_xticks([0, .25, .5, .75, 1])
+    ax.set_title("Every honest test, on data V1 never trained on   (green = proven · amber = limited · red = not yet)",
+                 fontsize=13)
+    return save(fig, "scorecard.png")

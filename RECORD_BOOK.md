@@ -88,3 +88,43 @@ Legend: ✅ better than before · ❌ worse · ➖ no real change · ⏹ stopped
 - **v2: HGB acoustic features** (Dec 01 19:38 UTC): within-dataset grouped-CV AUC {'hongkong': 0.77, 'dongguan': 0.96, 'testbed': 0.93}; pooled AUC 0.83; train-on-two/test-on-third AUC {'hongkong': 0.56, 'dongguan': 0.52, 'testbed': 0.52}. Transfer across sites/sensors is the weak point: what separates leak from no-leak inside one dataset does not carry over to a new place and sensor.
 - **HK accelerometer only (leave-sensor-out)** (Dec 01 19:38 UTC): tiny (20 recordings, 5 sensors); treat as a sanity check only
 - **shortcut probe: HK recorder sample rate** (Dec 01 19:38 UTC): see per_class: high sample-rate AUC = the HK hydrophone within-CV number is suspect
+
+## Fiber: flow detection (HFTS-2)
+
+| | Experiment | What was tried | Open test | Hidden (honest) | Verified |
+|---|---|---|---|---|---|
+| 📍 | baseline: majority class (always flow) | no model: say 'flow' for every block | 0.5000 / 90.0% | 0.5000 / 93.3% |  |
+| 📍 | baseline: energy threshold (med) | one threshold on 'med', chosen on training stages (max catch - false alarm) | 0.9377 / 92.6% | 0.9694 / 97.6% | yes |
+| 📍 | baseline: energy threshold (d_first) | one threshold on 'd_first', chosen on training stages (max catch - false alarm) | 0.9205 / 90.0% | 0.8913 / 88.5% | yes |
+| ✅ | v1: HGB on causal block features | HistGradientBoosting on 14 causal per-block features (channel-energy stats, spatial contrast, change vs previous block / first block / running minimum, share of channels risen) | 0.9757 / 97.1% | 0.9951 / 98.2% | yes |
+| ➖ | v2: HGB snapshot-only features (no stage memory) | v1 without any history features: only this block's channel-energy stats and spatial contrast | 0.9738 / 96.7% | 0.9933 / 98.2% | yes |
+| ➖ | shortcut probe: time since stage start only | HGB on one feature: seconds since the stage file starts (no DAS at all) | 0.5849 / 74.3% | 0.8365 / 79.3% |  |
+| ✅ | where: energy rise vs perforation depths | per stage, channel energy during flow minus no-flow; pick k peaks (k = clusters); compare with perforation depths; random-pick baseline | 0.7315 / — | 0.7315 / — | yes |
+
+- **baseline: majority class (always flow)** (Dec 02 21:50 UTC): accuracy ~0.9 with a 100% false-alarm rate: accuracy alone is meaningless here; use catch rate, false alarms, AUC and onset delay
+- **baseline: energy threshold (med)** (Dec 02 21:50 UTC): hidden: catch 0.98, false alarm 0.12, onset delay (block end) median 43.0 s
+- **baseline: energy threshold (d_first)** (Dec 02 21:50 UTC): hidden: catch 0.90, false alarm 0.35, onset delay (block end) median 45.0 s
+- **v1: HGB on causal block features** (Dec 02 21:50 UTC): hidden: catch 0.98, false alarm 0.05, AUC 1.00, onset delay (block end) median 46.5 s (10/10 onsets). Cross-well AUC {'train_B3H_test_B4H': 0.97, 'train_B4H_test_B3H': 0.98}. Time resolution is capped by the vendor's 20/60-s blocks.
+- **v2: HGB snapshot-only features (no stage memory)** (Dec 02 21:50 UTC): hidden AUC 0.99 vs v1 1.00; cross-well AUC {'train_B3H_test_B4H': 0.98, 'train_B4H_test_B3H': 0.98}
+- **shortcut probe: time since stage start only** (Dec 02 21:50 UTC): position-only hidden AUC 0.84: the part of the DAS models' score above this is what the fibre adds
+- **where: energy rise vs perforation depths** (Dec 02 21:50 UTC): perforations found within 10 ft: 0.70 vs random 0.39; mean distance 13.8 ft vs random 19.5 ft; channel AUC 0.73
+
+## Fiber: event types
+
+| | Experiment | What was tried | Open test | Hidden (honest) | Verified |
+|---|---|---|---|---|---|
+| 📍 | campus baseline: majority class | no model: predict the training set's most common class | — / 24.2% | — / 4.8% |  |
+| ✅ | campus v1: HGB cell features | HistGradientBoosting on 27 features per labelled cell: 11 relative log band energies 5 Hz-10 kHz, level, centroid/flatness/rolloff/ZCR/kurtosis/skew/crest, envelope stats, and contrast/spread/correlation with +-3 neighbour channels | 0.6082 / 60.9% | 0.2343 / 28.8% | yes |
+| ❌ | campus v2: no level features | v1 without the absolute level features (total energy, peak) | 0.5728 / 54.3% | 0.1865 / 21.8% | yes |
+| ➖ | campus shortcut probe: recording day | predict the recording DAY of car recordings from features (trained on other classes' recordings of the same days) | — / — | 0.5778 / 46.3% |  |
+| ✅ | BJTU v1: HGB features [research-only] | HistGradientBoosting on 28 features per sample (relative log bands at the loudest of 12 positions, spatial spread, envelope + periodicity, kurtosis, DC level) | 0.9554 / 95.7% | 0.7032 / 71.2% | yes |
+| ✅ | BJTU v2 no-level: HGB features [research-only] | v1 without absolute level / DC features | 0.9531 / 95.5% | 0.7443 / 75.2% | yes |
+| 📍 | BJTU baseline: majority class [research-only] | predict the most common class | — / 19.1% | — / 16.4% |  |
+
+- **campus baseline: majority class** (Dec 02 22:05 UTC): hidden = leave-one-recording-out over car/fence/longboard/walk recordings
+- **campus v1: HGB cell features** (Dec 02 22:05 UTC): strict LORO macro recall 0.23 over [np.str_('car'), np.str_('fence'), np.str_('longboard'), np.str_('walk')] (majority 0.03); time-block within-recording macro recall 0.61 - the gap is how much is recording memory
+- **campus v2: no level features** (Dec 02 22:05 UTC): strict LORO macro recall 0.19 over [np.str_('car'), np.str_('fence'), np.str_('longboard'), np.str_('walk')] (majority 0.03); time-block within-recording macro recall 0.57 - the gap is how much is recording memory
+- **campus shortcut probe: recording day** (Dec 02 22:05 UTC): day accuracy 0.46 vs chance 0.58
+- **BJTU v1: HGB features [research-only]** (Dec 02 22:05 UTC): official acc 0.96 vs recording-grouped 0.94 vs date-grouped 0.71; water recall grouped 0.93, date-grouped 0.70. RESEARCH-ONLY licence.
+- **BJTU v2 no-level: HGB features [research-only]** (Dec 02 22:05 UTC): official acc 0.95 vs recording-grouped 0.94 vs date-grouped 0.75; water recall grouped 0.93, date-grouped 0.74. RESEARCH-ONLY licence. Dropping level/DC features raised the date-grouped score 0.71->0.75 (less setup memory).
+- **BJTU baseline: majority class [research-only]** (Dec 02 22:05 UTC): 6 roughly balanced classes: ~0.19

@@ -372,6 +372,10 @@ def build():
         if img:
             blocks.append(f"<h2>{title}</h2>{f'<p>{caption}</p>' if caption else ''}<img src='{img}' alt='{title}'>")
 
+    from dashboard import scorecard as sc
+    add("Scorecard: every honest test", sc.pic_scorecard(save),
+        "Each test uses data V1 never trained on. Grey bar = what a simple guess would score. "
+        "Fibre flow uses HFTS-2 (pump on/off as the answer key); pipe leaks use Hong Kong, Dongguan and a lab pipe.")
     add("Progress", pic_progress(book, cat, dls, real))
     add("The plan", pic_pipeline(state))
     add("Real data: practice rounds and the honest score", pic_real_rounds(book),

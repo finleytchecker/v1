@@ -940,3 +940,12 @@
   verified: false
   priority: 5
   notes: "Access is via Globus; the authors' slides say to create a Globus ID first. Not pursued (no accounts)."
+- id: cnlopb-nl-offshore-wells
+  dataset: cnlopb-nl-offshore-wells
+  module: fluid
+  title: "C-NLOPB Newfoundland offshore: 6 newer wells (Cappahayden C-85, K-67, K-67Z; Gale N-66; Hibernia K-39, K-39Z) - log CSVs + well/core/mud-log reports"
+  url: "https://home-cnlopb.hub.arcgis.com/ (well pages; files via https://www.arcgis.com/sharing/rest/content/items/<id>/data)"
+  method: "python3 -I tools/dig/cnlopb_dl.py (skips single files > 150 MB: 26 image/waveform logs)"
+  size_bytes: 4300000000
+  license: "C-NLOER public release data (check terms before commercial use)"
+  labels: "No lithology in the LAS/CSV logs; lithology is in End of Well Reports / mud logs (PDF, Excel) - needs extraction. Pointer from C-NLOER, Dec 3 2026."

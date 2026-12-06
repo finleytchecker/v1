@@ -27,6 +27,7 @@ ROWS = [  # (label, V1 score, simple-guess score, metric, verdict, source)
     ("Pipe leak, a city it never heard\n(re-tested Dec 7 with 5 sources: still ~0.5)", 0.50, 0.50, "AUC", "red", "results_pipe_acoustic.json (transfer)"),
     ("Fibre event type, unseen days (research-only data)", 0.75, 0.17, "accuracy", "amber", "results_das_events.json (BJTU)"),
     ("Fibre event type, unseen campus recordings", 0.29, 0.05, "accuracy", "red", "results_das_events.json (campus)"),
+    ("Fibre: vehicle passing? a city it never saw\n(4 sites: Brno, Granada, Tel Aviv, Xihua)", 0.37, 0.50, "AUC", "red", "results_das_vehicle_xsite.json (leave-one-site-out mean)"),
 ]
 COL = {"green": "#3ee07f", "amber": "#ffb74d", "red": "#ff6b6b"}
 

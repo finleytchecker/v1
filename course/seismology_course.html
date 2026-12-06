@@ -1,0 +1,215 @@
+<title>Seismology Skills Course</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: learning, phone-first
+   IDEA a seismograph drum: every lesson you finish is a quake recorded on the trace
+   PICTURE full-width seismogram, one spike per lesson, red when done
+   COLOUR paper white, graphite ink, recorder red #d22a1e, slate blue #2b4c7e
+   TYPE Archivo 800 display + Inter text
+   LAYOUT title + progress over full-width trace; then module bands, lessons as a single column of checkable rows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#16181c,#e9ecf1);--mute:light-dark(#5b616b,#a3aab5);--line:light-dark(#e3e6ea,#262b33);--soft:light-dark(#f3f5f8,#171b21);--red:light-dark(#d22a1e,#ff5a4b);--blue:light-dark(#2b4c7e,#8db4ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:var(--blue);text-underline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font:800 clamp(34px,6vw,52px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:800 clamp(24px,3.4vw,32px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;margin:0}
+h3{font:700 18px/1.3 Archivo,sans-serif;margin:0}
+.lede{color:var(--mute);max-width:62ch;margin:0}
+.top{display:grid;grid-template-columns:1fr auto;gap:16px 24px;align-items:end}
+.stat{text-align:right}
+.stat b{font:800 clamp(36px,6vw,56px)/1 Archivo,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--mute);font-size:14px}
+.fig{position:relative;height:clamp(150px,22vw,220px);margin-top:18px;border-block:1px solid var(--line)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:20px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin-bottom:4px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+nav.mods{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav.mods a{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+nav.mods a b{color:var(--red);font-variant-numeric:tabular-nums}
+.mod{border-top:1px solid var(--line)}
+.modhead{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:baseline;margin-bottom:6px}
+.modhead .n{color:var(--mute);font-size:14px;white-space:nowrap}
+.why{color:var(--mute);margin:4px 0 16px;max-width:70ch}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-bottom:18px}
+.res .card ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.res .card li{margin:4px 0}
+.res .card h3{font-size:15px}
+.lesson{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.lesson input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--red);cursor:pointer}
+.lesson h3 .k{color:var(--mute);font-weight:500}
+.lesson p{margin:4px 0 0}
+.lesson .do{background:var(--soft);border-left:3px solid var(--red);padding:8px 12px;border-radius:0 8px 8px 0;margin-top:8px;font-size:15px}
+.lesson .links{margin-top:6px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.lesson.done h3{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--red)}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.top{grid-template-columns:1fr}.stat{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.spike{transition:fill .4s,stroke .4s}}
+</style>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Seismology Skills Course</h1>
+    <p class="lede">The EarthScope/IRIS Seismology Skill Building Workshop, rebuilt from its public outline: 7 modules, 36 lessons, all free and online. Do about 2 lessons a sitting; tick each one off and it shows up as a quake on the drum below.</p>
+   </div>
+   <div class="stat"><b id="pct">0%</b><span id="cnt">0 of 36 lessons</span></div>
+  </div>
+  <div class="fig" id="drum" aria-label="Progress seismogram: one spike per lesson, red when done"><svg id="trace"></svg></div>
+  <div class="start">
+   <div class="card"><h3>1. Get a free Python lab</h3><p>Open <a href="https://colab.research.google.com/">Google Colab</a> in your phone browser and sign in with Google. In the first cell type <b>!pip install obspy</b> and press play. Tip: "Request desktop site" makes it roomier.</p></div>
+   <div class="card"><h3>2. Get a free Linux box</h3><p><a href="https://bellard.org/jslinux/vm.html?cpu=x86_64&url=alpine-x86_64.cfg&mem=256">JSLinux</a> runs a real Linux terminal in the browser. No install, works on a phone with the on-screen keyboard.</p></div>
+   <div class="card"><h3>3. How each lesson works</h3><p>Read what it teaches, watch the video for the module, then do the red "Do it" task. SAC lessons are done in ObsPy so they run on a phone.</p></div>
+  </div>
+  <nav class="mods" id="nav"></nav>
+ </div>
+</header>
+
+<main id="mods"></main>
+
+<footer class="band foot"><div class="wrap">
+ <p>Built from the public course outline on <a href="https://www.earthscope.org/education/skill-building-learning/courses/ssbw/">EarthScope</a> and the tutorial descriptions on <a href="https://serc.carleton.edu/teachearth/courses/241527.html">SERC Teach the Earth</a> (Brudzinski &amp; Hubenthal). The official graded assignments need an instructor login, so the practice tasks here are rewritten to use free public tools. The live webinar recordings are not public. Every video and link was checked on Dec 6, 2026. Old IRIS services <i>timeseries</i>, <i>traveltime</i> and <i>fdsnws/event</i> are retired: use timeseriesplot, ObsPy TauP and the USGS event service instead.</p>
+ <p>Ticks are saved in this browser only. <button id="reset" type="button">Clear my ticks</button></p>
+</div></footer>
+
+<script>
+{
+const Y=id=>"https://www.youtube.com/watch?v="+id;
+const SAC="https://moodle.glg.miamioh.edu/brudzimr/tutorials/SAC/";
+const OB="https://docs.obspy.org/tutorial/code_snippets/";
+const SL="https://seismo-live.github.io/html/";
+const M=[
+{id:"linux",t:"Linux & GMT",why:"Seismologists live in the command line. You learn to move around files, write little scripts, chop up earthquake tables with awk, and draw plots and maps with GMT.",
+ v:[["Command line basics, full course (freeCodeCamp)",Y("mABpAI-pCw0")],["Bash scripting for beginners (freeCodeCamp)",Y("tK9Oc6AEnR4")],["awk in 2 minutes",Y("fRZvwBevctA")],["Plotting with PyGMT (GMT team)",Y("Kb6TYvZcI_c")],["Seismic wave paths through the Earth (IRIS)",Y("T5KIy4AI3e0")],["Travel-time curves: how far away was that quake? (IRIS)",Y("1ZzEu2VziDI")]],
+ p:[["JSLinux terminal in your browser","https://bellard.org/jslinux/vm.html?cpu=x86_64&url=alpine-x86_64.cfg&mem=256"],["Try GMT online (Binder)","https://mybinder.org/v2/gh/GenericMappingTools/try-gmt/main?urlpath=%2Fdoc%2Ftree%2Flanding-page.ipynb"],["Software Carpentry: The Unix Shell","https://swcarpentry.github.io/shell-novice/"]],
+ r:[["GMT official tutorial","https://docs.generic-mapping-tools.org/latest/tutorial.html"],["Grymoire AWK guide","https://www.grymoire.com/Unix/Awk.html"],["TauP docs","https://taup.readthedocs.io/"]],
+ L:[
+ ["Linux 1: Basics","Make folders, move between them, list and look inside files: the moves you use every day.","In JSLinux: make a folder called quakes, cd into it, create a file with echo, then list it with ls -l.",[["SERC outline","https://serc.carleton.edu/teachearth/activities/245487.html"]]],
+ ["Linux 2: Next steps","Copy, move, delete, wildcards, and reading help pages so you can teach yourself any command.","Make 5 files named event1..event5, copy them into a backup folder with one wildcard command, then read man cp.",[["SERC outline","https://serc.carleton.edu/teachearth/activities/245488.html"]]],
+ ["Linux 3: Text editing and shell scripts","Edit files in a terminal editor and save a list of commands as a script you can rerun.","Write a script that makes a dated folder and prints how many files are in it. Run it twice.",[["SERC outline","https://serc.carleton.edu/teachearth/activities/245489.html"],["Shell scripts lesson","https://swcarpentry.github.io/shell-novice/06-script.html"]]],
+ ["Linux 4: Text processing with awk","awk pulls columns out of tables: perfect for earthquake catalogs (time, lat, lon, depth, magnitude).","Paste 5 lines of a quake catalog into a file and use awk to print only quakes above magnitude 4.",[["Grymoire AWK","https://www.grymoire.com/Unix/Awk.html"],["Get a real catalog (USGS)","https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.csv"]]],
+ ["Linux 5: GMT XY plots","Plot numbers as a graph: magnitude over time, depth against distance.","In Try GMT, plot the number of quakes per day for one week of the USGS feed.",[["GMT tutorial session 1","https://docs.generic-mapping-tools.org/latest/tutorial/bash/session-1.html"]]],
+ ["Linux 6: GMT maps","Draw coastlines and put earthquakes on a map, coloured by depth.","Map this week's M2.5+ quakes around the Pacific and colour them by depth. Where are the deep ones?",[["GMT tutorial","https://docs.generic-mapping-tools.org/latest/tutorial.html"]]],
+ ["Linux 7: Travel times and ray paths with TauP","How long P and S waves take to cross the Earth, and the paths they bend along.","In Colab, use ObsPy's TauP to get P and S arrival times for a quake 60 degrees away. Plot the ray paths.",[["ObsPy TauP example",OB+"travel_time.html"]]]]},
+{id:"sac",t:"Reading seismograms (SAC)",why:"SAC is the classic seismogram program. You learn to read waveforms, fetch data, filter out noise, and pick out P and S waves. On a phone you do the same steps in ObsPy.",
+ v:[["The Fourier transform, visually (3Blue1Brown)",Y("spUNpyF58BY")],["3-component seismograms (IRIS)",Y("Za_22xo7ZQQ")],["Three types of seismic waves (IRIS)",Y("ZESO9bNgZ-M")],["Directivity (USGS)",Y("4r8RnkPYY68")],["Convolution vs correlation",Y("3Iyo65hwWVs")]],
+ p:[["Plot a real seismogram from a link (IRIS)","https://service.iris.edu/irisws/timeseriesplot/1/query?net=IU&sta=ANMO&loc=00&cha=BHZ&start=2010-02-27T06:30:00&end=2010-02-27T07:30:00&bp=0.1-1"],["seismo-live: Fourier transform",SL+"Signal%20Processing/fourier_transform_wrapper.html"],["seismo-live: filter basics",SL+"Signal%20Processing/filter_basics_wrapper.html"]],
+ r:[["SAC tutorial by the course author (Brudzinski)",SAC+"index.html"],["Official SAC manual","https://ds.iris.edu/files/sac-manual/manual/tutorial.html"]],
+ L:[
+ ["SAC 1: Reading and writing data","What's inside a seismogram file: the samples plus a header with station, time and sample rate.","In Colab: st = obspy.read(), then print(st[0].stats) and st.plot(). Name every header field you see.",[["SAC tutorial",SAC+"readwrite.html"]]],
+ ["SAC 2: Getting seismic data","Ask a data centre for a station's recording of a real earthquake.","Download one hour from station IU.ANMO after the 2010 Chile M8.8 quake with the FDSN client.",[["SAC tutorial",SAC+"data.html"],["ObsPy FDSN client","https://docs.obspy.org/packages/obspy.clients.fdsn.html"]]],
+ ["SAC 3: Fourier analysis and filtering","Every wiggle is a mix of frequencies. Filters keep the ones you want and drop the rest.","Filter your ANMO record with a 0.1-1 Hz band-pass and compare it with the raw trace. Which waves got clearer?",[["SAC tutorial",SAC+"filter.html"],["ObsPy filtering",OB+"filtering_seismograms.html"]]],
+ ["SAC 4: Body waves","Spot P (push-pull, first) and S (shear, second) arrivals and use their gap to judge distance.","On your Chile record, mark P and S by eye, then check against TauP's predicted times.",[["SAC tutorial",SAC+"body.html"]]],
+ ["SAC 5: Earthquake source directivity","A rupture moving toward a station makes shorter, stronger pulses there, like a Doppler shift.","Watch the USGS directivity video, then compare the same quake at two stations on opposite sides.",[["SAC tutorial",SAC+"source.html"]]],
+ ["SAC 6: Convolution and cross-correlation","Cross-correlation slides one signal past another to find the best match and the time shift.","Cross-correlate the same event at two nearby stations to measure the arrival delay.",[["SAC tutorial",SAC+"conv-corr.html"]]]]},
+{id:"data",t:"EarthScope data tools",why:"Where real data lives and how to find it: browse quakes, find stations, check data quality, and download by URL or script.",
+ v:[["IRIS Earthquake Browser tutorial",Y("jlOMdHN_jVA")],["Finding data across data centres (IRIS webinar)",Y("qw9RCLq01dc")],["Surface waves (KIT)",Y("3bTI2g-dQ_A")]],
+ p:[["Earthquake Browser","https://www.earthscope.org/app/ieb/"],["Wilber 3","https://ds.iris.edu/wilber3/find_event"],["Seismic Monitor (live)","https://www.iris.edu/app/seismic-monitor/"],["GMAP station maps","https://ds.iris.edu/gmap/"]],
+ r:[["Web services index","https://service.iris.edu/"],["Fetch scripts tutorial","https://earthscope.github.io/fetch-scripts/docs/tutorial/"]],
+ L:[
+ ["Data 1: Earthquake Browser","Explore millions of quakes on a map; filter by size, depth and date and see the plate boundaries appear.","Show every M5+ quake from the last 10 years near Canada's west coast. Turn on 3D and describe the depth pattern.",[["Earthquake Browser","https://www.earthscope.org/app/ieb/"],["SERC outline","https://serc.carleton.edu/teachearth/activities/245465.html"]]],
+ ["Data 2: GMAP, MDA and MUSTANG","Find stations on a map, read their details, and check whether their data is good.","Find a station near Victoria BC in GMAP, open it in MDA, then check its noise in the MUSTANG browser.",[["GMAP","https://ds.iris.edu/gmap/"],["MDA","https://ds.iris.edu/mda/"],["MUSTANG","https://ds.iris.edu/mustang/databrowser/"]]],
+ ["Data 3: Web services","Data centres answer plain web links: change the link, get different data.","Use the station URL builder to list every broadband station in British Columbia.",[["Station builder","https://service.iris.edu/fdsnws/station/docs/1/builder/"],["USGS event service","https://earthquake.usgs.gov/fdsnws/event/1/"]]],
+ ["Data 4: dataselect and filtering","Download waveforms by URL and filter them on the fly.","Build a dataselect link for 10 minutes of IU.ANMO, then try timeseriesplot with bp=0.5-2.",[["dataselect builder","https://service.iris.edu/fdsnws/dataselect/docs/1/builder/"],["timeseriesplot help","https://service.iris.edu/irisws/timeseriesplot/docs/1/help/"]]],
+ ["Data 5: Surface waves and their speed","The big slow waves that roll along the surface. Long periods travel faster because they feel deeper, faster rock.","Plot a big distant quake at one station, find the surface waves, and estimate their speed from distance divided by time.",[["SERC outline","https://serc.carleton.edu/teachearth/activities/245451.html"]]],
+ ["Data 6: Fetch scripts","Small scripts that download lots of data in one go instead of clicking.","Read the fetch-scripts tutorial and write the command that would grab a day of data from one station.",[["Tutorial","https://earthscope.github.io/fetch-scripts/docs/tutorial/"]]]]},
+{id:"model",t:"Waveforms & modeling",why:"Line up many seismograms to see waves travel, find the Moho, read fault motion from beachballs, and locate an earthquake.",
+ v:[["Seismic Waves viewer tutorial (IRIS)",Y("rspUJRjoCQs")],["Refraction animation (IRIS)",Y("5_q5RuDCe1A")],["Focal mechanisms: what are beach balls? (IRIS)",Y("MomVOkyDdLo")],["Locating earthquakes (IRIS)",Y("D_I2zC-_NF4")],["Fault plane solutions (KIT)",Y("HX3Q5ljpEYQ")]],
+ p:[["Local Seismogram Viewer","https://www.earthscope.org/app/lsv/"],["Global Seismogram Viewer","https://www.earthscope.org/app/gsv/"],["Seismic Waves","https://www.earthscope.org/app/swaves/index.php"],["Triangulation app","https://www.iris.edu/app/triangulation/"]],
+ r:[["Shearer, Aspects of Observational Seismology (free notes)","https://igppweb.ucsd.edu/~shearer/CIT/Main.pdf"],["MIT 12.510 Intro to Seismology","https://ocw.mit.edu/courses/12-510-introduction-to-seismology-spring-2010/"]],
+ L:[
+ ["Model 1: Local seismograms and the Moho","Near a quake, waves that bounce off or bend along the base of the crust arrive in a tell-tale pattern that reveals its depth.","In the Local Seismogram Viewer, find where the refracted wave overtakes the direct wave and estimate crust thickness.",[["LSV","https://www.earthscope.org/app/lsv/"],["SERC outline","https://serc.carleton.edu/teachearth/activities/245490.html"]]],
+ ["Model 2: Global record sections and forward modeling","Stack seismograms by distance and the phases line up into curves you can match with a model of the Earth.","In the Global Seismogram Viewer, find P, S and the PKP shadow zone for a big quake.",[["GSV","https://www.earthscope.org/app/gsv/"],["SERC outline","https://serc.carleton.edu/teachearth/activities/245498.html"]]],
+ ["Model 3: Focal mechanisms","A beachball shows which way a fault slipped: normal, reverse or strike-slip.","Plot three beachballs in Colab (one of each type) and match them to the faults in the IRIS video.",[["ObsPy beachballs",OB+"beachball_plot.html"]]],
+ ["Model 4: Earthquake location principles","Three stations and the S-minus-P time at each pin down where a quake happened.","Locate the practice quake in the Triangulation app, then explain why two stations aren't enough.",[["Triangulation","https://www.iris.edu/app/triangulation/"],["SERC outline","https://serc.carleton.edu/teachearth/activities/245464.html"]]],
+ ["Model 5: Locating with a script","Computers try many locations and keep the one whose predicted times best match the picks.","Run the seismo-live hypocentre notebook and change one pick time. How far does the location move?",[["seismo-live notebook",SL+"Seismic%20Inverse%20Problems/Earthquake%20Location/el_hypocenter_wrapper.html"]]]]},
+{id:"python",t:"Python & ObsPy",why:"Python is the main tool now. You learn the basics with earthquake maths, then NumPy, Matplotlib, Pandas and ObsPy on real events like the 2018 Kilauea eruption.",
+ v:[["ObsPy tutorial part 1 (Lion Krischer)",Y("fy2IeyADcXE")],["Data analysis with Python (freeCodeCamp)",Y("r-uOLxNrNk8")],["Kilauea caldera collapse 2018 (IRIS)",Y("rs6wWBDbnLc")],["ObsPy intro (SPIN)",Y("HeNK0ZXg5go")]],
+ p:[["Google Colab","https://colab.research.google.com/"],["seismo-live ObsPy series",SL+"ObsPy/00_Introduction_wrapper.html"],["seismo-live Python crash course",SL+"Python%20Introduction/Python_Crash_Course_wrapper.html"]],
+ r:[["ObsPy tutorial","https://docs.obspy.org/tutorial/"],["NumPy for absolute beginners","https://numpy.org/doc/stable/user/absolute_beginners.html"],["pandas getting started","https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"]],
+ L:[
+ ["Python 1: Intro and aftershock rates","Variables, loops and print, used on two real formulas: quake energy and Omori's law for how aftershocks fade.","Compute energy for M5, M6, M7 (log10 E = 1.5M + 4.8) and print how many times bigger each step is. Then loop Omori's rate n(t)=K/(c+t)^p over 30 days.",[["SERC outline","https://serc.carleton.edu/teachearth/activities/244900.html"]]],
+ ["Python 2: NumPy and Matplotlib","Fast maths on whole arrays and clean plots.","Redo the Omori loop with one NumPy line and plot it on log-log axes. Why is it a straight line?",[["Matplotlib pyplot","https://matplotlib.org/stable/tutorials/pyplot.html"],["SERC outline","https://serc.carleton.edu/teachearth/activities/244920.html"]]],
+ ["Python 3: Pandas and an earthquake cross-section","Load a catalog as a table, filter it, and plot depth against distance to see a sinking plate.","Load the USGS month catalog with pd.read_csv, keep quakes near Japan, and plot depth vs longitude.",[["SERC outline","https://serc.carleton.edu/teachearth/activities/244996.html"]]],
+ ["Python 4: Intro to ObsPy","ObsPy reads, downloads, filters and plots seismograms in a few lines.","Follow seismo-live ObsPy 01 and 02, then download and plot any quake from this week.",[["ObsPy tutorial","https://docs.obspy.org/tutorial/"],["SERC outline","https://serc.carleton.edu/teachearth/activities/245069.html"]]],
+ ["Python 5: ObsPy and the 2018 Kilauea eruption","Use real data from a volcano in crisis: count quakes and watch the summit collapses.","Get the catalog for Kilauea May-Aug 2018 and plot quakes per day. Mark the big collapse events.",[["SERC outline","https://serc.carleton.edu/teachearth/activities/245070.html"]]],
+ ["Python 6: ObsPy and cross-correlation","Measure exact time shifts between similar waveforms, the basis of precise relocation.","Run the ObsPy pick-correction example and explain what the correlation value tells you.",[["ObsPy xcorr example",OB+"xcorr_pick_correction.html"]]]]},
+{id:"jupyter",t:"Jupyter notebooks",why:"Notebooks mix code, plots and notes so others can follow your work. You finish by reproducing a famous result: the world went quiet during COVID lockdowns.",
+ v:[["Get started with Google Colab",Y("LevQ4efYieU")],["Spectrograms explained",Y("0loVfl2Lq4s")],["Git and GitHub for beginners",Y("RGOj5yH7evk")],["Thomas Lecocq: global seismic quieting during COVID-19",Y("DCRMtyVkJ2k")]],
+ p:[["Colab welcome notebook","https://colab.research.google.com/notebooks/intro.ipynb"],["Try Jupyter (no account)","https://jupyter.org/try"],["SeismoRMS COVID noise notebook","https://mybinder.org/v2/gh/ThomasLecocq/SeismoRMS/master"]],
+ r:[["Lecocq et al. 2020, Science (free copy)","https://authors.library.caltech.edu/104578"],["ObsPy spectrograms",OB+"plotting_spectrograms.html"]],
+ L:[
+ ["Jupyter 1: Using an online notebook","Run cells, change them and rerun; text cells explain what the code does.","Open the Colab welcome notebook, run every cell, and add one text cell in your own words.",[["SERC outline","https://serc.carleton.edu/teachearth/activities/245395.html"]]],
+ ["Jupyter 2: Your own notebook","Build a clean notebook from scratch: title, steps, code, plots, conclusion.","Turn your Python 3 cross-section into a tidy notebook someone else could follow.",[["SERC outline","https://serc.carleton.edu/teachearth/activities/245396.html"]]],
+ ["Jupyter 3: Spectrograms","A spectrogram shows which frequencies are present over time: quakes, traffic and wind all look different.","Make a spectrogram of a quake record. Point out the quake and the background noise.",[["ObsPy spectrogram",OB+"plotting_spectrograms.html"],["SERC outline","https://serc.carleton.edu/teachearth/activities/245397.html"]]],
+ ["Jupyter 4: GitHub and instrument response","Share code on GitHub, and convert raw counts into real ground motion by removing the instrument response.","Remove the response from an ANMO record to get velocity in m/s. Save the notebook to a GitHub repo.",[["seismo-live instrument response",SL+"General%20Seismology/instrument_response_wrapper.html"],["remove_response docs","https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.remove_response.html"]]],
+ ["Jupyter 5: Seismic noise during COVID-19","People shaking the ground (traffic, factories) drops when cities lock down, and seismometers saw it worldwide.","Run SeismoRMS on a city station for spring 2020 and find the day the noise dropped.",[["SeismoRMS","https://mybinder.org/v2/gh/ThomasLecocq/SeismoRMS/master"],["SERC outline","https://serc.carleton.edu/teachearth/activities/245444.html"]]]]},
+{id:"gnss",t:"Bonus: GPS ground motion",why:"GPS stations measure the ground creeping millimetres a year. Plot their motion, remove the steady trend, and see what's left.",
+ v:[["How to use the GPS Velocity Viewer",Y("9HpFeu80esM")],["Open GPS data at UNAVCO",Y("A4GhjpZTIsM")],["GNSS time series viewer",Y("YSvYVJw6ATI")]],
+ p:[["Nevada Geodetic Lab station P395","https://geodesy.unr.edu/NGLStationPages/stations/P395.sta"],["GPS Velocity Viewer","https://www.unavco.org/software/visualization/GPS-Velocity-Viewer/GPS-Velocity-Viewer.html"]],
+ r:[["Graphing GPS data (SERC)","https://serc.carleton.edu/NAGTWorkshops/geodesy/activities/247702.html"],["GETSI: getting started with GPS","https://serc.carleton.edu/getsi/teaching_materials/gps_strain/unit3.html"]],
+ L:[
+ ["GPS 1: Station motion over time","Read north, east and up plots, fit the steady trend, and look at what's left over.","Open a Vancouver Island station in the Velocity Viewer. Which way is it moving and why? (Hint: the Juan de Fuca plate.)",[["GPS Velocity Viewer","https://www.unavco.org/software/visualization/GPS-Velocity-Viewer/GPS-Velocity-Viewer.html"]]],
+ ["Final project: your own quake notebook","The workshop's capstone: pick any earthquake, fetch the data, process it and explain what you found.","Pick a quake near BC. In one Colab notebook: map it, download 3 stations, filter, mark P and S, and write 5 sentences on what you learned.",[["ObsPy tutorial","https://docs.obspy.org/tutorial/"]]]]}
+];
+const KEY="ssbw-done";
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const A=([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`;
+const ids=[];
+document.getElementById("mods").innerHTML=M.map((m,mi)=>`
+<section class="band mod" id="${m.id}"><div class="wrap">
+ <div class="modhead"><h2>Module ${mi+1}: ${esc(m.t)}</h2><span class="n" data-m="${m.id}"></span></div>
+ <p class="why">${esc(m.why)}</p>
+ <div class="res">
+  <div class="card"><h3>Watch</h3><ul>${m.v.map(x=>`<li>${A(x)}</li>`).join("")}</ul></div>
+  <div class="card"><h3>Practice tools</h3><ul>${m.p.map(x=>`<li>${A(x)}</li>`).join("")}</ul></div>
+  <div class="card"><h3>Read</h3><ul>${m.r.map(x=>`<li>${A(x)}</li>`).join("")}</ul></div>
+ </div>
+ ${m.L.map((l,li)=>{const id=m.id+li;ids.push(id);return `
+ <div class="lesson" id="l-${id}">
+  <input type="checkbox" id="c-${id}" data-id="${id}" aria-label="Mark ${esc(l[0])} done">
+  <div><h3><label for="c-${id}">${esc(l[0])}</label></h3><p>${esc(l[1])}</p>
+  <div class="do"><b>Do it:</b> ${esc(l[2])}</div>
+  <div class="links">${l[3].map(A).join("")}</div></div>
+ </div>`}).join("")}
+</div></section>`).join("");
+const svg=document.getElementById("trace"),box=document.getElementById("drum");
+function drawTrace(){
+ const W=box.clientWidth,H=box.clientHeight,mid=H/2,n=ids.length,pad=12;
+ let s=7,r=()=>(s=s*16807%2147483647)/2147483647;
+ let pts=[],x=0;
+ for(;x<=W;x+=2)pts.push(`${x},${(mid+(r()-.5)*4).toFixed(1)}`);
+ let spikes=ids.map((id,i)=>{
+  const cx=pad+(W-2*pad)*(i+.5)/n,on=!!done[id],a=(on?.42:.14)*H,w=Math.max(6,(W-2*pad)/n*.7);
+  let d=`M${(cx-w/2).toFixed(1)},${mid}`;
+  for(let k=1;k<=8;k++){const t=k/8,amp=a*Math.sin(k*1.9)*Math.exp(-2.2*t);d+=` L${(cx-w/2+w*t).toFixed(1)},${(mid-amp).toFixed(1)}`}
+  return `<path class="spike" d="${d}" fill="none" stroke="${on?"var(--red)":"var(--mute)"}" stroke-width="${on?2:1.2}" stroke-linejoin="round"/>`;
+ }).join("");
+ const ticks=M.map((m,mi)=>{let first=ids.indexOf(m.id+"0");const tx=pad+(W-2*pad)*first/n;return `<line x1="${tx}" x2="${tx}" y1="${H-18}" y2="${H}" stroke="var(--line)"/>${W>520||mi%2==0?`<text x="${tx+4}" y="${H-5}" font-size="13" fill="var(--mute)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">M${mi+1}</text>`:""}`}).join("");
+ svg.innerHTML=`<polyline points="${pts.join(" ")}" fill="none" stroke="var(--line)" stroke-width="1"/>${spikes}${ticks}`;
+}
+function update(){
+ const c=ids.filter(i=>done[i]).length;
+ document.getElementById("pct").textContent=Math.round(100*c/ids.length)+"%";
+ document.getElementById("cnt").textContent=`${c} of ${ids.length} lessons`;
+ document.getElementById("nav").innerHTML=M.map((m,mi)=>{const k=m.L.filter((_,li)=>done[m.id+li]).length;return `<a href="#${m.id}">${mi+1}. ${esc(m.t)} <b>${k}/${m.L.length}</b></a>`}).join("");
+ document.querySelectorAll("[data-m]").forEach(e=>{const m=M.find(x=>x.id==e.dataset.m);e.textContent=`${m.L.filter((_,li)=>done[m.id+li]).length} of ${m.L.length} done`});
+ ids.forEach(id=>{document.getElementById("c-"+id).checked=!!done[id];document.getElementById("l-"+id).classList.toggle("done",!!done[id])});
+ drawTrace();
+}
+document.getElementById("mods").addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)done[id]=Date.now();else delete done[id];save();update()});
+document.getElementById("reset").addEventListener("click",()=>{done={};save();update()});
+const ro=new ResizeObserver(drawTrace);ro.observe(box);
+update();
+}
+</script>

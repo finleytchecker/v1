@@ -39,6 +39,20 @@
     "groups": 61,
     "leak_windows": 1920,
     "noleak_windows": 520
+   },
+   "sheffield": {
+    "windows": 4900,
+    "recordings": 245,
+    "groups": 8,
+    "leak_windows": 4040,
+    "noleak_windows": 860
+   },
+   "vietnam": {
+    "windows": 24,
+    "recordings": 12,
+    "groups": 12,
+    "leak_windows": 16,
+    "noleak_windows": 8
    }
   },
   "grouping": {
@@ -47,6 +61,8 @@
    "testbed": "run (topology+leak type+flow), H1/H2 together"
   }
  },
+ "sheffield": "test folder (leak aperture + pressure); every accelerometer of that test together",
+ "vietnam": "single file (preview: 12 clips of 2 s)",
  "variants": {
   "v1": {
    "tried": "HistGradientBoosting on 46 hand features (log relative band energies 20-1600 Hz, centroid, flatness, rolloff, ZCR, kurtosis, 13 MFCC-like cepstra, frame-to-frame stability, log RMS)",
@@ -244,28 +260,156 @@
        "roc_auc": 0.5
       }
      }
+    },
+    "sheffield": {
+     "folds": 5,
+     "n_groups": 8,
+     "model": {
+      "window": {
+       "n": 4900,
+       "n_leak": 4040,
+       "n_noleak": 860,
+       "accuracy": 0.8187755102040817,
+       "catch_rate": 0.8222772277227722,
+       "false_alarm_rate": 0.19767441860465115,
+       "roc_auc": 0.9330140455906055
+      },
+      "recording": {
+       "n": 245,
+       "n_leak": 202,
+       "n_noleak": 43,
+       "accuracy": 0.8081632653061225,
+       "catch_rate": 0.8118811881188119,
+       "false_alarm_rate": 0.20930232558139536,
+       "roc_auc": 0.9381763757771127
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 4900,
+       "n_leak": 4040,
+       "n_noleak": 860,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 245,
+       "n_leak": 202,
+       "n_noleak": 43,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "window": {
+       "n": 4900,
+       "n_leak": 4040,
+       "n_noleak": 860,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 245,
+       "n_leak": 202,
+       "n_noleak": 43,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
+    },
+    "vietnam": {
+     "folds": 4,
+     "n_groups": 12,
+     "model": {
+      "window": {
+       "n": 24,
+       "n_leak": 16,
+       "n_noleak": 8,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 12,
+       "n_leak": 8,
+       "n_noleak": 4,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 24,
+       "n_leak": 16,
+       "n_noleak": 8,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 12,
+       "n_leak": 8,
+       "n_noleak": 4,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "window": {
+       "n": 24,
+       "n_leak": 16,
+       "n_noleak": 8,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 12,
+       "n_leak": 8,
+       "n_noleak": 4,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
     }
    },
    "cross_dataset_transfer": {
-    "train_dongguan+testbed__test_hongkong": {
+    "train_dongguan+testbed+sheffield+vietnam__test_hongkong": {
      "model": {
       "window": {
        "n": 1614,
        "n_leak": 784,
        "n_noleak": 830,
-       "accuracy": 0.49814126394052044,
-       "catch_rate": 0.5778061224489796,
-       "false_alarm_rate": 0.5771084337349398,
-       "roc_auc": 0.49120205311040077
+       "accuracy": 0.42131350681536556,
+       "catch_rate": 0.4528061224489796,
+       "false_alarm_rate": 0.608433734939759,
+       "roc_auc": 0.4046809687730514
       },
       "recording": {
        "n": 140,
        "n_leak": 70,
        "n_noleak": 70,
-       "accuracy": 0.4857142857142857,
-       "catch_rate": 0.5857142857142857,
-       "false_alarm_rate": 0.6142857142857143,
-       "roc_auc": 0.4920408163265306
+       "accuracy": 0.44285714285714284,
+       "catch_rate": 0.35714285714285715,
+       "false_alarm_rate": 0.4714285714285714,
+       "roc_auc": 0.4279591836734694
       }
      },
      "always_leak": {
@@ -310,25 +454,25 @@
       }
      }
     },
-    "train_hongkong+testbed__test_dongguan": {
+    "train_hongkong+testbed+sheffield+vietnam__test_dongguan": {
      "model": {
       "window": {
        "n": 1000,
        "n_leak": 500,
        "n_noleak": 500,
-       "accuracy": 0.562,
-       "catch_rate": 0.802,
-       "false_alarm_rate": 0.678,
-       "roc_auc": 0.647792
+       "accuracy": 0.561,
+       "catch_rate": 0.854,
+       "false_alarm_rate": 0.732,
+       "roc_auc": 0.6591560000000001
       },
       "recording": {
        "n": 658,
        "n_leak": 499,
        "n_noleak": 159,
-       "accuracy": 0.6838905775075987,
-       "catch_rate": 0.8016032064128257,
-       "false_alarm_rate": 0.6855345911949685,
-       "roc_auc": 0.6729811824907677
+       "accuracy": 0.7082066869300911,
+       "catch_rate": 0.8537074148296593,
+       "false_alarm_rate": 0.7484276729559748,
+       "roc_auc": 0.6916852573070669
       }
      },
      "always_leak": {
@@ -373,25 +517,25 @@
       }
      }
     },
-    "train_hongkong+dongguan__test_testbed": {
+    "train_hongkong+dongguan+sheffield+vietnam__test_testbed": {
      "model": {
       "window": {
        "n": 2440,
        "n_leak": 1920,
        "n_noleak": 520,
-       "accuracy": 0.2528688524590164,
-       "catch_rate": 0.11614583333333334,
-       "false_alarm_rate": 0.2423076923076923,
-       "roc_auc": 0.41010516826923077
+       "accuracy": 0.25040983606557377,
+       "catch_rate": 0.0875,
+       "false_alarm_rate": 0.14807692307692308,
+       "roc_auc": 0.47935697115384623
       },
       "recording": {
        "n": 122,
        "n_leak": 96,
        "n_noleak": 26,
        "accuracy": 0.21311475409836064,
-       "catch_rate": 0.041666666666666664,
-       "false_alarm_rate": 0.15384615384615385,
-       "roc_auc": 0.39062500000000006
+       "catch_rate": 0.020833333333333332,
+       "false_alarm_rate": 0.07692307692307693,
+       "roc_auc": 0.46594551282051283
       }
      },
      "always_leak": {
@@ -415,23 +559,149 @@
       }
      },
      "majority_class": {
-      "class": "no_leak",
+      "class": "leak",
       "window": {
        "n": 2440,
        "n_leak": 1920,
        "n_noleak": 520,
-       "accuracy": 0.21311475409836064,
-       "catch_rate": 0.0,
-       "false_alarm_rate": 0.0,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
        "roc_auc": 0.5
       },
       "recording": {
        "n": 122,
        "n_leak": 96,
        "n_noleak": 26,
-       "accuracy": 0.21311475409836064,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
+    },
+    "train_hongkong+dongguan+testbed+vietnam__test_sheffield": {
+     "model": {
+      "window": {
+       "n": 4900,
+       "n_leak": 4040,
+       "n_noleak": 860,
+       "accuracy": 0.17551020408163265,
        "catch_rate": 0.0,
        "false_alarm_rate": 0.0,
+       "roc_auc": 0.6086135735666591
+      },
+      "recording": {
+       "n": 245,
+       "n_leak": 202,
+       "n_noleak": 43,
+       "accuracy": 0.17551020408163265,
+       "catch_rate": 0.0,
+       "false_alarm_rate": 0.0,
+       "roc_auc": 0.6045360349988487
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 4900,
+       "n_leak": 4040,
+       "n_noleak": 860,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 245,
+       "n_leak": 202,
+       "n_noleak": 43,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "class": "leak",
+      "window": {
+       "n": 4900,
+       "n_leak": 4040,
+       "n_noleak": 860,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 245,
+       "n_leak": 202,
+       "n_noleak": 43,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
+    },
+    "train_hongkong+dongguan+testbed+sheffield__test_vietnam": {
+     "model": {
+      "window": {
+       "n": 24,
+       "n_leak": 16,
+       "n_noleak": 8,
+       "accuracy": 0.4166666666666667,
+       "catch_rate": 0.1875,
+       "false_alarm_rate": 0.125,
+       "roc_auc": 0.5625
+      },
+      "recording": {
+       "n": 12,
+       "n_leak": 8,
+       "n_noleak": 4,
+       "accuracy": 0.4166666666666667,
+       "catch_rate": 0.125,
+       "false_alarm_rate": 0.0,
+       "roc_auc": 0.5
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 24,
+       "n_leak": 16,
+       "n_noleak": 8,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 12,
+       "n_leak": 8,
+       "n_noleak": 4,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "class": "leak",
+      "window": {
+       "n": 24,
+       "n_leak": 16,
+       "n_noleak": 8,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 12,
+       "n_leak": 8,
+       "n_noleak": 4,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
        "roc_auc": 0.5
       }
      }
@@ -439,42 +709,42 @@
    },
    "pooled_cv": {
     "folds": 5,
-    "n_groups": 430,
+    "n_groups": 450,
     "model": {
      "window": {
-      "n": 5054,
-      "n_leak": 3204,
-      "n_noleak": 1850,
-      "accuracy": 0.8777206173328057,
-      "catch_rate": 0.9126092384519351,
-      "false_alarm_rate": 0.1827027027027027,
-      "roc_auc": 0.938270742652765
+      "n": 9978,
+      "n_leak": 7260,
+      "n_noleak": 2718,
+      "accuracy": 0.8340348767288034,
+      "catch_rate": 0.8513774104683196,
+      "false_alarm_rate": 0.21228844738778513,
+      "roc_auc": 0.9066784136772095
      },
      "recording": {
-      "n": 920,
-      "n_leak": 665,
-      "n_noleak": 255,
-      "accuracy": 0.9163043478260869,
-      "catch_rate": 0.9443609022556391,
-      "false_alarm_rate": 0.1568627450980392,
-      "roc_auc": 0.9601061477222468
+      "n": 1177,
+      "n_leak": 875,
+      "n_noleak": 302,
+      "accuracy": 0.8785046728971962,
+      "catch_rate": 0.8845714285714286,
+      "false_alarm_rate": 0.1390728476821192,
+      "roc_auc": 0.9405298013245033
      }
     },
     "always_leak": {
      "window": {
-      "n": 5054,
-      "n_leak": 3204,
-      "n_noleak": 1850,
-      "accuracy": 0.6339533043134151,
+      "n": 9978,
+      "n_leak": 7260,
+      "n_noleak": 2718,
+      "accuracy": 0.7276007215874924,
       "catch_rate": 1.0,
       "false_alarm_rate": 1.0,
       "roc_auc": 0.5
      },
      "recording": {
-      "n": 920,
-      "n_leak": 665,
-      "n_noleak": 255,
-      "accuracy": 0.7228260869565217,
+      "n": 1177,
+      "n_leak": 875,
+      "n_noleak": 302,
+      "accuracy": 0.7434154630416313,
       "catch_rate": 1.0,
       "false_alarm_rate": 1.0,
       "roc_auc": 0.5
@@ -482,26 +752,26 @@
     },
     "majority_class": {
      "window": {
-      "n": 5054,
-      "n_leak": 3204,
-      "n_noleak": 1850,
-      "accuracy": 0.6339533043134151,
+      "n": 9978,
+      "n_leak": 7260,
+      "n_noleak": 2718,
+      "accuracy": 0.7276007215874924,
       "catch_rate": 1.0,
       "false_alarm_rate": 1.0,
       "roc_auc": 0.5
      },
      "recording": {
-      "n": 920,
-      "n_leak": 665,
-      "n_noleak": 255,
-      "accuracy": 0.7228260869565217,
+      "n": 1177,
+      "n_leak": 875,
+      "n_noleak": 302,
+      "accuracy": 0.7434154630416313,
       "catch_rate": 1.0,
       "false_alarm_rate": 1.0,
       "roc_auc": 0.5
      }
     }
    },
-   "minutes": 1.28
+   "minutes": 2.41
   },
   "v2": {
    "tried": "v1 minus absolute level features, and every feature z-scored within its own dataset (per-source standardisation, no test labels used)",
@@ -699,28 +969,156 @@
        "roc_auc": 0.5
       }
      }
+    },
+    "sheffield": {
+     "folds": 5,
+     "n_groups": 8,
+     "model": {
+      "window": {
+       "n": 4900,
+       "n_leak": 4040,
+       "n_noleak": 860,
+       "accuracy": 0.8779591836734694,
+       "catch_rate": 0.9603960396039604,
+       "false_alarm_rate": 0.5093023255813953,
+       "roc_auc": 0.8441532350909509
+      },
+      "recording": {
+       "n": 245,
+       "n_leak": 202,
+       "n_noleak": 43,
+       "accuracy": 0.8857142857142857,
+       "catch_rate": 0.9752475247524752,
+       "false_alarm_rate": 0.5348837209302325,
+       "roc_auc": 0.9150356896154731
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 4900,
+       "n_leak": 4040,
+       "n_noleak": 860,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 245,
+       "n_leak": 202,
+       "n_noleak": 43,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "window": {
+       "n": 4900,
+       "n_leak": 4040,
+       "n_noleak": 860,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 245,
+       "n_leak": 202,
+       "n_noleak": 43,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
+    },
+    "vietnam": {
+     "folds": 4,
+     "n_groups": 12,
+     "model": {
+      "window": {
+       "n": 24,
+       "n_leak": 16,
+       "n_noleak": 8,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 12,
+       "n_leak": 8,
+       "n_noleak": 4,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 24,
+       "n_leak": 16,
+       "n_noleak": 8,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 12,
+       "n_leak": 8,
+       "n_noleak": 4,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "window": {
+       "n": 24,
+       "n_leak": 16,
+       "n_noleak": 8,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 12,
+       "n_leak": 8,
+       "n_noleak": 4,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
     }
    },
    "cross_dataset_transfer": {
-    "train_dongguan+testbed__test_hongkong": {
+    "train_dongguan+testbed+sheffield+vietnam__test_hongkong": {
      "model": {
       "window": {
        "n": 1614,
        "n_leak": 784,
        "n_noleak": 830,
-       "accuracy": 0.5315985130111525,
-       "catch_rate": 0.4451530612244898,
-       "false_alarm_rate": 0.38674698795180723,
-       "roc_auc": 0.5595632530120482
+       "accuracy": 0.6220570012391574,
+       "catch_rate": 0.7538265306122449,
+       "false_alarm_rate": 0.5024096385542168,
+       "roc_auc": 0.6102916769117286
       },
       "recording": {
        "n": 140,
        "n_leak": 70,
        "n_noleak": 70,
-       "accuracy": 0.5428571428571428,
-       "catch_rate": 0.37142857142857144,
-       "false_alarm_rate": 0.2857142857142857,
-       "roc_auc": 0.626734693877551
+       "accuracy": 0.6714285714285714,
+       "catch_rate": 0.7285714285714285,
+       "false_alarm_rate": 0.38571428571428573,
+       "roc_auc": 0.6520408163265307
       }
      },
      "always_leak": {
@@ -765,25 +1163,25 @@
       }
      }
     },
-    "train_hongkong+testbed__test_dongguan": {
+    "train_hongkong+testbed+sheffield+vietnam__test_dongguan": {
      "model": {
       "window": {
        "n": 1000,
        "n_leak": 500,
        "n_noleak": 500,
-       "accuracy": 0.497,
-       "catch_rate": 0.562,
-       "false_alarm_rate": 0.568,
-       "roc_auc": 0.52124
+       "accuracy": 0.527,
+       "catch_rate": 0.75,
+       "false_alarm_rate": 0.696,
+       "roc_auc": 0.562632
       },
       "recording": {
        "n": 658,
        "n_leak": 499,
        "n_noleak": 159,
-       "accuracy": 0.5151975683890577,
-       "catch_rate": 0.56312625250501,
-       "false_alarm_rate": 0.6352201257861635,
-       "roc_auc": 0.5183574696562938
+       "accuracy": 0.6261398176291794,
+       "catch_rate": 0.749498997995992,
+       "false_alarm_rate": 0.7610062893081762,
+       "roc_auc": 0.5726169319771619
       }
      },
      "always_leak": {
@@ -828,65 +1226,191 @@
       }
      }
     },
-    "train_hongkong+dongguan__test_testbed": {
+    "train_hongkong+dongguan+sheffield+vietnam__test_testbed": {
      "model": {
       "window": {
        "n": 2440,
        "n_leak": 1920,
        "n_noleak": 520,
-       "accuracy": 0.49221311475409835,
-       "catch_rate": 0.48072916666666665,
-       "false_alarm_rate": 0.4653846153846154,
-       "roc_auc": 0.516699719551282
+       "accuracy": 0.7274590163934426,
+       "catch_rate": 0.8822916666666667,
+       "false_alarm_rate": 0.8442307692307692,
+       "roc_auc": 0.49771233974358975
       },
       "recording": {
        "n": 122,
        "n_leak": 96,
        "n_noleak": 26,
-       "accuracy": 0.5409836065573771,
+       "accuracy": 0.7950819672131147,
+       "catch_rate": 0.9791666666666666,
+       "false_alarm_rate": 0.8846153846153846,
+       "roc_auc": 0.5256410256410257
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "class": "leak",
+      "window": {
+       "n": 2440,
+       "n_leak": 1920,
+       "n_noleak": 520,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 122,
+       "n_leak": 96,
+       "n_noleak": 26,
+       "accuracy": 0.7868852459016393,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
+    },
+    "train_hongkong+dongguan+testbed+vietnam__test_sheffield": {
+     "model": {
+      "window": {
+       "n": 4900,
+       "n_leak": 4040,
+       "n_noleak": 860,
+       "accuracy": 0.4616326530612245,
+       "catch_rate": 0.5012376237623762,
+       "false_alarm_rate": 0.7244186046511628,
+       "roc_auc": 0.3692041791388441
+      },
+      "recording": {
+       "n": 245,
+       "n_leak": 202,
+       "n_noleak": 43,
+       "accuracy": 0.45714285714285713,
+       "catch_rate": 0.504950495049505,
+       "false_alarm_rate": 0.7674418604651163,
+       "roc_auc": 0.34089339166474786
+      }
+     },
+     "always_leak": {
+      "window": {
+       "n": 4900,
+       "n_leak": 4040,
+       "n_noleak": 860,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 245,
+       "n_leak": 202,
+       "n_noleak": 43,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     },
+     "majority_class": {
+      "class": "leak",
+      "window": {
+       "n": 4900,
+       "n_leak": 4040,
+       "n_noleak": 860,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      },
+      "recording": {
+       "n": 245,
+       "n_leak": 202,
+       "n_noleak": 43,
+       "accuracy": 0.8244897959183674,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.5
+      }
+     }
+    },
+    "train_hongkong+dongguan+testbed+sheffield__test_vietnam": {
+     "model": {
+      "window": {
+       "n": 24,
+       "n_leak": 16,
+       "n_noleak": 8,
+       "accuracy": 0.4583333333333333,
+       "catch_rate": 0.5625,
+       "false_alarm_rate": 0.75,
+       "roc_auc": 0.3125
+      },
+      "recording": {
+       "n": 12,
+       "n_leak": 8,
+       "n_noleak": 4,
+       "accuracy": 0.3333333333333333,
        "catch_rate": 0.5,
-       "false_alarm_rate": 0.3076923076923077,
-       "roc_auc": 0.5172275641025641
+       "false_alarm_rate": 1.0,
+       "roc_auc": 0.28125
       }
      },
      "always_leak": {
       "window": {
-       "n": 2440,
-       "n_leak": 1920,
-       "n_noleak": 520,
-       "accuracy": 0.7868852459016393,
+       "n": 24,
+       "n_leak": 16,
+       "n_noleak": 8,
+       "accuracy": 0.6666666666666666,
        "catch_rate": 1.0,
        "false_alarm_rate": 1.0,
        "roc_auc": 0.5
       },
       "recording": {
-       "n": 122,
-       "n_leak": 96,
-       "n_noleak": 26,
-       "accuracy": 0.7868852459016393,
+       "n": 12,
+       "n_leak": 8,
+       "n_noleak": 4,
+       "accuracy": 0.6666666666666666,
        "catch_rate": 1.0,
        "false_alarm_rate": 1.0,
        "roc_auc": 0.5
       }
      },
      "majority_class": {
-      "class": "no_leak",
+      "class": "leak",
       "window": {
-       "n": 2440,
-       "n_leak": 1920,
-       "n_noleak": 520,
-       "accuracy": 0.21311475409836064,
-       "catch_rate": 0.0,
-       "false_alarm_rate": 0.0,
+       "n": 24,
+       "n_leak": 16,
+       "n_noleak": 8,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
        "roc_auc": 0.5
       },
       "recording": {
-       "n": 122,
-       "n_leak": 96,
-       "n_noleak": 26,
-       "accuracy": 0.21311475409836064,
-       "catch_rate": 0.0,
-       "false_alarm_rate": 0.0,
+       "n": 12,
+       "n_leak": 8,
+       "n_noleak": 4,
+       "accuracy": 0.6666666666666666,
+       "catch_rate": 1.0,
+       "false_alarm_rate": 1.0,
        "roc_auc": 0.5
       }
      }
@@ -894,42 +1418,42 @@
    },
    "pooled_cv": {
     "folds": 5,
-    "n_groups": 430,
+    "n_groups": 450,
     "model": {
      "window": {
-      "n": 5054,
-      "n_leak": 3204,
-      "n_noleak": 1850,
-      "accuracy": 0.7679066086268302,
-      "catch_rate": 0.7871410736579276,
-      "false_alarm_rate": 0.2654054054054054,
-      "roc_auc": 0.8263602928771467
+      "n": 9978,
+      "n_leak": 7260,
+      "n_noleak": 2718,
+      "accuracy": 0.7146722790138305,
+      "catch_rate": 0.7440771349862259,
+      "false_alarm_rate": 0.36387049300956587,
+      "roc_auc": 0.7782220661359733
      },
      "recording": {
-      "n": 920,
-      "n_leak": 665,
-      "n_noleak": 255,
-      "accuracy": 0.8380434782608696,
-      "catch_rate": 0.8526315789473684,
-      "false_alarm_rate": 0.2,
-      "roc_auc": 0.8912870411322423
+      "n": 1177,
+      "n_leak": 875,
+      "n_noleak": 302,
+      "accuracy": 0.7799490229396772,
+      "catch_rate": 0.7908571428571428,
+      "false_alarm_rate": 0.25165562913907286,
+      "roc_auc": 0.848321665089877
      }
     },
     "always_leak": {
      "window": {
-      "n": 5054,
-      "n_leak": 3204,
-      "n_noleak": 1850,
-      "accuracy": 0.6339533043134151,
+      "n": 9978,
+      "n_leak": 7260,
+      "n_noleak": 2718,
+      "accuracy": 0.7276007215874924,
       "catch_rate": 1.0,
       "false_alarm_rate": 1.0,
       "roc_auc": 0.5
      },
      "recording": {
-      "n": 920,
-      "n_leak": 665,
-      "n_noleak": 255,
-      "accuracy": 0.7228260869565217,
+      "n": 1177,
+      "n_leak": 875,
+      "n_noleak": 302,
+      "accuracy": 0.7434154630416313,
       "catch_rate": 1.0,
       "false_alarm_rate": 1.0,
       "roc_auc": 0.5
@@ -937,26 +1461,26 @@
     },
     "majority_class": {
      "window": {
-      "n": 5054,
-      "n_leak": 3204,
-      "n_noleak": 1850,
-      "accuracy": 0.6339533043134151,
+      "n": 9978,
+      "n_leak": 7260,
+      "n_noleak": 2718,
+      "accuracy": 0.7276007215874924,
       "catch_rate": 1.0,
       "false_alarm_rate": 1.0,
       "roc_auc": 0.5
      },
      "recording": {
-      "n": 920,
-      "n_leak": 665,
-      "n_noleak": 255,
-      "accuracy": 0.7228260869565217,
+      "n": 1177,
+      "n_leak": 875,
+      "n_noleak": 302,
+      "accuracy": 0.7434154630416313,
       "catch_rate": 1.0,
       "false_alarm_rate": 1.0,
       "roc_auc": 0.5
      }
     }
    },
-   "minutes": 1.25
+   "minutes": 2.29
   }
  },
  "shortcut_probe_v1_features": {
@@ -1056,5 +1580,5 @@
    }
   }
  },
- "minutes_total": 3.06
+ "minutes_total": 6.02
 }

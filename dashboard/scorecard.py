@@ -24,7 +24,7 @@ ROWS = [  # (label, V1 score, simple-guess score, metric, verdict, source)
     ("Fibre: is fluid flowing? other well", 0.97, 0.50, "AUC", "green", "results_hfts2_flow.json (cross-well)"),
     ("Fibre: where is it flowing (±10 ft)", 0.70, 0.39, "share of spots found", "amber", "results_hfts2_flow.json"),
     ("Pipe leak, same city, new recordings", 0.98, 0.50, "AUC", "amber", "results_pipe_acoustic.json (Dongguan CV)"),
-    ("Pipe leak, a city it never heard", 0.50, 0.50, "AUC", "red", "results_pipe_acoustic.json (transfer)"),
+    ("Pipe leak, a city it never heard\n(re-tested Dec 7 with 5 sources: still ~0.5)", 0.50, 0.50, "AUC", "red", "results_pipe_acoustic.json (transfer)"),
     ("Fibre event type, unseen days (research-only data)", 0.75, 0.17, "accuracy", "amber", "results_das_events.json (BJTU)"),
     ("Fibre event type, unseen campus recordings", 0.29, 0.05, "accuracy", "red", "results_das_events.json (campus)"),
 ]

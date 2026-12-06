@@ -51,6 +51,8 @@ REAL = PROJECT_ROOT / "data" / "real"
 HK_DIR = REAL / "leak-wdn-hongkong-field-acoustic-mendeley"
 DG_DIR = REAL / "leak-wdn-dongguan-acoustic-zenodo"
 TB_ZIP = REAL / "other" / "leak-waterpipe-hydrophone-mendeley" / "file_downloaded"
+SH_DIR = REAL / "leak-sheffield-cid-mdpe-orda" / "x" / "Acoustic Data (Leakage Experiments)" / "All_Data"
+VN_DIR = REAL / "leak-vietnam-vwpl-preview-zenodo" / "x" / "VWPL_AD_Preview_v1.0" / "preview"
 FEAT_DIR = PROJECT_ROOT / "data" / "features" / "leak-pipe-acoustic"
 RESULTS = Path(__file__).resolve().parent / "results_pipe_acoustic.json"
 PROJECT = "Pipe leaks (acoustic)"
@@ -60,7 +62,7 @@ WIN = SR                      # 1-s windows (Dongguan clips are 1 s)
 MAX_WIN = 20                  # at most 20 windows per recording, so long files do not dominate
 F_LO, F_HI = 20.0, 1600.0     # features only see this band
 N_BANDS, N_MEL, N_CEP, N_FRAMES = 16, 24, 13, 8
-SOURCES = ("hongkong", "dongguan", "testbed")
+SOURCES = ("hongkong", "dongguan", "testbed", "sheffield", "vietnam")
 HGB = dict(learning_rate=0.05, max_iter=200, max_leaf_nodes=15, min_samples_leaf=20, l2_regularization=1.0,
            class_weight="balanced", random_state=0)
 MAX_MEMBER = 50_000_000       # refuse absurd zip members / files
@@ -253,6 +255,39 @@ def load_testbed() -> list[dict]:
     return rows
 
 
+def load_sheffield() -> list[dict]:
+    """Sheffield CID Lab, UK: >60 m MDPE loop, PCB 393B12 accelerometers, 8192 Hz, 30-s CSVs (CC BY 4.0).
+    Each Acc column is one recording (Acc0 at the leak, AccN = N m away). NoLeak files are lab background.
+    Group = test folder (leak aperture + pressure), so one test's sensors never sit on both sides of a split."""
+    rows = []
+    for path in sorted(SH_DIR.glob("*/*.csv")):
+        if path.stat().st_size > 200_000_000:
+            continue
+        label = 0 if path.stem.lower().startswith("noleak") else 1
+        test = path.parent.name
+        d = pd.read_csv(path)
+        for col in [c for c in d.columns if c.lower().startswith("acc")]:
+            rows += _rows_from_signal(d[col].to_numpy(float), 8192,
+                                      dict(source="sheffield", device="accelerometer", site="sh_" + test,
+                                           recording=f"sh/{test}/{path.stem}/{col}", label=label,
+                                           sub_label="noleak" if label == 0 else "leak", material="mdpe_lab"))
+    return rows
+
+
+def load_vietnam() -> list[dict]:
+    """Ho Chi Minh City buried PVC/HDPE pipes, ground-surface sensor, 44.1 kHz WAV, preview only (12 x 2 s).
+    Group = each file (too few to group further)."""
+    rows = []
+    for path in sorted(VN_DIR.glob("*/*.wav")):
+        label = 0 if path.parent.name == "no_leak" else 1
+        x, sr = _read_wav(path)
+        rows += _rows_from_signal(x, sr, dict(source="vietnam", device="ground_sensor",
+                                              site=f"vn_{path.parent.name}_{path.stem}",
+                                              recording=f"vn/{path.parent.name}/{path.stem}", label=label,
+                                              sub_label=path.parent.name, material="pvc_hdpe"))
+    return rows
+
+
 def load_hk_accelerometer(fs_assumed: int = SR) -> list[dict]:
     """MEMS accelerometer xlsx (rows: data point, acceleration). The sample rate is not in the file, so we
     ASSUME fs_assumed and do NOT resample; these clips are only scored among themselves. Group = sensor id
@@ -277,7 +312,8 @@ def load_hk_accelerometer(fs_assumed: int = SR) -> list[dict]:
 
 def build_table(rebuild: bool = False, with_accel: bool = True) -> pd.DataFrame:
     FEAT_DIR.mkdir(parents=True, exist_ok=True)
-    parts = {"hongkong": load_hongkong, "dongguan": load_dongguan, "testbed": load_testbed}
+    parts = {"hongkong": load_hongkong, "dongguan": load_dongguan, "testbed": load_testbed,
+             "sheffield": load_sheffield, "vietnam": load_vietnam}
     if with_accel:
         parts["hk_accel"] = load_hk_accelerometer
     out = []
@@ -416,7 +452,9 @@ def run(rebuild: bool = False, log_records: bool = True) -> dict:
                      "threshold": 0.5, "datasets": summary,
                      "grouping": {"hongkong": "hydrophone campaign.sensor id / noise-logger id",
                                   "dongguan": "file-name metadata key (material-region-pressure-flow-device)",
-                                  "testbed": "run (topology+leak type+flow), H1/H2 together"}},
+                                  "testbed": "run (topology+leak type+flow), H1/H2 together",
+                                  "sheffield": "test folder (leak aperture + pressure); every accelerometer of that test together",
+                                  "vietnam": "single file (preview: 12 clips of 2 s)"}},
            "variants": {}}
 
     for name, v in variants.items():

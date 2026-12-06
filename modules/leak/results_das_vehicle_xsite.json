@@ -1,0 +1,1557 @@
+{
+ "question": "is a vehicle passing, yes or no? train on 3 DAS sites, test on the unseen 4th",
+ "setup": {
+  "cap_per_class_per_site": 600,
+  "norm_pool_per_site": 3000,
+  "normalisation": "robust z-score (median, IQR/1.349) of every feature within its own site, on a label-blind random pool of that site's examples; clipped to +-8",
+  "models": {
+   "hgb": {
+    "learning_rate": 0.06,
+    "max_iter": 200,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 30,
+    "l2_regularization": 1.0,
+    "class_weight": "balanced",
+    "random_state": 0
+   },
+   "logreg": "StandardScaler + LogisticRegression(C=0.3, balanced)"
+  },
+  "threshold": 0.5,
+  "seed": 0,
+  "grouping": {
+   "campus": "recording (16)",
+   "granada": "calendar day (14)",
+   "cfos": "10-minute block of the day",
+   "xihua": "file"
+  },
+  "sites": {
+   "campus": {
+    "native_fs_hz": 20000.0,
+    "example_s": 0.2048
+   },
+   "granada": {
+    "native_fs_hz": 250.0,
+    "example_s": 10.0
+   },
+   "cfos": {
+    "native_fs_hz": 30.0,
+    "example_s": 10.0
+   },
+   "xihua": {
+    "native_fs_hz": 5000.0,
+    "example_s": 0.5
+   }
+  },
+  "generic_features": [
+   "relpow_0.03125-0.0625nyq",
+   "relpow_0.0625-0.125nyq",
+   "relpow_0.125-0.25nyq",
+   "relpow_0.25-0.5nyq",
+   "relpow_0.5-1nyq",
+   "centroid",
+   "flatness",
+   "slope",
+   "rolloff85",
+   "kurtosis",
+   "log_crest",
+   "zcr",
+   "env_std",
+   "env_peak_minus_median",
+   "env_active_frac",
+   "env_kurtosis"
+  ],
+  "lf_matched_features": [
+   "relpow_0.25-0.5Hz",
+   "relpow_0.5-1Hz",
+   "relpow_1-2Hz",
+   "relpow_2-4Hz",
+   "relpow_4-8Hz",
+   "relpow_8-15.01Hz",
+   "centroid",
+   "flatness",
+   "slope",
+   "rolloff85",
+   "kurtosis",
+   "log_crest",
+   "zcr",
+   "env_std",
+   "env_peak_minus_median",
+   "env_active_frac",
+   "env_kurtosis"
+  ],
+  "hf_matched_features": [
+   "relpow_20-40Hz",
+   "relpow_40-100Hz",
+   "relpow_100-250Hz",
+   "relpow_250-600Hz",
+   "relpow_600-1250Hz",
+   "relpow_1250-2500Hz",
+   "centroid",
+   "flatness",
+   "slope",
+   "rolloff85",
+   "kurtosis",
+   "log_crest",
+   "zcr",
+   "env_std",
+   "env_peak_minus_median",
+   "env_active_frac",
+   "env_kurtosis"
+  ],
+  "counts": {
+   "campus": {
+    "vehicle": 600,
+    "not_vehicle": 600,
+    "groups": 16,
+    "vehicle_groups": 4,
+    "available_before_cap": {
+     "vehicle": 2654,
+     "not_vehicle": 8108,
+     "unlabelled_pool_only": 0
+    },
+    "sub_classes": {
+     "car": 600,
+     "fence": 155,
+     "longboard": 98,
+     "manipulation": 58,
+     "openclose": 58,
+     "construction": 50,
+     "regular": 44,
+     "running": 48,
+     "walk": 89
+    }
+   },
+   "granada": {
+    "vehicle": 600,
+    "not_vehicle": 600,
+    "groups": 14,
+    "vehicle_groups": 14,
+    "available_before_cap": {
+     "vehicle": 3824,
+     "not_vehicle": 992,
+     "unlabelled_pool_only": 0
+    },
+    "sub_classes": {
+     "Bus": 162,
+     "Car": 438,
+     "Pedestrian": 600
+    }
+   },
+   "cfos": {
+    "vehicle": 600,
+    "not_vehicle": 600,
+    "groups": 56,
+    "vehicle_groups": 56,
+    "available_before_cap": {
+     "vehicle": 8999,
+     "not_vehicle": 2473,
+     "unlabelled_pool_only": 1392
+    },
+    "sub_classes": {
+     "vehicle": 600,
+     "empty": 600
+    }
+   },
+   "xihua": {
+    "vehicle": 600,
+    "not_vehicle": 600,
+    "groups": 43,
+    "vehicle_groups": 2,
+    "available_before_cap": {
+     "vehicle": 800,
+     "not_vehicle": 14858,
+     "unlabelled_pool_only": 0
+    },
+    "sub_classes": {
+     "rain": 2,
+     "car": 600,
+     "fan": 3,
+     "label0": 20,
+     "noise": 246,
+     "hammer": 329
+    }
+   }
+  },
+  "minidas_format": {
+   "container": "HDF5 ('miniDAS' v0.1.0), readable with h5py",
+   "root_attrs": "format, version, sampling_rate=250 Hz, gauge_length=10 m, data_units='mk', scale_factor=10, units_after_scaling='nstrain', start_time (uint64 ns), latitudes/longitudes/elevations",
+   "datasets": "traces float64 (channels x samples); meta/label (Car|Bus|Pedestrian), meta/event_start, meta/event_long (s), meta/detection_value, meta/energy_data (channels x seconds), meta/fiber_meters/{meter_start,meter_end}",
+   "per_file": "one detected event, cut to its own duration and fibre span (9-31 channels)"
+  }
+ },
+ "within_site": {
+  "hgb": {
+   "campus": {
+    "folds": 4,
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.46863333333333335,
+     "accuracy": 0.4766666666666667,
+     "catch_rate": 0.48333333333333334,
+     "false_alarm_rate": 0.53,
+     "balanced_accuracy": 0.4766666666666667
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.485,
+     "accuracy": 0.485,
+     "catch_rate": 0.45666666666666667,
+     "false_alarm_rate": 0.4866666666666667,
+     "balanced_accuracy": 0.485
+    }
+   },
+   "granada": {
+    "folds": 5,
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.6778347222222223,
+     "accuracy": 0.6191666666666666,
+     "catch_rate": 0.6133333333333333,
+     "false_alarm_rate": 0.375,
+     "balanced_accuracy": 0.6191666666666666
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.3525,
+     "accuracy": 0.3525,
+     "catch_rate": 0.33666666666666667,
+     "false_alarm_rate": 0.6316666666666667,
+     "balanced_accuracy": 0.35250000000000004
+    }
+   },
+   "cfos": {
+    "folds": 5,
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.7089555555555556,
+     "accuracy": 0.665,
+     "catch_rate": 0.6283333333333333,
+     "false_alarm_rate": 0.29833333333333334,
+     "balanced_accuracy": 0.665
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.4966666666666667,
+     "accuracy": 0.49666666666666665,
+     "catch_rate": 0.3983333333333333,
+     "false_alarm_rate": 0.405,
+     "balanced_accuracy": 0.49666666666666665
+    }
+   },
+   "xihua": {
+    "folds": 2,
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.9972472222222223,
+     "accuracy": 0.985,
+     "catch_rate": 0.9883333333333333,
+     "false_alarm_rate": 0.018333333333333333,
+     "balanced_accuracy": 0.985
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.49750000000000005,
+     "accuracy": 0.4975,
+     "catch_rate": 0.495,
+     "false_alarm_rate": 0.5,
+     "balanced_accuracy": 0.4975
+    }
+   }
+  },
+  "logreg": {
+   "campus": {
+    "folds": 4,
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.4382555555555555,
+     "accuracy": 0.4725,
+     "catch_rate": 0.5566666666666666,
+     "false_alarm_rate": 0.6116666666666667,
+     "balanced_accuracy": 0.4725
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.485,
+     "accuracy": 0.485,
+     "catch_rate": 0.45666666666666667,
+     "false_alarm_rate": 0.4866666666666667,
+     "balanced_accuracy": 0.485
+    }
+   },
+   "granada": {
+    "folds": 5,
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.7101791666666667,
+     "accuracy": 0.6558333333333334,
+     "catch_rate": 0.6916666666666667,
+     "false_alarm_rate": 0.38,
+     "balanced_accuracy": 0.6558333333333333
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.3525,
+     "accuracy": 0.3525,
+     "catch_rate": 0.33666666666666667,
+     "false_alarm_rate": 0.6316666666666667,
+     "balanced_accuracy": 0.35250000000000004
+    }
+   },
+   "cfos": {
+    "folds": 5,
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.7339861111111111,
+     "accuracy": 0.6791666666666667,
+     "catch_rate": 0.6083333333333333,
+     "false_alarm_rate": 0.25,
+     "balanced_accuracy": 0.6791666666666667
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.4966666666666667,
+     "accuracy": 0.49666666666666665,
+     "catch_rate": 0.3983333333333333,
+     "false_alarm_rate": 0.405,
+     "balanced_accuracy": 0.49666666666666665
+    }
+   },
+   "xihua": {
+    "folds": 2,
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.9967666666666667,
+     "accuracy": 0.9883333333333333,
+     "catch_rate": 0.995,
+     "false_alarm_rate": 0.018333333333333333,
+     "balanced_accuracy": 0.9883333333333333
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.49750000000000005,
+     "accuracy": 0.4975,
+     "catch_rate": 0.495,
+     "false_alarm_rate": 0.5,
+     "balanced_accuracy": 0.4975
+    }
+   }
+  }
+ },
+ "leave_one_site_out": {
+  "hgb": {
+   "campus": {
+    "train": [
+     "granada",
+     "cfos",
+     "xihua"
+    ],
+    "test": "campus",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.4270805555555556,
+     "accuracy": 0.4525,
+     "catch_rate": 0.4216666666666667,
+     "false_alarm_rate": 0.5166666666666667,
+     "balanced_accuracy": 0.4525
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "car": 0.422,
+     "construction": 0.4,
+     "fence": 0.432,
+     "longboard": 0.459,
+     "manipulation": 0.914,
+     "openclose": 0.466,
+     "regular": 0.386,
+     "running": 0.667,
+     "walk": 0.551
+    }
+   },
+   "granada": {
+    "train": [
+     "campus",
+     "cfos",
+     "xihua"
+    ],
+    "test": "granada",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.39268194444444443,
+     "accuracy": 0.4475,
+     "catch_rate": 0.115,
+     "false_alarm_rate": 0.22,
+     "balanced_accuracy": 0.4475
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "Bus": 0.074,
+     "Car": 0.13,
+     "Pedestrian": 0.22
+    }
+   },
+   "cfos": {
+    "train": [
+     "campus",
+     "granada",
+     "xihua"
+    ],
+    "test": "cfos",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.5962111111111111,
+     "accuracy": 0.5066666666666667,
+     "catch_rate": 0.215,
+     "false_alarm_rate": 0.20166666666666666,
+     "balanced_accuracy": 0.5066666666666667
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "empty": 0.202,
+     "vehicle": 0.215
+    }
+   },
+   "xihua": {
+    "train": [
+     "campus",
+     "granada",
+     "cfos"
+    ],
+    "test": "xihua",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.06633055555555556,
+     "accuracy": 0.2733333333333333,
+     "catch_rate": 0.02,
+     "false_alarm_rate": 0.47333333333333333,
+     "balanced_accuracy": 0.2733333333333333
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "car": 0.02,
+     "fan": 0.0,
+     "hammer": 0.322,
+     "label0": 0.9,
+     "noise": 0.646,
+     "rain": 0.5
+    }
+   }
+  },
+  "logreg": {
+   "campus": {
+    "train": [
+     "granada",
+     "cfos",
+     "xihua"
+    ],
+    "test": "campus",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.4585416666666667,
+     "accuracy": 0.4425,
+     "catch_rate": 0.255,
+     "false_alarm_rate": 0.37,
+     "balanced_accuracy": 0.4425
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "car": 0.255,
+     "construction": 0.48,
+     "fence": 0.077,
+     "longboard": 0.51,
+     "manipulation": 0.897,
+     "openclose": 0.517,
+     "regular": 0.0,
+     "running": 0.562,
+     "walk": 0.303
+    }
+   },
+   "granada": {
+    "train": [
+     "campus",
+     "cfos",
+     "xihua"
+    ],
+    "test": "granada",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.4369597222222221,
+     "accuracy": 0.4766666666666667,
+     "catch_rate": 0.38166666666666665,
+     "false_alarm_rate": 0.42833333333333334,
+     "balanced_accuracy": 0.4766666666666667
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "Bus": 0.562,
+     "Car": 0.315,
+     "Pedestrian": 0.428
+    }
+   },
+   "cfos": {
+    "train": [
+     "campus",
+     "granada",
+     "xihua"
+    ],
+    "test": "cfos",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.40463611111111114,
+     "accuracy": 0.44416666666666665,
+     "catch_rate": 0.2783333333333333,
+     "false_alarm_rate": 0.39,
+     "balanced_accuracy": 0.44416666666666665
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "empty": 0.39,
+     "vehicle": 0.278
+    }
+   },
+   "xihua": {
+    "train": [
+     "campus",
+     "granada",
+     "cfos"
+    ],
+    "test": "xihua",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.18981666666666666,
+     "accuracy": 0.27166666666666667,
+     "catch_rate": 0.09666666666666666,
+     "false_alarm_rate": 0.5533333333333333,
+     "balanced_accuracy": 0.27166666666666667
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "car": 0.097,
+     "fan": 0.333,
+     "hammer": 0.432,
+     "label0": 0.05,
+     "noise": 0.764,
+     "rain": 0.0
+    }
+   }
+  }
+ },
+ "matched_pairs": {
+  "lf": {
+   "within": {
+    "granada": {
+     "folds": 5,
+     "model": {
+      "n": 1200,
+      "n_vehicle": 600,
+      "n_not": 600,
+      "roc_auc": 0.6593958333333333,
+      "accuracy": 0.6175,
+      "catch_rate": 0.62,
+      "false_alarm_rate": 0.385,
+      "balanced_accuracy": 0.6174999999999999
+     },
+     "majority_class": {
+      "n": 1200,
+      "n_vehicle": 600,
+      "n_not": 600,
+      "roc_auc": 0.3525,
+      "accuracy": 0.3525,
+      "catch_rate": 0.33666666666666667,
+      "false_alarm_rate": 0.6316666666666667,
+      "balanced_accuracy": 0.35250000000000004
+     }
+    },
+    "cfos": {
+     "folds": 5,
+     "model": {
+      "n": 1200,
+      "n_vehicle": 600,
+      "n_not": 600,
+      "roc_auc": 0.7003638888888889,
+      "accuracy": 0.6416666666666667,
+      "catch_rate": 0.6216666666666667,
+      "false_alarm_rate": 0.3383333333333333,
+      "balanced_accuracy": 0.6416666666666666
+     },
+     "majority_class": {
+      "n": 1200,
+      "n_vehicle": 600,
+      "n_not": 600,
+      "roc_auc": 0.4966666666666667,
+      "accuracy": 0.49666666666666665,
+      "catch_rate": 0.3983333333333333,
+      "false_alarm_rate": 0.405,
+      "balanced_accuracy": 0.49666666666666665
+     }
+    }
+   },
+   "granada->cfos": {
+    "train": [
+     "granada"
+    ],
+    "test": "cfos",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.3331777777777778,
+     "accuracy": 0.3975,
+     "catch_rate": 0.635,
+     "false_alarm_rate": 0.84,
+     "balanced_accuracy": 0.3975
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "empty": 0.84,
+     "vehicle": 0.635
+    }
+   },
+   "cfos->granada": {
+    "train": [
+     "cfos"
+    ],
+    "test": "granada",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.41631250000000003,
+     "accuracy": 0.4666666666666667,
+     "catch_rate": 0.675,
+     "false_alarm_rate": 0.7416666666666667,
+     "balanced_accuracy": 0.4666666666666667
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "Bus": 0.772,
+     "Car": 0.639,
+     "Pedestrian": 0.742
+    }
+   },
+   "granada->cfos_logreg": {
+    "train": [
+     "granada"
+    ],
+    "test": "cfos",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.4134083333333333,
+     "accuracy": 0.43833333333333335,
+     "catch_rate": 0.6,
+     "false_alarm_rate": 0.7233333333333334,
+     "balanced_accuracy": 0.43833333333333335
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "empty": 0.723,
+     "vehicle": 0.6
+    }
+   },
+   "cfos->granada_logreg": {
+    "train": [
+     "cfos"
+    ],
+    "test": "granada",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.3809416666666666,
+     "accuracy": 0.4716666666666667,
+     "catch_rate": 0.8083333333333333,
+     "false_alarm_rate": 0.865,
+     "balanced_accuracy": 0.4716666666666667
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "Bus": 0.778,
+     "Car": 0.82,
+     "Pedestrian": 0.865
+    }
+   }
+  },
+  "hf": {
+   "within": {
+    "campus": {
+     "folds": 4,
+     "model": {
+      "n": 1200,
+      "n_vehicle": 600,
+      "n_not": 600,
+      "roc_auc": 0.5585888888888889,
+      "accuracy": 0.5433333333333333,
+      "catch_rate": 0.52,
+      "false_alarm_rate": 0.43333333333333335,
+      "balanced_accuracy": 0.5433333333333333
+     },
+     "majority_class": {
+      "n": 1200,
+      "n_vehicle": 600,
+      "n_not": 600,
+      "roc_auc": 0.485,
+      "accuracy": 0.485,
+      "catch_rate": 0.45666666666666667,
+      "false_alarm_rate": 0.4866666666666667,
+      "balanced_accuracy": 0.485
+     }
+    },
+    "xihua": {
+     "folds": 2,
+     "model": {
+      "n": 1200,
+      "n_vehicle": 600,
+      "n_not": 600,
+      "roc_auc": 0.9966180555555556,
+      "accuracy": 0.9858333333333333,
+      "catch_rate": 0.99,
+      "false_alarm_rate": 0.018333333333333333,
+      "balanced_accuracy": 0.9858333333333333
+     },
+     "majority_class": {
+      "n": 1200,
+      "n_vehicle": 600,
+      "n_not": 600,
+      "roc_auc": 0.49750000000000005,
+      "accuracy": 0.4975,
+      "catch_rate": 0.495,
+      "false_alarm_rate": 0.5,
+      "balanced_accuracy": 0.4975
+     }
+    }
+   },
+   "campus->xihua": {
+    "train": [
+     "campus"
+    ],
+    "test": "xihua",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.014263888888888888,
+     "accuracy": 0.295,
+     "catch_rate": 0.0,
+     "false_alarm_rate": 0.41,
+     "balanced_accuracy": 0.295
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "car": 0.0,
+     "fan": 0.0,
+     "hammer": 0.353,
+     "label0": 0.0,
+     "noise": 0.528,
+     "rain": 0.0
+    }
+   },
+   "xihua->campus": {
+    "train": [
+     "xihua"
+    ],
+    "test": "campus",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.4106833333333333,
+     "accuracy": 0.4741666666666667,
+     "catch_rate": 0.016666666666666666,
+     "false_alarm_rate": 0.06833333333333333,
+     "balanced_accuracy": 0.4741666666666667
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "not_vehicle"
+    },
+    "called_vehicle_by_class": {
+     "car": 0.017,
+     "construction": 0.0,
+     "fence": 0.0,
+     "longboard": 0.163,
+     "manipulation": 0.328,
+     "openclose": 0.086,
+     "regular": 0.0,
+     "running": 0.021,
+     "walk": 0.0
+    }
+   },
+   "campus->xihua_logreg": {
+    "train": [
+     "campus"
+    ],
+    "test": "xihua",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.08735833333333334,
+     "accuracy": 0.2658333333333333,
+     "catch_rate": 0.02666666666666667,
+     "false_alarm_rate": 0.495,
+     "balanced_accuracy": 0.2658333333333333
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "car": 0.027,
+     "fan": 0.0,
+     "hammer": 0.337,
+     "label0": 0.25,
+     "noise": 0.736,
+     "rain": 0.0
+    }
+   },
+   "xihua->campus_logreg": {
+    "train": [
+     "xihua"
+    ],
+    "test": "campus",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.46043611111111105,
+     "accuracy": 0.45,
+     "catch_rate": 0.02,
+     "false_alarm_rate": 0.12,
+     "balanced_accuracy": 0.45
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "not_vehicle"
+    },
+    "called_vehicle_by_class": {
+     "car": 0.02,
+     "construction": 0.02,
+     "fence": 0.0,
+     "longboard": 0.204,
+     "manipulation": 0.431,
+     "openclose": 0.207,
+     "regular": 0.0,
+     "running": 0.292,
+     "walk": 0.0
+    }
+   }
+  }
+ },
+ "shortcut_probes": {
+  "level_only_within": {
+   "campus": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.43361388888888885,
+    "accuracy": 0.45,
+    "catch_rate": 0.49833333333333335,
+    "false_alarm_rate": 0.5983333333333334,
+    "balanced_accuracy": 0.45
+   },
+   "granada": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.5459,
+    "accuracy": 0.5683333333333334,
+    "catch_rate": 0.65,
+    "false_alarm_rate": 0.5133333333333333,
+    "balanced_accuracy": 0.5683333333333334
+   },
+   "cfos": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.677125,
+    "accuracy": 0.6125,
+    "catch_rate": 0.545,
+    "false_alarm_rate": 0.32,
+    "balanced_accuracy": 0.6125
+   },
+   "xihua": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.9651527777777776,
+    "accuracy": 0.925,
+    "catch_rate": 0.9016666666666666,
+    "false_alarm_rate": 0.051666666666666666,
+    "balanced_accuracy": 0.925
+   }
+  },
+  "level_only_loso": {
+   "campus": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.5337361111111112,
+    "accuracy": 0.49,
+    "catch_rate": 0.23333333333333334,
+    "false_alarm_rate": 0.25333333333333335,
+    "balanced_accuracy": 0.49
+   },
+   "granada": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.4319194444444444,
+    "accuracy": 0.44916666666666666,
+    "catch_rate": 0.25833333333333336,
+    "false_alarm_rate": 0.36,
+    "balanced_accuracy": 0.4491666666666667
+   },
+   "cfos": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.6787527777777778,
+    "accuracy": 0.5958333333333333,
+    "catch_rate": 0.30666666666666664,
+    "false_alarm_rate": 0.115,
+    "balanced_accuracy": 0.5958333333333333
+   },
+   "xihua": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.9722777777777777,
+    "accuracy": 0.7875,
+    "catch_rate": 1.0,
+    "false_alarm_rate": 0.425,
+    "balanced_accuracy": 0.7875
+   }
+  },
+  "generic_plus_level_loso_hgb": {
+   "campus": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.45040138888888887,
+    "accuracy": 0.4633333333333333,
+    "catch_rate": 0.38,
+    "false_alarm_rate": 0.4533333333333333,
+    "balanced_accuracy": 0.4633333333333333
+   },
+   "granada": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.4041541666666667,
+    "accuracy": 0.455,
+    "catch_rate": 0.12833333333333333,
+    "false_alarm_rate": 0.21833333333333332,
+    "balanced_accuracy": 0.45499999999999996
+   },
+   "cfos": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.6215277777777778,
+    "accuracy": 0.5141666666666667,
+    "catch_rate": 0.24166666666666667,
+    "false_alarm_rate": 0.21333333333333335,
+    "balanced_accuracy": 0.5141666666666667
+   },
+   "xihua": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.07804722222222221,
+    "accuracy": 0.28583333333333333,
+    "catch_rate": 0.013333333333333334,
+    "false_alarm_rate": 0.44166666666666665,
+    "balanced_accuracy": 0.28583333333333333
+   }
+  },
+  "generic_plus_level_within_hgb": {
+   "campus": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.5402388888888889,
+    "accuracy": 0.5316666666666666,
+    "catch_rate": 0.51,
+    "false_alarm_rate": 0.44666666666666666,
+    "balanced_accuracy": 0.5316666666666667
+   },
+   "granada": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.6762375,
+    "accuracy": 0.6091666666666666,
+    "catch_rate": 0.6116666666666667,
+    "false_alarm_rate": 0.3933333333333333,
+    "balanced_accuracy": 0.6091666666666666
+   },
+   "cfos": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.7253527777777777,
+    "accuracy": 0.6541666666666667,
+    "catch_rate": 0.6366666666666667,
+    "false_alarm_rate": 0.3283333333333333,
+    "balanced_accuracy": 0.6541666666666667
+   },
+   "xihua": {
+    "n": 1200,
+    "n_vehicle": 600,
+    "n_not": 600,
+    "roc_auc": 0.9977611111111111,
+    "accuracy": 0.9866666666666667,
+    "catch_rate": 0.9916666666666667,
+    "false_alarm_rate": 0.018333333333333333,
+    "balanced_accuracy": 0.9866666666666667
+   }
+  },
+  "granada_metadata_give_aways": {
+   "duration_s": {
+    "auc_alone": 0.003,
+    "vehicle_median": 17.0,
+    "pedestrian_median": 65.0
+   },
+   "n_channels": {
+    "auc_alone": 0.926,
+    "vehicle_median": 18.0,
+    "pedestrian_median": 9.0
+   },
+   "detection_value": {
+    "auc_alone": 0.738,
+    "vehicle_median": 0.41891500000000004,
+    "pedestrian_median": 0.34116500000000005
+   },
+   "note": "NOT used as features; shown to document why we cut a fixed 10-s window from one channel. AUC far from 0.5 means it gives the label away"
+  },
+  "granada_days_with_both_classes": [
+   "2022_10_25",
+   "2022_10_26",
+   "2022_10_27",
+   "2022_10_28",
+   "2022_10_30",
+   "2022_10_31",
+   "2022_11_07",
+   "2022_11_11",
+   "2022_11_12",
+   "2022_11_13",
+   "2022_12_31",
+   "2023_01_01",
+   "2023_01_09",
+   "2023_01_10"
+  ]
+ },
+ "leave_one_site_out_without_xihua": {
+  "hgb": {
+   "campus": {
+    "train": [
+     "granada",
+     "cfos"
+    ],
+    "test": "campus",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.5533611111111111,
+     "accuracy": 0.5341666666666667,
+     "catch_rate": 0.6216666666666667,
+     "false_alarm_rate": 0.5533333333333333,
+     "balanced_accuracy": 0.5341666666666667
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "car": 0.622,
+     "construction": 0.68,
+     "fence": 0.645,
+     "longboard": 0.541,
+     "manipulation": 0.121,
+     "openclose": 0.483,
+     "regular": 0.705,
+     "running": 0.458,
+     "walk": 0.64
+    }
+   },
+   "granada": {
+    "train": [
+     "campus",
+     "cfos"
+    ],
+    "test": "granada",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.42827361111111106,
+     "accuracy": 0.44583333333333336,
+     "catch_rate": 0.35333333333333333,
+     "false_alarm_rate": 0.46166666666666667,
+     "balanced_accuracy": 0.4458333333333333
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "Bus": 0.315,
+     "Car": 0.368,
+     "Pedestrian": 0.462
+    }
+   },
+   "cfos": {
+    "train": [
+     "campus",
+     "granada"
+    ],
+    "test": "cfos",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.5365138888888888,
+     "accuracy": 0.5375,
+     "catch_rate": 0.55,
+     "false_alarm_rate": 0.475,
+     "balanced_accuracy": 0.5375000000000001
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "empty": 0.475,
+     "vehicle": 0.55
+    }
+   }
+  },
+  "logreg": {
+   "campus": {
+    "train": [
+     "granada",
+     "cfos"
+    ],
+    "test": "campus",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.5656027777777778,
+     "accuracy": 0.5525,
+     "catch_rate": 0.6383333333333333,
+     "false_alarm_rate": 0.5333333333333333,
+     "balanced_accuracy": 0.5525
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "car": 0.638,
+     "construction": 0.68,
+     "fence": 0.671,
+     "longboard": 0.5,
+     "manipulation": 0.052,
+     "openclose": 0.483,
+     "regular": 0.591,
+     "running": 0.229,
+     "walk": 0.73
+    }
+   },
+   "granada": {
+    "train": [
+     "campus",
+     "cfos"
+    ],
+    "test": "granada",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.46458194444444445,
+     "accuracy": 0.455,
+     "catch_rate": 0.275,
+     "false_alarm_rate": 0.365,
+     "balanced_accuracy": 0.455
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "Bus": 0.272,
+     "Car": 0.276,
+     "Pedestrian": 0.365
+    }
+   },
+   "cfos": {
+    "train": [
+     "campus",
+     "granada"
+    ],
+    "test": "cfos",
+    "model": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": 0.5474555555555556,
+     "accuracy": 0.535,
+     "catch_rate": 0.6383333333333333,
+     "false_alarm_rate": 0.5683333333333334,
+     "balanced_accuracy": 0.5349999999999999
+    },
+    "majority_class": {
+     "n": 1200,
+     "n_vehicle": 600,
+     "n_not": 600,
+     "roc_auc": null,
+     "accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "balanced_accuracy": 0.5,
+     "predicts": "vehicle"
+    },
+    "called_vehicle_by_class": {
+     "empty": 0.568,
+     "vehicle": 0.638
+    }
+   }
+  }
+ },
+ "univariate_auc_generic": {
+  "relpow_0.03125-0.0625nyq": {
+   "campus": 0.44,
+   "granada": 0.432,
+   "cfos": 0.73,
+   "xihua": 0.983
+  },
+  "relpow_0.0625-0.125nyq": {
+   "campus": 0.57,
+   "granada": 0.503,
+   "cfos": 0.27,
+   "xihua": 0.647
+  },
+  "relpow_0.125-0.25nyq": {
+   "campus": 0.576,
+   "granada": 0.606,
+   "cfos": 0.285,
+   "xihua": 0.014
+  },
+  "relpow_0.25-0.5nyq": {
+   "campus": 0.569,
+   "granada": 0.564,
+   "cfos": 0.541,
+   "xihua": 0.005
+  },
+  "relpow_0.5-1nyq": {
+   "campus": 0.564,
+   "granada": 0.487,
+   "cfos": 0.572,
+   "xihua": 0.006
+  },
+  "centroid": {
+   "campus": 0.563,
+   "granada": 0.628,
+   "cfos": 0.266,
+   "xihua": 0.007
+  },
+  "flatness": {
+   "campus": 0.561,
+   "granada": 0.552,
+   "cfos": 0.509,
+   "xihua": 0.004
+  },
+  "slope": {
+   "campus": 0.562,
+   "granada": 0.48,
+   "cfos": 0.654,
+   "xihua": 0.011
+  },
+  "rolloff85": {
+   "campus": 0.578,
+   "granada": 0.615,
+   "cfos": 0.375,
+   "xihua": 0.01
+  },
+  "kurtosis": {
+   "campus": 0.49,
+   "granada": 0.332,
+   "cfos": 0.534,
+   "xihua": 0.263
+  },
+  "log_crest": {
+   "campus": 0.526,
+   "granada": 0.35,
+   "cfos": 0.46,
+   "xihua": 0.129
+  },
+  "zcr": {
+   "campus": 0.557,
+   "granada": 0.544,
+   "cfos": 0.319,
+   "xihua": 0.021
+  },
+  "env_std": {
+   "campus": 0.439,
+   "granada": 0.323,
+   "cfos": 0.604,
+   "xihua": 0.796
+  },
+  "env_peak_minus_median": {
+   "campus": 0.449,
+   "granada": 0.314,
+   "cfos": 0.564,
+   "xihua": 0.546
+  },
+  "env_active_frac": {
+   "campus": 0.471,
+   "granada": 0.547,
+   "cfos": 0.56,
+   "xihua": 0.721
+  },
+  "env_kurtosis": {
+   "campus": 0.489,
+   "granada": 0.355,
+   "cfos": 0.463,
+   "xihua": 0.213
+  }
+ },
+ "minutes_total": 1.49
+}

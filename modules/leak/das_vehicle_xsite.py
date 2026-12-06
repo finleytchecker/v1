@@ -564,7 +564,7 @@ def _log(res):
                open_score=_mean([r["model"]["roc_auc"] for r in w.values()]),
                hidden_accuracy=_mean([r["model"]["accuracy"] for r in t.values()]), hidden_score=hid,
                per_class={"within": {s: r["model"] for s, r in w.items()}, "loso": {s: r["model"] for s, r in t.items()}},
-               outcome="better" if kind == "hgb" else "same",
+               outcome="failed" if hid < 0.55 else ("better" if kind == "hgb" else "same"),
                verified="grouped splits asserted disjoint; open = mean within-site grouped CV, hidden = mean of the "
                         "4 leave-one-site-out tests, each held-out site scored once",
                lesson=lesson, minutes=res["minutes_total"])

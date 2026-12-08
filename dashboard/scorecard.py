@@ -28,6 +28,7 @@ ROWS = [  # (label, V1 score, simple-guess score, metric, verdict, source)
     ("Fibre event type, unseen days (research-only data)", 0.75, 0.17, "accuracy", "amber", "results_das_events.json (BJTU)"),
     ("Fibre event type, unseen campus recordings", 0.29, 0.05, "accuracy", "red", "results_das_events.json (campus)"),
     ("Fibre: vehicle passing? a city it never saw\n(4 sites: Brno, Granada, Tel Aviv, Xihua)", 0.37, 0.50, "AUC", "red", "results_das_vehicle_xsite.json (leave-one-site-out mean)"),
+    ("Groundwater: sandstone or shale? a well it never saw\n(Fox Creek AB, 6 wells; simple gamma cutoff = best, ML adds nothing yet)", 0.71, 0.50, "bal. acc", "amber", "modules/water/results_foxcreek.json (leave-one-well-out mean)"),
 ]
 COL = {"green": "#3ee07f", "amber": "#ffb74d", "red": "#ff6b6b"}
 

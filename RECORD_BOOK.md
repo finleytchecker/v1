@@ -130,3 +130,19 @@ Legend: ✅ better than before · ❌ worse · ➖ no real change · ⏹ stopped
 - **BJTU v1: HGB features [research-only]** (Dec 02 22:05 UTC): official acc 0.96 vs recording-grouped 0.94 vs date-grouped 0.71; water recall grouped 0.93, date-grouped 0.70. RESEARCH-ONLY licence.
 - **BJTU v2 no-level: HGB features [research-only]** (Dec 02 22:05 UTC): official acc 0.95 vs recording-grouped 0.94 vs date-grouped 0.75; water recall grouped 0.93, date-grouped 0.74. RESEARCH-ONLY licence. Dropping level/DC features raised the date-grouped score 0.71->0.75 (less setup memory).
 - **BJTU baseline: majority class [research-only]** (Dec 02 22:05 UTC): 6 roughly balanced classes: ~0.19
+
+## Fox Creek wells (rock type)
+
+| | Experiment | What was tried | Open test | Hidden (honest) | Verified |
+|---|---|---|---|---|---|
+| 📍 | baseline: gamma cutoff (sandstone vs shale) | one gamma threshold chosen on the training wells (max balanced accuracy), leave-one-well-out | — / — | 0.7130 / 69.9% | yes |
+| ❌ | v1: HGB, all log curves | HistGradientBoosting (fixed settings, class-balanced) on gamma, 1-m gamma mean, log resistivities, densities, Vp, Vs, caliper; missing curves left as NaN | — / — | 0.6180 / 50.5% | yes |
+| ➖ | v1b: HGB, gamma only | same model, gamma + 1-m gamma mean only | — / — | 0.7110 / 68.3% | yes |
+| ❌ | v2: HGB, well-normalised curves | v1 with each curve robust-z-scored within its own well (label-blind) | — / — | 0.5750 / 47.1% | yes |
+| ❌ | v1m: HGB 3-class (sandstone / siltstone / shale) | v1 features, 3 classes | — / — | 0.4560 / 31.9% | yes |
+
+- **baseline: gamma cutoff (sandstone vs shale)** (Dec 08 06:48 UTC): hidden score = mean per-well balanced accuracy; hidden accuracy column = pooled balanced accuracy
+- **v1: HGB, all log curves** (Dec 08 06:48 UTC): mean per-well balanced acc 0.62 vs gamma cutoff 0.71; beats baseline in 1/6 wells; pooled 0.51
+- **v1b: HGB, gamma only** (Dec 08 06:48 UTC): mean per-well balanced acc 0.71 vs gamma cutoff 0.71; beats baseline in 3/6 wells; pooled 0.68
+- **v2: HGB, well-normalised curves** (Dec 08 06:48 UTC): mean per-well balanced acc 0.57 vs gamma cutoff 0.69; beats baseline in 0/6 wells; pooled 0.47
+- **v1m: HGB 3-class (sandstone / siltstone / shale)** (Dec 08 06:48 UTC): chance 0.33; gamma two-cutoff baseline 0.51 mean per well; recall per class {'sandstone': 0.619, 'siltstone': 0.0, 'shale_mudstone': 0.338}

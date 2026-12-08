@@ -1,0 +1,2925 @@
+{
+ "data": {
+  "wells_with_logs": [
+   "MW-1-C",
+   "MW-3-B",
+   "MW-3-C",
+   "MW-3-D",
+   "MW-6-D",
+   "MW-8-C",
+   "MW-9-A",
+   "MW-10-A"
+  ],
+  "wells_with_labels": [
+   "MW-1-C",
+   "MW-3-B",
+   "MW-3-C",
+   "MW-3-D",
+   "MW-6-D",
+   "MW-8-C",
+   "MW-9-A"
+  ],
+  "sample_step_m": 0.05,
+  "labelled_samples_all_depths": {
+   "sandstone": 3151,
+   "shale_mudstone": 2273,
+   "unconsolidated": 2030,
+   "siltstone": 474,
+   "coal": 41
+  },
+  "labelled_samples_open_hole": {
+   "sandstone": 2691,
+   "shale_mudstone": 1977,
+   "siltstone": 474,
+   "unconsolidated": 68,
+   "coal": 5
+  },
+  "binary_set_per_well": {
+   "MW-1-C": {
+    "sandstone": 457,
+    "shale_mudstone": 170
+   },
+   "MW-3-B": {
+    "sandstone": 357,
+    "shale_mudstone": 252
+   },
+   "MW-3-C": {
+    "sandstone": 346,
+    "shale_mudstone": 314
+   },
+   "MW-3-D": {
+    "shale_mudstone": 794,
+    "sandstone": 223
+   },
+   "MW-6-D": {
+    "sandstone": 336,
+    "shale_mudstone": 213
+   },
+   "MW-8-C": {
+    "sandstone": 585
+   },
+   "MW-9-A": {
+    "sandstone": 262,
+    "shale_mudstone": 182
+   }
+  },
+  "multiclass_set_per_well": {
+   "MW-1-C": {
+    "sandstone": 457,
+    "shale_mudstone": 170
+   },
+   "MW-3-B": {
+    "sandstone": 357,
+    "shale_mudstone": 252,
+    "siltstone": 6
+   },
+   "MW-3-C": {
+    "sandstone": 346,
+    "shale_mudstone": 314,
+    "siltstone": 92
+   },
+   "MW-3-D": {
+    "shale_mudstone": 794,
+    "sandstone": 223,
+    "siltstone": 82
+   },
+   "MW-6-D": {
+    "sandstone": 336,
+    "shale_mudstone": 213
+   },
+   "MW-8-C": {
+    "sandstone": 585
+   },
+   "MW-9-A": {
+    "sandstone": 262,
+    "siltstone": 224,
+    "shale_mudstone": 182
+   }
+  },
+  "curve_coverage_in_binary_set": {
+   "GAMMA": 1.0,
+   "GAMMA_1M": 1.0,
+   "RES_GUARD": 0.589,
+   "RES_N8": 0.655,
+   "RES_N32": 0.656,
+   "DEN_SHORT": 0.766,
+   "DEN_LONG": 0.766,
+   "VP": 0.722,
+   "VS": 0.58,
+   "CALIPER": 0.808
+  },
+  "notes": [
+   "0.05-m samples are strongly autocorrelated: ~20 samples per metre, so sample counts overstate the independent information; cuttings contacts are good to ~0.5-1 m",
+   "open hole = >= 0.5 m below the steel-casing shoe printed in the stratigraphic PDF",
+   "MW-10-A has logs but no stratigraphic page in the PDF -> unlabelled",
+   "MW-8-C open hole is all sandstone -> balanced accuracy undefined there (only pooled)"
+  ]
+ },
+ "depth_checks": {
+  "MW-1-C": {
+   "pdf_casing_shoe_m": 14.5,
+   "steepest_gamma_rise_m": 13.95,
+   "corr_shale_vs_gamma_at_0": -0.165,
+   "best_shift_m": 2.75,
+   "corr_at_best": 0.084
+  },
+  "MW-3-B": {
+   "pdf_casing_shoe_m": 18.2,
+   "steepest_gamma_rise_m": 18.5,
+   "corr_shale_vs_gamma_at_0": 0.772,
+   "best_shift_m": -0.25,
+   "corr_at_best": 0.774
+  },
+  "MW-3-C": {
+   "pdf_casing_shoe_m": 12.2,
+   "steepest_gamma_rise_m": 11.35,
+   "corr_shale_vs_gamma_at_0": 0.513,
+   "best_shift_m": -1.75,
+   "corr_at_best": 0.608
+  },
+  "MW-3-D": {
+   "pdf_casing_shoe_m": 33.5,
+   "steepest_gamma_rise_m": 32.5,
+   "corr_shale_vs_gamma_at_0": 0.33,
+   "best_shift_m": 0.5,
+   "corr_at_best": 0.358
+  },
+  "MW-6-D": {
+   "pdf_casing_shoe_m": 20.5,
+   "steepest_gamma_rise_m": 22.35,
+   "corr_shale_vs_gamma_at_0": 0.478,
+   "best_shift_m": 0.25,
+   "corr_at_best": 0.501
+  },
+  "MW-8-C": {
+   "pdf_casing_shoe_m": 20.8,
+   "steepest_gamma_rise_m": 23.1,
+   "corr_shale_vs_gamma_at_0": null,
+   "best_shift_m": null,
+   "corr_at_best": null
+  },
+  "MW-9-A": {
+   "pdf_casing_shoe_m": 14.5,
+   "steepest_gamma_rise_m": 14.95,
+   "corr_shale_vs_gamma_at_0": 0.661,
+   "best_shift_m": -0.25,
+   "corr_at_best": 0.677
+  }
+ },
+ "medians_by_well_and_class": {
+  "MW-1-C | sandstone": {
+   "GAMMA": 66.198,
+   "RES_GUARD": 82.993,
+   "RES_N8": null,
+   "DEN_LONG": 2.176,
+   "VP": 2160.75,
+   "CALIPER": 168.69
+  },
+  "MW-1-C | shale_mudstone": {
+   "GAMMA": 60.427,
+   "RES_GUARD": 88.435,
+   "RES_N8": null,
+   "DEN_LONG": 2.246,
+   "VP": 2166.095,
+   "CALIPER": 168.674
+  },
+  "MW-3-B | sandstone": {
+   "GAMMA": 68.518,
+   "RES_GUARD": 44.658,
+   "RES_N8": 45.04,
+   "DEN_LONG": 2.284,
+   "VP": 2137.17,
+   "CALIPER": 164.129
+  },
+  "MW-3-B | shale_mudstone": {
+   "GAMMA": 109.047,
+   "RES_GUARD": 14.748,
+   "RES_N8": 9.694,
+   "DEN_LONG": 2.414,
+   "VP": 2024.435,
+   "CALIPER": 169.341
+  },
+  "MW-3-B | siltstone": {
+   "GAMMA": 86.019,
+   "RES_GUARD": 15.828,
+   "RES_N8": null,
+   "DEN_LONG": 2.422,
+   "VP": 2262.525,
+   "CALIPER": 167.588
+  },
+  "MW-3-C | sandstone": {
+   "GAMMA": 69.499,
+   "RES_GUARD": 52.922,
+   "RES_N8": 50.507,
+   "DEN_LONG": 2.318,
+   "VP": 2173.91,
+   "CALIPER": 167.57
+  },
+  "MW-3-C | shale_mudstone": {
+   "GAMMA": 111.537,
+   "RES_GUARD": 14.932,
+   "RES_N8": 14.496,
+   "DEN_LONG": 2.429,
+   "VP": 2158.27,
+   "CALIPER": 167.94
+  },
+  "MW-3-C | siltstone": {
+   "GAMMA": 94.297,
+   "RES_GUARD": 14.466,
+   "RES_N8": 30.826,
+   "DEN_LONG": 2.235,
+   "VP": 2307.83,
+   "CALIPER": 170.664
+  },
+  "MW-3-D | sandstone": {
+   "GAMMA": 80.886,
+   "RES_GUARD": 15.259,
+   "RES_N8": 13.236,
+   "DEN_LONG": 2.367,
+   "VP": 2362.2,
+   "CALIPER": 168.004
+  },
+  "MW-3-D | shale_mudstone": {
+   "GAMMA": 103.819,
+   "RES_GUARD": 11.602,
+   "RES_N8": 9.532,
+   "DEN_LONG": 2.418,
+   "VP": 2304.015,
+   "CALIPER": 167.737
+  },
+  "MW-3-D | siltstone": {
+   "GAMMA": 102.58,
+   "RES_GUARD": 10.748,
+   "RES_N8": 8.313,
+   "DEN_LONG": 2.448,
+   "VP": 2388.63,
+   "CALIPER": 167.173
+  },
+  "MW-6-D | sandstone": {
+   "GAMMA": 78.124,
+   "RES_GUARD": null,
+   "RES_N8": 23.97,
+   "DEN_LONG": null,
+   "VP": 2169.29,
+   "CALIPER": 172.279
+  },
+  "MW-6-D | shale_mudstone": {
+   "GAMMA": 102.625,
+   "RES_GUARD": null,
+   "RES_N8": 9.815,
+   "DEN_LONG": null,
+   "VP": 2384.76,
+   "CALIPER": 170.972
+  },
+  "MW-8-C | sandstone": {
+   "GAMMA": 92.172,
+   "RES_GUARD": 15.566,
+   "RES_N8": 10.47,
+   "DEN_LONG": 2.409,
+   "VP": 2303.7,
+   "CALIPER": 166.315
+  },
+  "MW-9-A | sandstone": {
+   "GAMMA": 73.113,
+   "RES_GUARD": null,
+   "RES_N8": 2473.77,
+   "DEN_LONG": null,
+   "VP": null,
+   "CALIPER": 172.826
+  },
+  "MW-9-A | shale_mudstone": {
+   "GAMMA": 107.966,
+   "RES_GUARD": null,
+   "RES_N8": 100.908,
+   "DEN_LONG": null,
+   "VP": null,
+   "CALIPER": 171.613
+  },
+  "MW-9-A | siltstone": {
+   "GAMMA": 79.852,
+   "RES_GUARD": null,
+   "RES_N8": 85.287,
+   "DEN_LONG": null,
+   "VP": null,
+   "CALIPER": 170.462
+  }
+ },
+ "binary": {
+  "hgb_all_curves": {
+   "per_well": {
+    "MW-1-C": {
+     "n": {
+      "sandstone": 457,
+      "shale_mudstone": 170
+     },
+     "model_bal_acc": 0.45,
+     "baseline_bal_acc": 0.465,
+     "model_recall": {
+      "sandstone": 0.652,
+      "shale_mudstone": 0.247
+     },
+     "baseline_recall": {
+      "sandstone": 0.912,
+      "shale_mudstone": 0.018
+     },
+     "model_acc": 0.542,
+     "baseline_acc": 0.67,
+     "gamma_cutoffs": [
+      86.43
+     ]
+    },
+    "MW-3-B": {
+     "n": {
+      "sandstone": 357,
+      "shale_mudstone": 252
+     },
+     "model_bal_acc": 0.617,
+     "baseline_bal_acc": 0.864,
+     "model_recall": {
+      "sandstone": 0.983,
+      "shale_mudstone": 0.25
+     },
+     "baseline_recall": {
+      "sandstone": 0.969,
+      "shale_mudstone": 0.758
+     },
+     "model_acc": 0.68,
+     "baseline_acc": 0.882,
+     "gamma_cutoffs": [
+      94.7
+     ]
+    },
+    "MW-3-C": {
+     "n": {
+      "sandstone": 346,
+      "shale_mudstone": 314
+     },
+     "model_bal_acc": 0.756,
+     "baseline_bal_acc": 0.728,
+     "model_recall": {
+      "sandstone": 0.91,
+      "shale_mudstone": 0.602
+     },
+     "baseline_recall": {
+      "sandstone": 0.679,
+      "shale_mudstone": 0.777
+     },
+     "model_acc": 0.764,
+     "baseline_acc": 0.726,
+     "gamma_cutoffs": [
+      86.72
+     ]
+    },
+    "MW-3-D": {
+     "n": {
+      "sandstone": 223,
+      "shale_mudstone": 794
+     },
+     "model_bal_acc": 0.519,
+     "baseline_bal_acc": 0.691,
+     "model_recall": {
+      "sandstone": 0.865,
+      "shale_mudstone": 0.173
+     },
+     "baseline_recall": {
+      "sandstone": 0.664,
+      "shale_mudstone": 0.718
+     },
+     "model_acc": 0.324,
+     "baseline_acc": 0.706,
+     "gamma_cutoffs": [
+      87.17
+     ]
+    },
+    "MW-6-D": {
+     "n": {
+      "sandstone": 336,
+      "shale_mudstone": 213
+     },
+     "model_bal_acc": 0.698,
+     "baseline_bal_acc": 0.742,
+     "model_recall": {
+      "sandstone": 0.622,
+      "shale_mudstone": 0.775
+     },
+     "baseline_recall": {
+      "sandstone": 0.667,
+      "shale_mudstone": 0.817
+     },
+     "model_acc": 0.681,
+     "baseline_acc": 0.725,
+     "gamma_cutoffs": [
+      88.58
+     ]
+    },
+    "MW-8-C": {
+     "n": {
+      "sandstone": 585,
+      "shale_mudstone": 0
+     },
+     "model_bal_acc": null,
+     "baseline_bal_acc": null,
+     "model_recall": {
+      "sandstone": 0.149
+     },
+     "baseline_recall": {
+      "sandstone": 0.421
+     },
+     "model_acc": 0.149,
+     "baseline_acc": 0.421,
+     "gamma_cutoffs": [
+      86.31
+     ]
+    },
+    "MW-9-A": {
+     "n": {
+      "sandstone": 262,
+      "shale_mudstone": 182
+     },
+     "model_bal_acc": 0.668,
+     "baseline_bal_acc": 0.789,
+     "model_recall": {
+      "sandstone": 1.0,
+      "shale_mudstone": 0.335
+     },
+     "baseline_recall": {
+      "sandstone": 0.698,
+      "shale_mudstone": 0.879
+     },
+     "model_acc": 0.727,
+     "baseline_acc": 0.773,
+     "gamma_cutoffs": [
+      88.57
+     ]
+    }
+   },
+   "summary": {
+    "mean_well_bal_acc_model": 0.618,
+    "mean_well_bal_acc_baseline": 0.713,
+    "wells_model_beats_baseline": 1,
+    "wells_scored": 6,
+    "pooled_bal_acc_model": 0.505,
+    "pooled_bal_acc_baseline": 0.699,
+    "pooled_recall_model": {
+     "sandstone": 0.668,
+     "shale_mudstone": 0.341
+    },
+    "pooled_recall_baseline": {
+     "sandstone": 0.701,
+     "shale_mudstone": 0.697
+    },
+    "chance_bal_acc": 0.5
+   }
+  },
+  "hgb_gamma_only": {
+   "per_well": {
+    "MW-1-C": {
+     "n": {
+      "sandstone": 457,
+      "shale_mudstone": 170
+     },
+     "model_bal_acc": 0.497,
+     "baseline_bal_acc": 0.465,
+     "model_recall": {
+      "sandstone": 0.993,
+      "shale_mudstone": 0.0
+     },
+     "baseline_recall": {
+      "sandstone": 0.912,
+      "shale_mudstone": 0.018
+     },
+     "model_acc": 0.724,
+     "baseline_acc": 0.67,
+     "gamma_cutoffs": [
+      86.43
+     ]
+    },
+    "MW-3-B": {
+     "n": {
+      "sandstone": 357,
+      "shale_mudstone": 252
+     },
+     "model_bal_acc": 0.849,
+     "baseline_bal_acc": 0.864,
+     "model_recall": {
+      "sandstone": 0.905,
+      "shale_mudstone": 0.794
+     },
+     "baseline_recall": {
+      "sandstone": 0.969,
+      "shale_mudstone": 0.758
+     },
+     "model_acc": 0.859,
+     "baseline_acc": 0.882,
+     "gamma_cutoffs": [
+      94.7
+     ]
+    },
+    "MW-3-C": {
+     "n": {
+      "sandstone": 346,
+      "shale_mudstone": 314
+     },
+     "model_bal_acc": 0.694,
+     "baseline_bal_acc": 0.728,
+     "model_recall": {
+      "sandstone": 0.575,
+      "shale_mudstone": 0.812
+     },
+     "baseline_recall": {
+      "sandstone": 0.679,
+      "shale_mudstone": 0.777
+     },
+     "model_acc": 0.688,
+     "baseline_acc": 0.726,
+     "gamma_cutoffs": [
+      86.72
+     ]
+    },
+    "MW-3-D": {
+     "n": {
+      "sandstone": 223,
+      "shale_mudstone": 794
+     },
+     "model_bal_acc": 0.724,
+     "baseline_bal_acc": 0.691,
+     "model_recall": {
+      "sandstone": 0.776,
+      "shale_mudstone": 0.673
+     },
+     "baseline_recall": {
+      "sandstone": 0.664,
+      "shale_mudstone": 0.718
+     },
+     "model_acc": 0.695,
+     "baseline_acc": 0.706,
+     "gamma_cutoffs": [
+      87.17
+     ]
+    },
+    "MW-6-D": {
+     "n": {
+      "sandstone": 336,
+      "shale_mudstone": 213
+     },
+     "model_bal_acc": 0.764,
+     "baseline_bal_acc": 0.742,
+     "model_recall": {
+      "sandstone": 0.637,
+      "shale_mudstone": 0.892
+     },
+     "baseline_recall": {
+      "sandstone": 0.667,
+      "shale_mudstone": 0.817
+     },
+     "model_acc": 0.736,
+     "baseline_acc": 0.725,
+     "gamma_cutoffs": [
+      88.58
+     ]
+    },
+    "MW-8-C": {
+     "n": {
+      "sandstone": 585,
+      "shale_mudstone": 0
+     },
+     "model_bal_acc": null,
+     "baseline_bal_acc": null,
+     "model_recall": {
+      "sandstone": 0.344
+     },
+     "baseline_recall": {
+      "sandstone": 0.421
+     },
+     "model_acc": 0.344,
+     "baseline_acc": 0.421,
+     "gamma_cutoffs": [
+      86.31
+     ]
+    },
+    "MW-9-A": {
+     "n": {
+      "sandstone": 262,
+      "shale_mudstone": 182
+     },
+     "model_bal_acc": 0.739,
+     "baseline_bal_acc": 0.789,
+     "model_recall": {
+      "sandstone": 0.576,
+      "shale_mudstone": 0.901
+     },
+     "baseline_recall": {
+      "sandstone": 0.698,
+      "shale_mudstone": 0.879
+     },
+     "model_acc": 0.709,
+     "baseline_acc": 0.773,
+     "gamma_cutoffs": [
+      88.57
+     ]
+    }
+   },
+   "summary": {
+    "mean_well_bal_acc_model": 0.711,
+    "mean_well_bal_acc_baseline": 0.713,
+    "wells_model_beats_baseline": 3,
+    "wells_scored": 6,
+    "pooled_bal_acc_model": 0.683,
+    "pooled_bal_acc_baseline": 0.699,
+    "pooled_recall_model": {
+     "sandstone": 0.668,
+     "shale_mudstone": 0.698
+    },
+    "pooled_recall_baseline": {
+     "sandstone": 0.701,
+     "shale_mudstone": 0.697
+    },
+    "chance_bal_acc": 0.5
+   }
+  },
+  "hgb_all_curves_well_normalised": {
+   "per_well": {
+    "MW-1-C": {
+     "n": {
+      "sandstone": 457,
+      "shale_mudstone": 170
+     },
+     "model_bal_acc": 0.351,
+     "baseline_bal_acc": 0.387,
+     "model_recall": {
+      "sandstone": 0.514,
+      "shale_mudstone": 0.188
+     },
+     "baseline_recall": {
+      "sandstone": 0.521,
+      "shale_mudstone": 0.253
+     },
+     "model_acc": 0.426,
+     "baseline_acc": 0.448,
+     "gamma_cutoffs": [
+      0.14
+     ]
+    },
+    "MW-3-B": {
+     "n": {
+      "sandstone": 357,
+      "shale_mudstone": 252
+     },
+     "model_bal_acc": 0.515,
+     "baseline_bal_acc": 0.819,
+     "model_recall": {
+      "sandstone": 0.661,
+      "shale_mudstone": 0.369
+     },
+     "baseline_recall": {
+      "sandstone": 0.658,
+      "shale_mudstone": 0.98
+     },
+     "model_acc": 0.54,
+     "baseline_acc": 0.791,
+     "gamma_cutoffs": [
+      -0.16
+     ]
+    },
+    "MW-3-C": {
+     "n": {
+      "sandstone": 346,
+      "shale_mudstone": 314
+     },
+     "model_bal_acc": 0.615,
+     "baseline_bal_acc": 0.747,
+     "model_recall": {
+      "sandstone": 0.749,
+      "shale_mudstone": 0.481
+     },
+     "baseline_recall": {
+      "sandstone": 0.815,
+      "shale_mudstone": 0.678
+     },
+     "model_acc": 0.621,
+     "baseline_acc": 0.75,
+     "gamma_cutoffs": [
+      0.14
+     ]
+    },
+    "MW-3-D": {
+     "n": {
+      "sandstone": 223,
+      "shale_mudstone": 794
+     },
+     "model_bal_acc": 0.525,
+     "baseline_bal_acc": 0.682,
+     "model_recall": {
+      "sandstone": 0.919,
+      "shale_mudstone": 0.13
+     },
+     "baseline_recall": {
+      "sandstone": 0.83,
+      "shale_mudstone": 0.534
+     },
+     "model_acc": 0.303,
+     "baseline_acc": 0.599,
+     "gamma_cutoffs": [
+      0.12
+     ]
+    },
+    "MW-6-D": {
+     "n": {
+      "sandstone": 336,
+      "shale_mudstone": 213
+     },
+     "model_bal_acc": 0.671,
+     "baseline_bal_acc": 0.732,
+     "model_recall": {
+      "sandstone": 0.708,
+      "shale_mudstone": 0.634
+     },
+     "baseline_recall": {
+      "sandstone": 0.75,
+      "shale_mudstone": 0.714
+     },
+     "model_acc": 0.679,
+     "baseline_acc": 0.736,
+     "gamma_cutoffs": [
+      0.13
+     ]
+    },
+    "MW-8-C": {
+     "n": {
+      "sandstone": 585,
+      "shale_mudstone": 0
+     },
+     "model_bal_acc": null,
+     "baseline_bal_acc": null,
+     "model_recall": {
+      "sandstone": 0.285
+     },
+     "baseline_recall": {
+      "sandstone": 0.586
+     },
+     "model_acc": 0.285,
+     "baseline_acc": 0.586,
+     "gamma_cutoffs": [
+      0.14
+     ]
+    },
+    "MW-9-A": {
+     "n": {
+      "sandstone": 262,
+      "shale_mudstone": 182
+     },
+     "model_bal_acc": 0.773,
+     "baseline_bal_acc": 0.787,
+     "model_recall": {
+      "sandstone": 0.969,
+      "shale_mudstone": 0.577
+     },
+     "baseline_recall": {
+      "sandstone": 0.832,
+      "shale_mudstone": 0.742
+     },
+     "model_acc": 0.809,
+     "baseline_acc": 0.795,
+     "gamma_cutoffs": [
+      0.14
+     ]
+    }
+   },
+   "summary": {
+    "mean_well_bal_acc_model": 0.575,
+    "mean_well_bal_acc_baseline": 0.692,
+    "wells_model_beats_baseline": 0,
+    "wells_scored": 6,
+    "pooled_bal_acc_model": 0.471,
+    "pooled_bal_acc_baseline": 0.657,
+    "pooled_recall_model": {
+     "sandstone": 0.621,
+     "shale_mudstone": 0.322
+    },
+    "pooled_recall_baseline": {
+     "sandstone": 0.683,
+     "shale_mudstone": 0.631
+    },
+    "chance_bal_acc": 0.5
+   }
+  },
+  "hgb_all_curves_interior_0.5m": {
+   "per_well": {
+    "MW-1-C": {
+     "n": {
+      "sandstone": 365,
+      "shale_mudstone": 95
+     },
+     "model_bal_acc": 0.624,
+     "baseline_bal_acc": 0.49,
+     "model_recall": {
+      "sandstone": 0.701,
+      "shale_mudstone": 0.547
+     },
+     "baseline_recall": {
+      "sandstone": 0.97,
+      "shale_mudstone": 0.011
+     },
+     "model_acc": 0.67,
+     "baseline_acc": 0.772,
+     "gamma_cutoffs": [
+      94.62
+     ]
+    },
+    "MW-3-B": {
+     "n": {
+      "sandstone": 324,
+      "shale_mudstone": 205
+     },
+     "model_bal_acc": 0.637,
+     "baseline_bal_acc": 0.899,
+     "model_recall": {
+      "sandstone": 1.0,
+      "shale_mudstone": 0.273
+     },
+     "baseline_recall": {
+      "sandstone": 0.988,
+      "shale_mudstone": 0.81
+     },
+     "model_acc": 0.718,
+     "baseline_acc": 0.919,
+     "gamma_cutoffs": [
+      94.67
+     ]
+    },
+    "MW-3-C": {
+     "n": {
+      "sandstone": 298,
+      "shale_mudstone": 260
+     },
+     "model_bal_acc": 0.528,
+     "baseline_bal_acc": 0.757,
+     "model_recall": {
+      "sandstone": 0.829,
+      "shale_mudstone": 0.227
+     },
+     "baseline_recall": {
+      "sandstone": 0.721,
+      "shale_mudstone": 0.792
+     },
+     "model_acc": 0.548,
+     "baseline_acc": 0.754,
+     "gamma_cutoffs": [
+      88.58
+     ]
+    },
+    "MW-3-D": {
+     "n": {
+      "sandstone": 123,
+      "shale_mudstone": 638
+     },
+     "model_bal_acc": 0.543,
+     "baseline_bal_acc": 0.745,
+     "model_recall": {
+      "sandstone": 0.927,
+      "shale_mudstone": 0.158
+     },
+     "baseline_recall": {
+      "sandstone": 0.829,
+      "shale_mudstone": 0.66
+     },
+     "model_acc": 0.283,
+     "baseline_acc": 0.687,
+     "gamma_cutoffs": [
+      94.01
+     ]
+    },
+    "MW-6-D": {
+     "n": {
+      "sandstone": 308,
+      "shale_mudstone": 203
+     },
+     "model_bal_acc": 0.723,
+     "baseline_bal_acc": 0.728,
+     "model_recall": {
+      "sandstone": 0.633,
+      "shale_mudstone": 0.813
+     },
+     "baseline_recall": {
+      "sandstone": 0.747,
+      "shale_mudstone": 0.709
+     },
+     "model_acc": 0.705,
+     "baseline_acc": 0.732,
+     "gamma_cutoffs": [
+      94.05
+     ]
+    },
+    "MW-8-C": {
+     "n": {
+      "sandstone": 566,
+      "shale_mudstone": 0
+     },
+     "model_bal_acc": null,
+     "baseline_bal_acc": null,
+     "model_recall": {
+      "sandstone": 0.2
+     },
+     "baseline_recall": {
+      "sandstone": 0.468
+     },
+     "model_acc": 0.2,
+     "baseline_acc": 0.468,
+     "gamma_cutoffs": [
+      89.12
+     ]
+    },
+    "MW-9-A": {
+     "n": {
+      "sandstone": 243,
+      "shale_mudstone": 109
+     },
+     "model_bal_acc": 0.716,
+     "baseline_bal_acc": 0.81,
+     "model_recall": {
+      "sandstone": 1.0,
+      "shale_mudstone": 0.431
+     },
+     "baseline_recall": {
+      "sandstone": 0.786,
+      "shale_mudstone": 0.835
+     },
+     "model_acc": 0.824,
+     "baseline_acc": 0.801,
+     "gamma_cutoffs": [
+      93.52
+     ]
+    }
+   },
+   "summary": {
+    "mean_well_bal_acc_model": 0.628,
+    "mean_well_bal_acc_baseline": 0.738,
+    "wells_model_beats_baseline": 1,
+    "wells_scored": 6,
+    "pooled_bal_acc_model": 0.494,
+    "pooled_bal_acc_baseline": 0.717,
+    "pooled_recall_model": {
+     "sandstone": 0.67,
+     "shale_mudstone": 0.318
+    },
+    "pooled_recall_baseline": {
+     "sandstone": 0.753,
+     "shale_mudstone": 0.681
+    },
+    "chance_bal_acc": 0.5
+   }
+  }
+ },
+ "binary_diagnostic_ablations_not_honest": {
+  "gamma+caliper": {
+   "mean_well_bal_acc_model": 0.761,
+   "mean_well_bal_acc_baseline": 0.713,
+   "wells_model_beats_baseline": 5,
+   "wells_scored": 6,
+   "pooled_bal_acc_model": 0.698,
+   "pooled_bal_acc_baseline": 0.699,
+   "pooled_recall_model": {
+    "sandstone": 0.712,
+    "shale_mudstone": 0.685
+   },
+   "pooled_recall_baseline": {
+    "sandstone": 0.701,
+    "shale_mudstone": 0.697
+   },
+   "chance_bal_acc": 0.5
+  },
+  "gamma+density": {
+   "mean_well_bal_acc_model": 0.668,
+   "mean_well_bal_acc_baseline": 0.713,
+   "wells_model_beats_baseline": 1,
+   "wells_scored": 6,
+   "pooled_bal_acc_model": 0.6,
+   "pooled_bal_acc_baseline": 0.699,
+   "pooled_recall_model": {
+    "sandstone": 0.583,
+    "shale_mudstone": 0.618
+   },
+   "pooled_recall_baseline": {
+    "sandstone": 0.701,
+    "shale_mudstone": 0.697
+   },
+   "chance_bal_acc": 0.5
+  },
+  "gamma+sonic": {
+   "mean_well_bal_acc_model": 0.641,
+   "mean_well_bal_acc_baseline": 0.713,
+   "wells_model_beats_baseline": 1,
+   "wells_scored": 6,
+   "pooled_bal_acc_model": 0.606,
+   "pooled_bal_acc_baseline": 0.699,
+   "pooled_recall_model": {
+    "sandstone": 0.683,
+    "shale_mudstone": 0.528
+   },
+   "pooled_recall_baseline": {
+    "sandstone": 0.701,
+    "shale_mudstone": 0.697
+   },
+   "chance_bal_acc": 0.5
+  },
+  "gamma+resistivity": {
+   "mean_well_bal_acc_model": 0.634,
+   "mean_well_bal_acc_baseline": 0.713,
+   "wells_model_beats_baseline": 2,
+   "wells_scored": 6,
+   "pooled_bal_acc_model": 0.521,
+   "pooled_bal_acc_baseline": 0.699,
+   "pooled_recall_model": {
+    "sandstone": 0.665,
+    "shale_mudstone": 0.377
+   },
+   "pooled_recall_baseline": {
+    "sandstone": 0.701,
+    "shale_mudstone": 0.697
+   },
+   "chance_bal_acc": 0.5
+  },
+  "all_but_resistivity": {
+   "mean_well_bal_acc_model": 0.707,
+   "mean_well_bal_acc_baseline": 0.713,
+   "wells_model_beats_baseline": 3,
+   "wells_scored": 6,
+   "pooled_bal_acc_model": 0.619,
+   "pooled_bal_acc_baseline": 0.699,
+   "pooled_recall_model": {
+    "sandstone": 0.701,
+    "shale_mudstone": 0.538
+   },
+   "pooled_recall_baseline": {
+    "sandstone": 0.701,
+    "shale_mudstone": 0.697
+   },
+   "chance_bal_acc": 0.5
+  }
+ },
+ "multiclass": {
+  "hgb_all_curves": {
+   "per_well": {
+    "MW-1-C": {
+     "n": {
+      "sandstone": 457,
+      "siltstone": 0,
+      "shale_mudstone": 170
+     },
+     "model_bal_acc": 0.541,
+     "baseline_bal_acc": 0.399,
+     "model_recall": {
+      "sandstone": 0.575,
+      "shale_mudstone": 0.506
+     },
+     "baseline_recall": {
+      "sandstone": 0.799,
+      "shale_mudstone": 0.0
+     },
+     "model_acc": 0.557,
+     "baseline_acc": 0.582,
+     "gamma_cutoffs": [
+      78.93,
+      107.19
+     ]
+    },
+    "MW-3-B": {
+     "n": {
+      "sandstone": 357,
+      "siltstone": 6,
+      "shale_mudstone": 252
+     },
+     "model_bal_acc": 0.397,
+     "baseline_bal_acc": 0.669,
+     "model_recall": {
+      "sandstone": 0.98,
+      "siltstone": 0.0,
+      "shale_mudstone": 0.21
+     },
+     "baseline_recall": {
+      "sandstone": 0.793,
+      "siltstone": 0.667,
+      "shale_mudstone": 0.548
+     },
+     "model_acc": 0.655,
+     "baseline_acc": 0.691,
+     "gamma_cutoffs": [
+      78.88,
+      106.94
+     ]
+    },
+    "MW-3-C": {
+     "n": {
+      "sandstone": 346,
+      "siltstone": 92,
+      "shale_mudstone": 314
+     },
+     "model_bal_acc": 0.509,
+     "baseline_bal_acc": 0.557,
+     "model_recall": {
+      "sandstone": 0.934,
+      "siltstone": 0.0,
+      "shale_mudstone": 0.592
+     },
+     "baseline_recall": {
+      "sandstone": 0.728,
+      "siltstone": 0.37,
+      "shale_mudstone": 0.573
+     },
+     "model_acc": 0.677,
+     "baseline_acc": 0.62,
+     "gamma_cutoffs": [
+      92.26,
+      106.72
+     ]
+    },
+    "MW-3-D": {
+     "n": {
+      "sandstone": 223,
+      "siltstone": 82,
+      "shale_mudstone": 794
+     },
+     "model_bal_acc": 0.344,
+     "baseline_bal_acc": 0.476,
+     "model_recall": {
+      "sandstone": 0.883,
+      "siltstone": 0.0,
+      "shale_mudstone": 0.147
+     },
+     "baseline_recall": {
+      "sandstone": 0.462,
+      "siltstone": 0.476,
+      "shale_mudstone": 0.49
+     },
+     "model_acc": 0.286,
+     "baseline_acc": 0.483,
+     "gamma_cutoffs": [
+      78.11,
+      104.68
+     ]
+    },
+    "MW-6-D": {
+     "n": {
+      "sandstone": 336,
+      "siltstone": 0,
+      "shale_mudstone": 213
+     },
+     "model_bal_acc": 0.535,
+     "baseline_bal_acc": 0.478,
+     "model_recall": {
+      "sandstone": 0.384,
+      "shale_mudstone": 0.685
+     },
+     "baseline_recall": {
+      "sandstone": 0.515,
+      "shale_mudstone": 0.441
+     },
+     "model_acc": 0.501,
+     "baseline_acc": 0.486,
+     "gamma_cutoffs": [
+      78.91,
+      106.48
+     ]
+    },
+    "MW-8-C": {
+     "n": {
+      "sandstone": 585,
+      "siltstone": 0,
+      "shale_mudstone": 0
+     },
+     "model_bal_acc": null,
+     "baseline_bal_acc": null,
+     "model_recall": {
+      "sandstone": 0.161
+     },
+     "baseline_recall": {
+      "sandstone": 0.291
+     },
+     "model_acc": 0.161,
+     "baseline_acc": 0.291,
+     "gamma_cutoffs": [
+      79.06,
+      107.0
+     ]
+    },
+    "MW-9-A": {
+     "n": {
+      "sandstone": 262,
+      "siltstone": 224,
+      "shale_mudstone": 182
+     },
+     "model_bal_acc": 0.411,
+     "baseline_bal_acc": 0.474,
+     "model_recall": {
+      "sandstone": 0.885,
+      "siltstone": 0.0,
+      "shale_mudstone": 0.346
+     },
+     "baseline_recall": {
+      "sandstone": 0.569,
+      "siltstone": 0.415,
+      "shale_mudstone": 0.44
+     },
+     "model_acc": 0.442,
+     "baseline_acc": 0.482,
+     "gamma_cutoffs": [
+      78.05,
+      111.14
+     ]
+    }
+   },
+   "summary": {
+    "mean_well_bal_acc_model": 0.456,
+    "mean_well_bal_acc_baseline": 0.509,
+    "wells_model_beats_baseline": 2,
+    "wells_scored": 6,
+    "pooled_bal_acc_model": 0.319,
+    "pooled_bal_acc_baseline": 0.487,
+    "pooled_recall_model": {
+     "sandstone": 0.619,
+     "siltstone": 0.0,
+     "shale_mudstone": 0.338
+    },
+    "pooled_recall_baseline": {
+     "sandstone": 0.583,
+     "siltstone": 0.421,
+     "shale_mudstone": 0.458
+    },
+    "chance_bal_acc": 0.333
+   }
+  },
+  "hgb_all_curves_well_normalised": {
+   "per_well": {
+    "MW-1-C": {
+     "n": {
+      "sandstone": 457,
+      "siltstone": 0,
+      "shale_mudstone": 170
+     },
+     "model_bal_acc": 0.306,
+     "baseline_bal_acc": 0.293,
+     "model_recall": {
+      "sandstone": 0.429,
+      "shale_mudstone": 0.182
+     },
+     "baseline_recall": {
+      "sandstone": 0.363,
+      "shale_mudstone": 0.224
+     },
+     "model_acc": 0.362,
+     "baseline_acc": 0.325,
+     "gamma_cutoffs": [
+      -0.19,
+      0.24
+     ]
+    },
+    "MW-3-B": {
+     "n": {
+      "sandstone": 357,
+      "siltstone": 6,
+      "shale_mudstone": 252
+     },
+     "model_bal_acc": 0.311,
+     "baseline_bal_acc": 0.623,
+     "model_recall": {
+      "sandstone": 0.658,
+      "siltstone": 0.0,
+      "shale_mudstone": 0.274
+     },
+     "baseline_recall": {
+      "sandstone": 0.457,
+      "siltstone": 0.667,
+      "shale_mudstone": 0.746
+     },
+     "model_acc": 0.494,
+     "baseline_acc": 0.577,
+     "gamma_cutoffs": [
+      -0.34,
+      0.43
+     ]
+    },
+    "MW-3-C": {
+     "n": {
+      "sandstone": 346,
+      "siltstone": 92,
+      "shale_mudstone": 314
+     },
+     "model_bal_acc": 0.368,
+     "baseline_bal_acc": 0.574,
+     "model_recall": {
+      "sandstone": 0.74,
+      "siltstone": 0.011,
+      "shale_mudstone": 0.354
+     },
+     "baseline_recall": {
+      "sandstone": 0.697,
+      "siltstone": 0.402,
+      "shale_mudstone": 0.624
+     },
+     "model_acc": 0.489,
+     "baseline_acc": 0.63,
+     "gamma_cutoffs": [
+      -0.07,
+      0.25
+     ]
+    },
+    "MW-3-D": {
+     "n": {
+      "sandstone": 223,
+      "siltstone": 82,
+      "shale_mudstone": 794
+     },
+     "model_bal_acc": 0.335,
+     "baseline_bal_acc": 0.483,
+     "model_recall": {
+      "sandstone": 0.924,
+      "siltstone": 0.0,
+      "shale_mudstone": 0.082
+     },
+     "baseline_recall": {
+      "sandstone": 0.659,
+      "siltstone": 0.305,
+      "shale_mudstone": 0.486
+     },
+     "model_acc": 0.247,
+     "baseline_acc": 0.508,
+     "gamma_cutoffs": [
+      -0.28,
+      0.2
+     ]
+    },
+    "MW-6-D": {
+     "n": {
+      "sandstone": 336,
+      "siltstone": 0,
+      "shale_mudstone": 213
+     },
+     "model_bal_acc": 0.683,
+     "baseline_bal_acc": 0.511,
+     "model_recall": {
+      "sandstone": 0.568,
+      "shale_mudstone": 0.798
+     },
+     "baseline_recall": {
+      "sandstone": 0.53,
+      "shale_mudstone": 0.493
+     },
+     "model_acc": 0.658,
+     "baseline_acc": 0.515,
+     "gamma_cutoffs": [
+      -0.27,
+      0.42
+     ]
+    },
+    "MW-8-C": {
+     "n": {
+      "sandstone": 585,
+      "siltstone": 0,
+      "shale_mudstone": 0
+     },
+     "model_bal_acc": null,
+     "baseline_bal_acc": null,
+     "model_recall": {
+      "sandstone": 0.279
+     },
+     "baseline_recall": {
+      "sandstone": 0.357
+     },
+     "model_acc": 0.279,
+     "baseline_acc": 0.357,
+     "gamma_cutoffs": [
+      -0.27,
+      0.41
+     ]
+    },
+    "MW-9-A": {
+     "n": {
+      "sandstone": 262,
+      "siltstone": 224,
+      "shale_mudstone": 182
+     },
+     "model_bal_acc": 0.53,
+     "baseline_bal_acc": 0.506,
+     "model_recall": {
+      "sandstone": 0.981,
+      "siltstone": 0.0,
+      "shale_mudstone": 0.61
+     },
+     "baseline_recall": {
+      "sandstone": 0.538,
+      "siltstone": 0.321,
+      "shale_mudstone": 0.659
+     },
+     "model_acc": 0.551,
+     "baseline_acc": 0.499,
+     "gamma_cutoffs": [
+      -0.35,
+      0.33
+     ]
+    }
+   },
+   "summary": {
+    "mean_well_bal_acc_model": 0.422,
+    "mean_well_bal_acc_baseline": 0.499,
+    "wells_model_beats_baseline": 3,
+    "wells_scored": 6,
+    "pooled_bal_acc_model": 0.293,
+    "pooled_bal_acc_baseline": 0.454,
+    "pooled_recall_model": {
+     "sandstone": 0.586,
+     "siltstone": 0.002,
+     "shale_mudstone": 0.289
+    },
+    "pooled_recall_baseline": {
+     "sandstone": 0.485,
+     "siltstone": 0.342,
+     "shale_mudstone": 0.537
+    },
+    "chance_bal_acc": 0.333
+   }
+  }
+ },
+ "flow_vs_lithology": {
+  "stations": [
+   {
+    "well": "MW-1-C",
+    "depth": 38.7,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "45 sec recording window"
+   },
+   {
+    "well": "MW-1-C",
+    "depth": 39.19,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "relatively stable traces, no flow interpreted"
+   },
+   {
+    "well": "MW-1-C",
+    "depth": 39.9,
+    "flow_lpm": -0.097,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "clear, repeatable downflow pulse (~12 min stabilized)"
+   },
+   {
+    "well": "MW-1-C",
+    "depth": 41.0,
+    "flow_lpm": -0.083,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "clear, repeatable downflow pulse (~9 min stabilized)"
+   },
+   {
+    "well": "MW-1-C",
+    "depth": 41.89,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "stable flat traces, no flow interpreted"
+   },
+   {
+    "well": "MW-1-C",
+    "depth": 43.4,
+    "flow_lpm": -0.096,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": "clear, repeatable downflow pulse (~13 min stabilized)"
+   },
+   {
+    "well": "MW-1-C",
+    "depth": 43.8,
+    "flow_lpm": -0.086,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": "clear, repeatable downflow pulse (~10 min stabilized)"
+   },
+   {
+    "well": "MW-1-C",
+    "depth": 45.9,
+    "flow_lpm": -0.031,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": "very late downflow in later heat pulses (~5 min stabilization)"
+   },
+   {
+    "well": "MW-1-C",
+    "depth": 46.89,
+    "flow_lpm": -0.03,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": true,
+    "lith_class": "sandstone",
+    "comment": "unclear, possibly very late downflow in later heat pulses (~15 min stabilization)"
+   },
+   {
+    "well": "MW-1-C",
+    "depth": 48.3,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "no flow interpreted, some instability in traces"
+   },
+   {
+    "well": "MW-1-C",
+    "depth": 50.6,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "no flow interpreted, some instability in traces"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 21.32,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": "No pick, downflow exceeds flowmeter upper limit"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 24.18,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": "No pick, downflow exceeds flowmeter upper limit"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 28.31,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": "No pick, downflow exceeds flowmeter upper limit"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 32.0,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "No pick, downflow exceeds flowmeter upper limit"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 33.09,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "No pick, downflow exceeds flowmeter upper limit"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 34.0,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": "No pick, downflow exceeds flowmeter upper limit"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 35.99,
+    "flow_lpm": -3.208,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": true,
+    "lith_class": "sandstone",
+    "comment": "Flow decreased from above/below, Interpretive pick, possibly poor flowmeter seal"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 36.7,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "No pick, downflow exceeds flowmeter upper limit"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 38.0,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "No pick, downflow exceeds flowmeter upper limit"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 41.8,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "No pick, downflow exceeds flowmeter upper limit"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 45.0,
+    "flow_lpm": -2.41,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": true,
+    "lith_class": "sandstone",
+    "comment": "Elevated flow, interpretive pick"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 49.62,
+    "flow_lpm": -0.315,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "Repeatable down flow observed"
+   },
+   {
+    "well": "MW-3-B",
+    "depth": 50.0,
+    "flow_lpm": -0.544,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": "Repeatable down flow observed"
+   },
+   {
+    "well": "MW-3-C",
+    "depth": 28.5,
+    "flow_lpm": -0.235,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-C",
+    "depth": 30.49,
+    "flow_lpm": -0.42,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-C",
+    "depth": 32.6,
+    "flow_lpm": -0.41,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-C",
+    "depth": 33.49,
+    "flow_lpm": -0.505,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-C",
+    "depth": 34.69,
+    "flow_lpm": -0.141,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": true,
+    "lith_class": "shale_mudstone",
+    "comment": "potentially poor flow meter seal?"
+   },
+   {
+    "well": "MW-3-C",
+    "depth": 37.41,
+    "flow_lpm": -0.259,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": true,
+    "lith_class": "shale_mudstone",
+    "comment": "potentially poor flow meter seal?"
+   },
+   {
+    "well": "MW-3-C",
+    "depth": 38.4,
+    "flow_lpm": -0.413,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-C",
+    "depth": 40.78,
+    "flow_lpm": -0.353,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-C",
+    "depth": 44.84,
+    "flow_lpm": -0.388,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-C",
+    "depth": 47.51,
+    "flow_lpm": -0.174,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-C",
+    "depth": 50.0,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-C",
+    "depth": 50.75,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 30.0,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": "no flow - inside casing"
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 34.35,
+    "flow_lpm": -0.114,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 36.5,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 43.0,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 45.0,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 51.5,
+    "flow_lpm": -3.785,
+    "exceeds_limit": true,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 56.4,
+    "flow_lpm": -2.817,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "siltstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 60.0,
+    "flow_lpm": -0.369,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 66.4,
+    "flow_lpm": -0.055,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 71.0,
+    "flow_lpm": -0.036,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 75.0,
+    "flow_lpm": 0.099,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": "upflow - anomalous but repeatable over 16 minutes"
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 81.0,
+    "flow_lpm": -0.101,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": "slowly re-establishing late downward flow"
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 84.0,
+    "flow_lpm": -0.245,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": "slowly re-establishing late downward flow"
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 86.0,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "shale_mudstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-3-D",
+    "depth": 88.5,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "sandstone",
+    "comment": ""
+   },
+   {
+    "well": "MW-8-C",
+    "depth": 22.6,
+    "flow_lpm": -0.309,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": true,
+    "lith_class": "sandstone",
+    "comment": "Tests affected by electrical issues with logging winch (traces are highly noisy)"
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 38.1,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "no_label",
+    "comment": "no flow - inside casing"
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 39.19,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": true,
+    "lith_class": "no_label",
+    "comment": "unclear flow - late arrivals both up and down"
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 40.01,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": true,
+    "lith_class": "no_label",
+    "comment": "unclear flow - late up flow arrivals that dissipates with time"
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 41.5,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": true,
+    "lith_class": "no_label",
+    "comment": "unclear flow - late up flow arrivals that dissipates with time"
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 43.7,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": true,
+    "lith_class": "no_label",
+    "comment": "unclear flow - late up flow arrivals that dissipates with time"
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 45.6,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": true,
+    "lith_class": "no_label",
+    "comment": "unclear flow - late up flow arrival that dissipates with time"
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 46.3,
+    "flow_lpm": 0.149,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "no_label",
+    "comment": ""
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 47.7,
+    "flow_lpm": 0.118,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "no_label",
+    "comment": ""
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 48.9,
+    "flow_lpm": 0.152,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "no_label",
+    "comment": ""
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 49.89,
+    "flow_lpm": 0.164,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "no_label",
+    "comment": ""
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 51.1,
+    "flow_lpm": 0.082,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "no_label",
+    "comment": "late up flow that re-establishes with time"
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 52.0,
+    "flow_lpm": 0.14,
+    "exceeds_limit": false,
+    "flowing": true,
+    "unclear": false,
+    "lith_class": "no_label",
+    "comment": "late/weak/variable up flow that re-establishes with time"
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 53.5,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "no_label",
+    "comment": ""
+   },
+   {
+    "well": "MW-10-A",
+    "depth": 55.2,
+    "flow_lpm": 0.0,
+    "exceeds_limit": false,
+    "flowing": false,
+    "unclear": false,
+    "lith_class": "no_label",
+    "comment": ""
+   }
+  ],
+  "station_counts": [
+   {
+    "lith_class": "no_label",
+    "flowing": false,
+    "n": 8
+   },
+   {
+    "lith_class": "no_label",
+    "flowing": true,
+    "n": 6
+   },
+   {
+    "lith_class": "sandstone",
+    "flowing": false,
+    "n": 8
+   },
+   {
+    "lith_class": "sandstone",
+    "flowing": true,
+    "n": 19
+   },
+   {
+    "lith_class": "shale_mudstone",
+    "flowing": false,
+    "n": 2
+   },
+   {
+    "lith_class": "shale_mudstone",
+    "flowing": true,
+    "n": 22
+   },
+   {
+    "lith_class": "siltstone",
+    "flowing": true,
+    "n": 1
+   }
+  ],
+  "flowing_station_lith": {
+   "shale_mudstone": 22,
+   "sandstone": 19,
+   "no_label": 6,
+   "siltstone": 1
+  },
+  "non_flowing_station_lith": {
+   "sandstone": 8,
+   "no_label": 8,
+   "shale_mudstone": 2
+  },
+  "zones": [
+   {
+    "well": "MW-1-C",
+    "top": 38.7,
+    "base": 39.19,
+    "flow_top": 0.0,
+    "flow_base": 0.0,
+    "change_lpm": 0.0,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-1-C",
+    "top": 39.19,
+    "base": 39.9,
+    "flow_top": 0.0,
+    "flow_base": -0.097,
+    "change_lpm": -0.097,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-1-C",
+    "top": 39.9,
+    "base": 41.0,
+    "flow_top": -0.097,
+    "flow_base": -0.083,
+    "change_lpm": 0.013,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-1-C",
+    "top": 41.0,
+    "base": 41.89,
+    "flow_top": -0.083,
+    "flow_base": 0.0,
+    "change_lpm": 0.083,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 2,
+    "unclear": false
+   },
+   {
+    "well": "MW-1-C",
+    "top": 41.89,
+    "base": 43.4,
+    "flow_top": 0.0,
+    "flow_base": -0.096,
+    "change_lpm": -0.096,
+    "sandstone_frac": 0.21,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-1-C",
+    "top": 43.4,
+    "base": 43.8,
+    "flow_top": -0.096,
+    "flow_base": -0.086,
+    "change_lpm": 0.01,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-1-C",
+    "top": 43.8,
+    "base": 45.9,
+    "flow_top": -0.086,
+    "flow_base": -0.031,
+    "change_lpm": 0.055,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-1-C",
+    "top": 45.9,
+    "base": 46.89,
+    "flow_top": -0.031,
+    "flow_base": -0.03,
+    "change_lpm": 0.0,
+    "sandstone_frac": 0.09,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 1,
+    "unclear": true
+   },
+   {
+    "well": "MW-1-C",
+    "top": 46.89,
+    "base": 48.3,
+    "flow_top": -0.03,
+    "flow_base": 0.0,
+    "change_lpm": 0.03,
+    "sandstone_frac": 0.86,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": true
+   },
+   {
+    "well": "MW-1-C",
+    "top": 48.3,
+    "base": 50.6,
+    "flow_top": 0.0,
+    "flow_base": 0.0,
+    "change_lpm": 0.0,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-10-A",
+    "top": 38.1,
+    "base": 39.19,
+    "flow_top": 0.0,
+    "flow_base": 0.0,
+    "change_lpm": 0.0,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": true
+   },
+   {
+    "well": "MW-10-A",
+    "top": 39.19,
+    "base": 40.01,
+    "flow_top": 0.0,
+    "flow_base": 0.0,
+    "change_lpm": 0.0,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": true
+   },
+   {
+    "well": "MW-10-A",
+    "top": 40.01,
+    "base": 41.5,
+    "flow_top": 0.0,
+    "flow_base": 0.0,
+    "change_lpm": 0.0,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 3,
+    "unclear": true
+   },
+   {
+    "well": "MW-10-A",
+    "top": 41.5,
+    "base": 43.7,
+    "flow_top": 0.0,
+    "flow_base": 0.0,
+    "change_lpm": 0.0,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 4,
+    "unclear": true
+   },
+   {
+    "well": "MW-10-A",
+    "top": 43.7,
+    "base": 45.6,
+    "flow_top": 0.0,
+    "flow_base": 0.0,
+    "change_lpm": 0.0,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 3,
+    "unclear": true
+   },
+   {
+    "well": "MW-10-A",
+    "top": 45.6,
+    "base": 46.3,
+    "flow_top": 0.0,
+    "flow_base": 0.149,
+    "change_lpm": -0.149,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": true
+   },
+   {
+    "well": "MW-10-A",
+    "top": 46.3,
+    "base": 47.7,
+    "flow_top": 0.149,
+    "flow_base": 0.118,
+    "change_lpm": 0.031,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 3,
+    "unclear": false
+   },
+   {
+    "well": "MW-10-A",
+    "top": 47.7,
+    "base": 48.9,
+    "flow_top": 0.118,
+    "flow_base": 0.152,
+    "change_lpm": -0.034,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 2,
+    "unclear": false
+   },
+   {
+    "well": "MW-10-A",
+    "top": 48.9,
+    "base": 49.89,
+    "flow_top": 0.152,
+    "flow_base": 0.164,
+    "change_lpm": -0.012,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 1,
+    "unclear": false
+   },
+   {
+    "well": "MW-10-A",
+    "top": 49.89,
+    "base": 51.1,
+    "flow_top": 0.164,
+    "flow_base": 0.082,
+    "change_lpm": 0.082,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-10-A",
+    "top": 51.1,
+    "base": 52.0,
+    "flow_top": 0.082,
+    "flow_base": 0.14,
+    "change_lpm": -0.058,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-10-A",
+    "top": 52.0,
+    "base": 53.5,
+    "flow_top": 0.14,
+    "flow_base": 0.0,
+    "change_lpm": 0.14,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-10-A",
+    "top": 53.5,
+    "base": 55.2,
+    "flow_top": 0.0,
+    "flow_base": 0.0,
+    "change_lpm": 0.0,
+    "sandstone_frac": null,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-B",
+    "top": 21.32,
+    "base": 24.18,
+    "flow_top": -3.785,
+    "flow_base": -3.785,
+    "change_lpm": null,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 3,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-B",
+    "top": 24.18,
+    "base": 28.31,
+    "flow_top": -3.785,
+    "flow_base": -3.785,
+    "change_lpm": null,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 1,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-B",
+    "top": 28.31,
+    "base": 32.0,
+    "flow_top": -3.785,
+    "flow_base": -3.785,
+    "change_lpm": null,
+    "sandstone_frac": 0.41,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-B",
+    "top": 32.0,
+    "base": 33.09,
+    "flow_top": -3.785,
+    "flow_base": -3.785,
+    "change_lpm": null,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-B",
+    "top": 33.09,
+    "base": 34.0,
+    "flow_top": -3.785,
+    "flow_base": -3.785,
+    "change_lpm": null,
+    "sandstone_frac": 0.89,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-B",
+    "top": 34.0,
+    "base": 35.99,
+    "flow_top": -3.785,
+    "flow_base": -3.208,
+    "change_lpm": 0.577,
+    "sandstone_frac": 0.5,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": true
+   },
+   {
+    "well": "MW-3-B",
+    "top": 35.99,
+    "base": 36.7,
+    "flow_top": -3.208,
+    "flow_base": -3.785,
+    "change_lpm": -0.577,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": true
+   },
+   {
+    "well": "MW-3-B",
+    "top": 36.7,
+    "base": 38.0,
+    "flow_top": -3.785,
+    "flow_base": -3.785,
+    "change_lpm": null,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-B",
+    "top": 38.0,
+    "base": 41.8,
+    "flow_top": -3.785,
+    "flow_base": -3.785,
+    "change_lpm": null,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-B",
+    "top": 41.8,
+    "base": 45.0,
+    "flow_top": -3.785,
+    "flow_base": -2.41,
+    "change_lpm": 1.375,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": true
+   },
+   {
+    "well": "MW-3-B",
+    "top": 45.0,
+    "base": 49.62,
+    "flow_top": -2.41,
+    "flow_base": -0.315,
+    "change_lpm": 2.096,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 1,
+    "unclear": true
+   },
+   {
+    "well": "MW-3-B",
+    "top": 49.62,
+    "base": 50.0,
+    "flow_top": -0.315,
+    "flow_base": -0.544,
+    "change_lpm": -0.23,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-C",
+    "top": 28.5,
+    "base": 30.49,
+    "flow_top": -0.235,
+    "flow_base": -0.42,
+    "change_lpm": -0.184,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 1,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-C",
+    "top": 30.49,
+    "base": 32.6,
+    "flow_top": -0.42,
+    "flow_base": -0.41,
+    "change_lpm": 0.01,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-C",
+    "top": 32.6,
+    "base": 33.49,
+    "flow_top": -0.41,
+    "flow_base": -0.505,
+    "change_lpm": -0.095,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-C",
+    "top": 33.49,
+    "base": 34.69,
+    "flow_top": -0.505,
+    "flow_base": -0.141,
+    "change_lpm": 0.363,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": true
+   },
+   {
+    "well": "MW-3-C",
+    "top": 34.69,
+    "base": 37.41,
+    "flow_top": -0.141,
+    "flow_base": -0.259,
+    "change_lpm": -0.118,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": true
+   },
+   {
+    "well": "MW-3-C",
+    "top": 37.41,
+    "base": 38.4,
+    "flow_top": -0.259,
+    "flow_base": -0.413,
+    "change_lpm": -0.154,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": true
+   },
+   {
+    "well": "MW-3-C",
+    "top": 38.4,
+    "base": 40.78,
+    "flow_top": -0.413,
+    "flow_base": -0.353,
+    "change_lpm": 0.06,
+    "sandstone_frac": 0.92,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-C",
+    "top": 40.78,
+    "base": 44.84,
+    "flow_top": -0.353,
+    "flow_base": -0.388,
+    "change_lpm": -0.035,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 1,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-C",
+    "top": 44.84,
+    "base": 47.51,
+    "flow_top": -0.388,
+    "flow_base": -0.174,
+    "change_lpm": 0.214,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-C",
+    "top": 47.51,
+    "base": 50.0,
+    "flow_top": -0.174,
+    "flow_base": 0.0,
+    "change_lpm": 0.174,
+    "sandstone_frac": 0.92,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 2,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-C",
+    "top": 50.0,
+    "base": 50.75,
+    "flow_top": 0.0,
+    "flow_base": 0.0,
+    "change_lpm": 0.0,
+    "sandstone_frac": 1.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 30.0,
+    "base": 34.35,
+    "flow_top": 0.0,
+    "flow_base": -0.114,
+    "change_lpm": -0.114,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 34.35,
+    "base": 36.5,
+    "flow_top": -0.114,
+    "flow_base": -3.785,
+    "change_lpm": -3.671,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 2,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 36.5,
+    "base": 43.0,
+    "flow_top": -3.785,
+    "flow_base": -3.785,
+    "change_lpm": null,
+    "sandstone_frac": 0.11,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 9,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 43.0,
+    "base": 45.0,
+    "flow_top": -3.785,
+    "flow_base": -3.785,
+    "change_lpm": null,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 4,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 45.0,
+    "base": 51.5,
+    "flow_top": -3.785,
+    "flow_base": -3.785,
+    "change_lpm": null,
+    "sandstone_frac": 0.31,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 10,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 51.5,
+    "base": 56.4,
+    "flow_top": -3.785,
+    "flow_base": -2.817,
+    "change_lpm": 0.968,
+    "sandstone_frac": 0.41,
+    "n_flowing_fractures": 3,
+    "n_open_fractures": 2,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 56.4,
+    "base": 60.0,
+    "flow_top": -2.817,
+    "flow_base": -0.369,
+    "change_lpm": 2.448,
+    "sandstone_frac": 0.64,
+    "n_flowing_fractures": 2,
+    "n_open_fractures": 1,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 60.0,
+    "base": 66.4,
+    "flow_top": -0.369,
+    "flow_base": -0.055,
+    "change_lpm": 0.314,
+    "sandstone_frac": 0.36,
+    "n_flowing_fractures": 2,
+    "n_open_fractures": 2,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 66.4,
+    "base": 71.0,
+    "flow_top": -0.055,
+    "flow_base": -0.036,
+    "change_lpm": 0.019,
+    "sandstone_frac": 0.2,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 71.0,
+    "base": 75.0,
+    "flow_top": -0.036,
+    "flow_base": 0.099,
+    "change_lpm": -0.064,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 1,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 75.0,
+    "base": 81.0,
+    "flow_top": 0.099,
+    "flow_base": -0.101,
+    "change_lpm": -0.002,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 2,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 81.0,
+    "base": 84.0,
+    "flow_top": -0.101,
+    "flow_base": -0.245,
+    "change_lpm": -0.144,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 84.0,
+    "base": 86.0,
+    "flow_top": -0.245,
+    "flow_base": 0.0,
+    "change_lpm": 0.245,
+    "sandstone_frac": 0.0,
+    "n_flowing_fractures": 0,
+    "n_open_fractures": 0,
+    "unclear": false
+   },
+   {
+    "well": "MW-3-D",
+    "top": 86.0,
+    "base": 88.5,
+    "flow_top": 0.0,
+    "flow_base": 0.0,
+    "change_lpm": 0.0,
+    "sandstone_frac": 0.2,
+    "n_flowing_fractures": 1,
+    "n_open_fractures": 0,
+    "unclear": false
+   }
+  ],
+  "zones_flow_changes": {
+   "n": 29,
+   "metres": 66.2,
+   "sandstone_frac_length_weighted": 0.39,
+   "flowing_fractures_per_10m": 3.33,
+   "open_fractures_per_10m": 2.12
+  },
+  "zones_flow_steady": {
+   "n": 21,
+   "metres": 39.5,
+   "sandstone_frac_length_weighted": 0.29,
+   "flowing_fractures_per_10m": 0.76,
+   "open_fractures_per_10m": 5.06
+  },
+  "fractures_by_rock_type": {
+   "coal": {
+    "metres_imaged": 0.2,
+    "BO_per_10m": 0.0,
+    "BF_per_10m": 0.0,
+    "JO_per_10m": 0.0,
+    "JF_per_10m": 0.0,
+    "n_flowing": 0
+   },
+   "sandstone": {
+    "metres_imaged": 99.7,
+    "BO_per_10m": 2.51,
+    "BF_per_10m": 1.3,
+    "JO_per_10m": 0.7,
+    "JF_per_10m": 0.1,
+    "n_flowing": 14
+   },
+   "shale_mudstone": {
+    "metres_imaged": 87.2,
+    "BO_per_10m": 4.02,
+    "BF_per_10m": 1.38,
+    "JO_per_10m": 1.84,
+    "JF_per_10m": 0.46,
+    "n_flowing": 16
+   },
+   "siltstone": {
+    "metres_imaged": 15.4,
+    "BO_per_10m": 2.61,
+    "BF_per_10m": 0.65,
+    "JO_per_10m": 0.65,
+    "JF_per_10m": 0.65,
+    "n_flowing": 2
+   }
+  }
+ },
+ "minutes": 1.561
+}

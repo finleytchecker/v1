@@ -29,6 +29,7 @@ ROWS = [  # (label, V1 score, simple-guess score, metric, verdict, source)
     ("Fibre event type, unseen campus recordings", 0.29, 0.05, "accuracy", "red", "results_das_events.json (campus)"),
     ("Fibre: vehicle passing? a city it never saw\n(4 sites: Brno, Granada, Tel Aviv, Xihua)", 0.37, 0.50, "AUC", "red", "results_das_vehicle_xsite.json (leave-one-site-out mean)"),
     ("Groundwater: sandstone or shale? a well it never saw\n(Fox Creek AB, 6 wells; simple gamma cutoff = best, ML adds nothing yet)", 0.71, 0.50, "bal. acc", "amber", "modules/water/results_foxcreek.json (leave-one-well-out mean)"),
+    ("Kansas wells: carbonate / shale / sandstone? wells it never saw\n(263 KGS wells, formation-tops proxy labels; guess = gamma cutoff)", 0.66, 0.51, "bal. acc", "amber", "modules/fluid/results_kgs.json (GroupKFold-5 by well, mean per-well)"),
 ]
 COL = {"green": "#3ee07f", "amber": "#ffb74d", "red": "#ff6b6b"}
 
@@ -50,3 +51,8 @@ def pic_scorecard(save):
     ax.set_title("Every honest test, on data V1 never trained on   (green = proven · amber = limited · red = not yet)",
                  fontsize=13)
     return save(fig, "scorecard.png")
+
+
+if __name__ == "__main__":   # python3 -m dashboard.scorecard -> re-render dashboard/site/img/scorecard.png only
+    from dashboard.site_build import save as _save
+    print(pic_scorecard(_save))

@@ -647,6 +647,15 @@ def _record(res):
                    lesson=(f"pooled balanced acc {r['pooled_bal_acc']} (gamma cutoff "
                            f"{v['gr_cutoff']['pooled_bal_acc']}, majority {v['majority']['pooled_bal_acc']}); "
                            f"mean per-well {r['mean_well_bal_acc']}; chance {v['_chance']:.2f}"), minutes=0.0)
+    for k, v in res["diagnostics_not_honest"].items():
+        record(PROJECT, f"shortcut probe: {k} [3-class] (not honest)",
+               tried=f"HGB on {k.replace('_', ' ')} (no log values); GroupKFold(5) by well",
+               why="added after the results: can the tops-proxy label be guessed from context rather than rock?",
+               data=data, hidden_accuracy=v["pooled_bal_acc"], per_class=v["pooled_recall"], outcome="same",
+               verified="diagnostic only, chosen after seeing results",
+               lesson=f"pooled balanced acc {v['pooled_bal_acc']} vs HGB all curves "
+                      f"{res['tops_proxy']['3class']['hgb_all_curves']['pooled_bal_acc']} (chance 0.33): how much of the "
+                      "3-class proxy label is guessable without rock physics", minutes=0.0)
     c = res["core_check"]["3class"]
     for m in ("gr_cutoff", "physics_rule", "hgb_all_curves"):
         record(PROJECT, f"core check: {names[m]} [3-class, 11 core wells]",

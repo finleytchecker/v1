@@ -191,3 +191,49 @@ Code `modules/leak/pipe_transfer.py`, numbers `modules/leak/results_pipe_transfe
 - Needed for honest zero-shot 0.80: same sensor model at >= 5 field networks, paired leak / after-repair recordings with identical
   recorder settings. Practical route: per-sensor-type model + install-time calibration of ~10-20 known leak and no-leak
   recordings (5-10 labelled minutes) per site.
+
+## KGS Kansas wells (rock type)
+
+Labels: formation-tops proxy (263 wells, GroupKFold(5) by well) unless marked 'core check' (11 KGS core-described wells, leave-one-well-out). Hidden = mean per-well balanced accuracy / pooled balanced accuracy. Details: modules/fluid/KGS_NOTES.md.
+
+| | Experiment | What was tried | Open test | Hidden (honest) | Verified |
+|---|---|---|---|---|---|
+| 📍 | baseline: majority class [3-class] | baseline: majority class; GroupKFold(5) by well; features log curves only | — / — | 0.3930 / 33.3% | yes |
+| 📍 | baseline: gamma cutoff [3-class] | baseline: gamma cutoff; GroupKFold(5) by well; features log curves only | — / — | 0.5130 / 56.6% | yes |
+| ➖ | gamma cutoff, per-well normalised GR [3-class] | gamma cutoff, per-well normalised GR; GroupKFold(5) by well; features log curves only | — / — | 0.5240 / 56.5% | yes |
+| 📍 | baseline: textbook rule (GR + PE / neutron-density) [3-class] | baseline: textbook rule (GR + PE / neutron-density); GroupKFold(5) by well; features log curves only | — / — | 0.5510 / 56.5% | yes |
+| ✅ | v1: HGB all curves [3-class] | v1: HGB all curves; GroupKFold(5) by well; features log curves only | — / — | 0.6640 / 71.8% | yes |
+| ✅ | v2: HGB, per-well normalised GR [3-class] | v2: HGB, per-well normalised GR; GroupKFold(5) by well; features log curves only | — / — | 0.6650 / 71.9% | yes |
+| ➖ | v1b: HGB gamma only [3-class] | v1b: HGB gamma only; GroupKFold(5) by well; features log curves only | — / — | 0.5110 / 56.1% | yes |
+| 📍 | baseline: majority class [shale vs non-shale] | baseline: majority class; GroupKFold(5) by well; features log curves only | — / — | 0.5000 / 50.0% | yes |
+| 📍 | baseline: gamma cutoff [shale vs non-shale] | baseline: gamma cutoff; GroupKFold(5) by well; features log curves only | — / — | 0.7840 / 79.4% | yes |
+| ➖ | gamma cutoff, per-well normalised GR [shale vs non-shale] | gamma cutoff, per-well normalised GR; GroupKFold(5) by well; features log curves only | — / — | 0.7890 / 79.9% | yes |
+| 📍 | baseline: textbook rule (GR + PE / neutron-density) [shale vs non-shale] | baseline: textbook rule (GR + PE / neutron-density); GroupKFold(5) by well; features log curves only | — / — | 0.7840 / 79.4% | yes |
+| ➖ | v1: HGB all curves [shale vs non-shale] | v1: HGB all curves; GroupKFold(5) by well; features log curves only | — / — | 0.7940 / 81.4% | yes |
+| ✅ | v2: HGB, per-well normalised GR [shale vs non-shale] | v2: HGB, per-well normalised GR; GroupKFold(5) by well; features log curves only | — / — | 0.7970 / 81.7% | yes |
+| ➖ | v1b: HGB gamma only [shale vs non-shale] | v1b: HGB gamma only; GroupKFold(5) by well; features log curves only | — / — | 0.7840 / 79.4% | yes |
+| ➖ | shortcut probe: curve_presence_only [3-class] (not honest) | HGB on curve presence only (no log values); GroupKFold(5) by well | — / — | — / 42.6% |  |
+| ➖ | shortcut probe: depth_only [3-class] (not honest) | HGB on depth only (no log values); GroupKFold(5) by well | — / — | — / 67.0% |  |
+| 📍 | core check: baseline: gamma cutoff [3-class, 11 core wells] | baseline: gamma cutoff on Dubois et al. core facies (Council Grove), leave-one-well-out | — / — | 0.5250 / 53.7% | yes |
+| 📍 | core check: baseline: textbook rule (GR + PE / neutron-density) [3-class, 11 core wells] | baseline: textbook rule (GR + PE / neutron-density) on Dubois et al. core facies (Council Grove), leave-one-well-out | — / — | 0.5010 / 50.4% | yes |
+| ✅ | core check: v1: HGB all curves [3-class, 11 core wells] | v1: HGB all curves on Dubois et al. core facies (Council Grove), leave-one-well-out | — / — | 0.6670 / 66.9% | yes |
+
+- **baseline: majority class [3-class]** (Dec 09 02:11 UTC): pooled balanced acc 0.333 (gamma cutoff 0.566, majority 0.333); mean per-well 0.393; chance 0.33
+- **baseline: gamma cutoff [3-class]** (Dec 09 02:11 UTC): pooled balanced acc 0.566 (gamma cutoff 0.566, majority 0.333); mean per-well 0.513; chance 0.33
+- **gamma cutoff, per-well normalised GR [3-class]** (Dec 09 02:11 UTC): pooled balanced acc 0.565 (gamma cutoff 0.566, majority 0.333); mean per-well 0.524; chance 0.33
+- **baseline: textbook rule (GR + PE / neutron-density) [3-class]** (Dec 09 02:11 UTC): pooled balanced acc 0.565 (gamma cutoff 0.566, majority 0.333); mean per-well 0.551; chance 0.33
+- **v1: HGB all curves [3-class]** (Dec 09 02:11 UTC): pooled balanced acc 0.718 (gamma cutoff 0.566, majority 0.333); mean per-well 0.664; chance 0.33
+- **v2: HGB, per-well normalised GR [3-class]** (Dec 09 02:11 UTC): pooled balanced acc 0.719 (gamma cutoff 0.566, majority 0.333); mean per-well 0.665; chance 0.33
+- **v1b: HGB gamma only [3-class]** (Dec 09 02:11 UTC): pooled balanced acc 0.561 (gamma cutoff 0.566, majority 0.333); mean per-well 0.511; chance 0.33
+- **baseline: majority class [shale vs non-shale]** (Dec 09 02:11 UTC): pooled balanced acc 0.5 (gamma cutoff 0.794, majority 0.5); mean per-well 0.5; chance 0.50
+- **baseline: gamma cutoff [shale vs non-shale]** (Dec 09 02:11 UTC): pooled balanced acc 0.794 (gamma cutoff 0.794, majority 0.5); mean per-well 0.784; chance 0.50
+- **gamma cutoff, per-well normalised GR [shale vs non-shale]** (Dec 09 02:11 UTC): pooled balanced acc 0.799 (gamma cutoff 0.794, majority 0.5); mean per-well 0.789; chance 0.50
+- **baseline: textbook rule (GR + PE / neutron-density) [shale vs non-shale]** (Dec 09 02:11 UTC): pooled balanced acc 0.794 (gamma cutoff 0.794, majority 0.5); mean per-well 0.784; chance 0.50
+- **v1: HGB all curves [shale vs non-shale]** (Dec 09 02:11 UTC): pooled balanced acc 0.814 (gamma cutoff 0.794, majority 0.5); mean per-well 0.794; chance 0.50
+- **v2: HGB, per-well normalised GR [shale vs non-shale]** (Dec 09 02:11 UTC): pooled balanced acc 0.817 (gamma cutoff 0.794, majority 0.5); mean per-well 0.797; chance 0.50
+- **v1b: HGB gamma only [shale vs non-shale]** (Dec 09 02:11 UTC): pooled balanced acc 0.794 (gamma cutoff 0.794, majority 0.5); mean per-well 0.784; chance 0.50
+- **shortcut probe: curve_presence_only [3-class] (not honest)** (Dec 09 02:11 UTC): pooled balanced acc 0.426 vs HGB all curves 0.718 (chance 0.33): how much of the 3-class proxy label is guessable without rock physics
+- **shortcut probe: depth_only [3-class] (not honest)** (Dec 09 02:11 UTC): pooled balanced acc 0.67 vs HGB all curves 0.718 (chance 0.33): how much of the 3-class proxy label is guessable without rock physics
+- **core check: baseline: gamma cutoff [3-class, 11 core wells]** (Dec 09 02:11 UTC): pooled 0.537, mean per-well 0.525
+- **core check: baseline: textbook rule (GR + PE / neutron-density) [3-class, 11 core wells]** (Dec 09 02:11 UTC): pooled 0.504, mean per-well 0.501
+- **core check: v1: HGB all curves [3-class, 11 core wells]** (Dec 09 02:11 UTC): pooled 0.669, mean per-well 0.667

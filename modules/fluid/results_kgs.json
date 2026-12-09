@@ -1702,5 +1702,23 @@
    "_chance": 0.5
   }
  },
- "minutes": 4.762
+ "diagnostics_not_honest": {
+  "curve_presence_only": {
+   "pooled_bal_acc": 0.426,
+   "pooled_recall": {
+    "carbonate": 0.607,
+    "sandstone": 0.296,
+    "shale": 0.374
+   }
+  },
+  "depth_only": {
+   "pooled_bal_acc": 0.67,
+   "pooled_recall": {
+    "carbonate": 0.438,
+    "sandstone": 0.804,
+    "shale": 0.768
+   }
+  }
+ },
+ "minutes": 4.925
 }

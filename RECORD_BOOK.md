@@ -262,3 +262,112 @@ das_campus_lf.py. Notes: modules/leak/DAS_XSITE_NOTES.md.
   is low-passed at ~1 Hz by its publishers). Needed: the same labelling at every site (vehicle vs same-road quiet),
   raw strain data with known spacing, 5-8 sites with both classes every day, or per-site calibration with ~20
   labelled windows per class.
+
+## KGS Kansas wells (rock type) — follow-up: area hold-out, depth bands, context, FORCE
+
+Settings fixed before scoring (modules/fluid/kgs.py FOLLOW-UP block). Area hold-out = GroupKFold(5) on 30 blocks of 0.5° lat × 0.5° lon. Pre-registered headline: v6_full, area hold-out, 3-class, mean per-well balanced accuracy. Hidden = mean per-well / pooled balanced accuracy; the within-500-ft-depth-band score is in the notes below each entry. probe_depth_only is a diagnostic, not a candidate.
+
+| | Experiment | What was tried | Open test | Hidden (honest) | Verified |
+|---|---|---|---|---|---|
+| 📍 | core check: baseline: gamma cutoff [3-class, 11 core wells] | baseline: gamma cutoff on Dubois et al. core facies (Council Grove), leave-one-well-out | — / — | 0.5250 / 53.7% | yes |
+| 📍 | core check: baseline: textbook rule (GR + PE / neutron-density) [3-class, 11 core wells] | baseline: textbook rule (GR + PE / neutron-density) on Dubois et al. core facies (Council Grove), leave-one-well-out | — / — | 0.5010 / 50.4% | yes |
+| ✅ | core check: v1: HGB all curves [3-class, 11 core wells] | v1: HGB all curves on Dubois et al. core facies (Council Grove), leave-one-well-out | — / — | 0.6670 / 66.9% | yes |
+| 📍 | gr_cutoff [3class, area hold-out] | gr_cutoff; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.5110 / 56.6% | yes |
+| 📍 | gr_cutoff_wellnorm [3class, area hold-out] | gr_cutoff_wellnorm; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.5210 / 56.3% | yes |
+| 📍 | physics_rule [3class, area hold-out] | physics_rule; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.5520 / 56.5% | yes |
+| ✅ | v1_hgb_all [3class, area hold-out] | v1_hgb_all; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.6180 / 66.7% | yes |
+| ✅ | v2_hgb_wellnorm_gr [3class, area hold-out] | v2_hgb_wellnorm_gr; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.6350 / 68.4% | yes |
+| ✅ | v3_context [3class, area hold-out] | v3_context; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.6770 / 71.8% | yes |
+| ✅ | v4_context_force [3class, area hold-out] | v4_context_force; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.6540 / 66.8% | yes |
+| ✅ | v5_context_wellclass [3class, area hold-out] | v5_context_wellclass; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.6600 / 69.0% | yes |
+| ✅ | v6_full [3class, area hold-out] | v6_full; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.6620 / 68.0% | yes |
+| ❌ | probe_depth_only [3class, area hold-out] (diagnostic) | probe_depth_only; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.4850 / 60.3% |  |
+| 📍 | gr_cutoff [shale_vs_non, area hold-out] | gr_cutoff; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.7840 / 79.4% | yes |
+| 📍 | gr_cutoff_wellnorm [shale_vs_non, area hold-out] | gr_cutoff_wellnorm; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.7880 / 79.8% | yes |
+| 📍 | physics_rule [shale_vs_non, area hold-out] | physics_rule; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.7840 / 79.4% | yes |
+| ➖ | v1_hgb_all [shale_vs_non, area hold-out] | v1_hgb_all; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.7890 / 80.8% | yes |
+| ➖ | v2_hgb_wellnorm_gr [shale_vs_non, area hold-out] | v2_hgb_wellnorm_gr; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.7930 / 81.1% | yes |
+| ✅ | v3_context [shale_vs_non, area hold-out] | v3_context; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.8240 / 83.0% | yes |
+| ✅ | v4_context_force [shale_vs_non, area hold-out] | v4_context_force; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.8090 / 81.1% | yes |
+| ✅ | v5_context_wellclass [shale_vs_non, area hold-out] | v5_context_wellclass; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.8090 / 81.5% | yes |
+| ✅ | v6_full [shale_vs_non, area hold-out] | v6_full; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.8050 / 80.9% | yes |
+| ❌ | probe_depth_only [shale_vs_non, area hold-out] (diagnostic) | probe_depth_only; area hold-out (30 groups, 5 folds); log curves only | — / — | 0.6090 / 68.2% |  |
+| 📍 | gr_cutoff [3class, well hold-out] | gr_cutoff; well hold-out (263 groups, 5 folds); log curves only | — / — | 0.5130 / 56.6% | yes |
+| ✅ | v3_context [3class, well hold-out] | v3_context; well hold-out (263 groups, 5 folds); log curves only | — / — | 0.7200 / 76.4% | yes |
+| ✅ | v4_context_force [3class, well hold-out] | v4_context_force; well hold-out (263 groups, 5 folds); log curves only | — / — | 0.6770 / 69.4% | yes |
+| ✅ | v5_context_wellclass [3class, well hold-out] | v5_context_wellclass; well hold-out (263 groups, 5 folds); log curves only | — / — | 0.6930 / 72.0% | yes |
+| ✅ | v6_full [3class, well hold-out] | v6_full; well hold-out (263 groups, 5 folds); log curves only | — / — | 0.6880 / 70.7% | yes |
+| ✅ | probe_depth_only [3class, well hold-out] (diagnostic) | probe_depth_only; well hold-out (263 groups, 5 folds); log curves only | — / — | 0.5830 / 67.0% |  |
+| 📍 | gr_cutoff [shale_vs_non, well hold-out] | gr_cutoff; well hold-out (263 groups, 5 folds); log curves only | — / — | 0.7840 / 79.4% | yes |
+| ✅ | v3_context [shale_vs_non, well hold-out] | v3_context; well hold-out (263 groups, 5 folds); log curves only | — / — | 0.8390 / 84.3% | yes |
+| ✅ | v4_context_force [shale_vs_non, well hold-out] | v4_context_force; well hold-out (263 groups, 5 folds); log curves only | — / — | 0.8220 / 82.4% | yes |
+| ✅ | v5_context_wellclass [shale_vs_non, well hold-out] | v5_context_wellclass; well hold-out (263 groups, 5 folds); log curves only | — / — | 0.8280 / 83.3% | yes |
+| ✅ | v6_full [shale_vs_non, well hold-out] | v6_full; well hold-out (263 groups, 5 folds); log curves only | — / — | 0.8220 / 82.8% | yes |
+| ❌ | probe_depth_only [shale_vs_non, well hold-out] (diagnostic) | probe_depth_only; well hold-out (263 groups, 5 folds); log curves only | — / — | 0.6260 / 70.9% |  |
+| 📍 | gr_cutoff [3-class, core wells, leave-one-well-out] | gr_cutoff; core wells, leave-one-well-out | — / — | 0.5290 / 54.3% | yes |
+| 📍 | gr_cutoff_wellnorm [3-class, core wells, leave-one-well-out] | gr_cutoff_wellnorm; core wells, leave-one-well-out | — / — | 0.5290 / 53.4% | yes |
+| 📍 | physics_rule [3-class, core wells, leave-one-well-out] | physics_rule; core wells, leave-one-well-out | — / — | 0.5010 / 50.4% | yes |
+| ✅ | v1_hgb_all [3-class, core wells, leave-one-well-out] | v1_hgb_all; core wells, leave-one-well-out | — / — | 0.6720 / 67.6% | yes |
+| ✅ | v2_hgb_wellnorm_gr [3-class, core wells, leave-one-well-out] | v2_hgb_wellnorm_gr; core wells, leave-one-well-out | — / — | 0.6820 / 68.4% | yes |
+| ✅ | v3_context [3-class, core wells, leave-one-well-out] | v3_context; core wells, leave-one-well-out | — / — | 0.7240 / 73.0% | yes |
+| ✅ | v4_context_force [3-class, core wells, leave-one-well-out] | v4_context_force; core wells, leave-one-well-out | — / — | 0.7030 / 69.7% | yes |
+| ✅ | v5_context_wellclass [3-class, core wells, leave-one-well-out] | v5_context_wellclass; core wells, leave-one-well-out | — / — | 0.7060 / 71.8% | yes |
+| ✅ | v6_full [3-class, core wells, leave-one-well-out] | v6_full; core wells, leave-one-well-out | — / — | 0.6120 / 61.4% | yes |
+| ❌ | probe_depth_only [3-class, core wells, leave-one-well-out] | probe_depth_only; core wells, leave-one-well-out | — / — | 0.3050 / 30.8% | yes |
+| 📍 | gr_cutoff [3-class, train on Kansas proxy, test on core wells] | gr_cutoff; train on Kansas proxy, test on core wells | — / — | 0.3930 / 39.4% | yes |
+| 📍 | physics_rule [3-class, train on Kansas proxy, test on core wells] | physics_rule; train on Kansas proxy, test on core wells | — / — | 0.5160 / 52.3% | yes |
+| ✅ | v1_hgb_all [3-class, train on Kansas proxy, test on core wells] | v1_hgb_all; train on Kansas proxy, test on core wells | — / — | 0.5160 / 51.6% | yes |
+| ✅ | v3_context [3-class, train on Kansas proxy, test on core wells] | v3_context; train on Kansas proxy, test on core wells | — / — | 0.4860 / 51.0% | yes |
+| ✅ | v6_full [3-class, train on Kansas proxy, test on core wells] | v6_full; train on Kansas proxy, test on core wells | — / — | 0.4720 / 49.7% | yes |
+
+- **core check: baseline: gamma cutoff [3-class, 11 core wells]** (Dec 09 02:12 UTC): pooled 0.537, mean per-well 0.525
+- **core check: baseline: textbook rule (GR + PE / neutron-density) [3-class, 11 core wells]** (Dec 09 02:12 UTC): pooled 0.504, mean per-well 0.501
+- **core check: v1: HGB all curves [3-class, 11 core wells]** (Dec 09 02:12 UTC): pooled 0.669, mean per-well 0.667
+- **gr_cutoff [3class, area hold-out]** (Dec 09 03:22 UTC): per-well 0.511, pooled 0.566, within 500-ft depth bands 0.531 (gamma cutoff: 0.511, 0.566, 0.531)
+- **gr_cutoff_wellnorm [3class, area hold-out]** (Dec 09 03:22 UTC): per-well 0.521, pooled 0.563, within 500-ft depth bands 0.541 (gamma cutoff: 0.511, 0.566, 0.531)
+- **physics_rule [3class, area hold-out]** (Dec 09 03:22 UTC): per-well 0.552, pooled 0.565, within 500-ft depth bands 0.565 (gamma cutoff: 0.511, 0.566, 0.531)
+- **v1_hgb_all [3class, area hold-out]** (Dec 09 03:22 UTC): per-well 0.618, pooled 0.667, within 500-ft depth bands 0.554 (gamma cutoff: 0.511, 0.566, 0.531)
+- **v2_hgb_wellnorm_gr [3class, area hold-out]** (Dec 09 03:22 UTC): per-well 0.635, pooled 0.684, within 500-ft depth bands 0.617 (gamma cutoff: 0.511, 0.566, 0.531)
+- **v3_context [3class, area hold-out]** (Dec 09 03:22 UTC): per-well 0.677, pooled 0.718, within 500-ft depth bands 0.639 (gamma cutoff: 0.511, 0.566, 0.531)
+- **v4_context_force [3class, area hold-out]** (Dec 09 03:22 UTC): per-well 0.654, pooled 0.668, within 500-ft depth bands 0.578 (gamma cutoff: 0.511, 0.566, 0.531)
+- **v5_context_wellclass [3class, area hold-out]** (Dec 09 03:22 UTC): per-well 0.66, pooled 0.69, within 500-ft depth bands 0.616 (gamma cutoff: 0.511, 0.566, 0.531)
+- **v6_full [3class, area hold-out]** (Dec 09 03:22 UTC): per-well 0.662, pooled 0.68, within 500-ft depth bands 0.596 (gamma cutoff: 0.511, 0.566, 0.531)
+- **probe_depth_only [3class, area hold-out] (diagnostic)** (Dec 09 03:22 UTC): per-well 0.485, pooled 0.603, within 500-ft depth bands 0.315 (gamma cutoff: 0.511, 0.566, 0.531)
+- **gr_cutoff [shale_vs_non, area hold-out]** (Dec 09 03:22 UTC): per-well 0.784, pooled 0.794, within 500-ft depth bands 0.764 (gamma cutoff: 0.784, 0.794, 0.764)
+- **gr_cutoff_wellnorm [shale_vs_non, area hold-out]** (Dec 09 03:22 UTC): per-well 0.788, pooled 0.798, within 500-ft depth bands 0.771 (gamma cutoff: 0.784, 0.794, 0.764)
+- **physics_rule [shale_vs_non, area hold-out]** (Dec 09 03:22 UTC): per-well 0.784, pooled 0.794, within 500-ft depth bands 0.764 (gamma cutoff: 0.784, 0.794, 0.764)
+- **v1_hgb_all [shale_vs_non, area hold-out]** (Dec 09 03:22 UTC): per-well 0.789, pooled 0.808, within 500-ft depth bands 0.756 (gamma cutoff: 0.784, 0.794, 0.764)
+- **v2_hgb_wellnorm_gr [shale_vs_non, area hold-out]** (Dec 09 03:22 UTC): per-well 0.793, pooled 0.811, within 500-ft depth bands 0.767 (gamma cutoff: 0.784, 0.794, 0.764)
+- **v3_context [shale_vs_non, area hold-out]** (Dec 09 03:22 UTC): per-well 0.824, pooled 0.83, within 500-ft depth bands 0.789 (gamma cutoff: 0.784, 0.794, 0.764)
+- **v4_context_force [shale_vs_non, area hold-out]** (Dec 09 03:22 UTC): per-well 0.809, pooled 0.811, within 500-ft depth bands 0.78 (gamma cutoff: 0.784, 0.794, 0.764)
+- **v5_context_wellclass [shale_vs_non, area hold-out]** (Dec 09 03:22 UTC): per-well 0.809, pooled 0.815, within 500-ft depth bands 0.782 (gamma cutoff: 0.784, 0.794, 0.764)
+- **v6_full [shale_vs_non, area hold-out]** (Dec 09 03:22 UTC): per-well 0.805, pooled 0.809, within 500-ft depth bands 0.778 (gamma cutoff: 0.784, 0.794, 0.764)
+- **probe_depth_only [shale_vs_non, area hold-out] (diagnostic)** (Dec 09 03:22 UTC): per-well 0.609, pooled 0.682, within 500-ft depth bands 0.496 (gamma cutoff: 0.784, 0.794, 0.764)
+- **gr_cutoff [3class, well hold-out]** (Dec 09 03:22 UTC): per-well 0.513, pooled 0.566, within 500-ft depth bands 0.53 (gamma cutoff: 0.513, 0.566, 0.53)
+- **v3_context [3class, well hold-out]** (Dec 09 03:22 UTC): per-well 0.72, pooled 0.764, within 500-ft depth bands 0.693 (gamma cutoff: 0.513, 0.566, 0.53)
+- **v4_context_force [3class, well hold-out]** (Dec 09 03:22 UTC): per-well 0.677, pooled 0.694, within 500-ft depth bands 0.606 (gamma cutoff: 0.513, 0.566, 0.53)
+- **v5_context_wellclass [3class, well hold-out]** (Dec 09 03:22 UTC): per-well 0.693, pooled 0.72, within 500-ft depth bands 0.659 (gamma cutoff: 0.513, 0.566, 0.53)
+- **v6_full [3class, well hold-out]** (Dec 09 03:22 UTC): per-well 0.688, pooled 0.707, within 500-ft depth bands 0.637 (gamma cutoff: 0.513, 0.566, 0.53)
+- **probe_depth_only [3class, well hold-out] (diagnostic)** (Dec 09 03:22 UTC): per-well 0.583, pooled 0.67, within 500-ft depth bands 0.403 (gamma cutoff: 0.513, 0.566, 0.53)
+- **gr_cutoff [shale_vs_non, well hold-out]** (Dec 09 03:22 UTC): per-well 0.784, pooled 0.794, within 500-ft depth bands 0.764 (gamma cutoff: 0.784, 0.794, 0.764)
+- **v3_context [shale_vs_non, well hold-out]** (Dec 09 03:22 UTC): per-well 0.839, pooled 0.843, within 500-ft depth bands 0.797 (gamma cutoff: 0.784, 0.794, 0.764)
+- **v4_context_force [shale_vs_non, well hold-out]** (Dec 09 03:22 UTC): per-well 0.822, pooled 0.824, within 500-ft depth bands 0.788 (gamma cutoff: 0.784, 0.794, 0.764)
+- **v5_context_wellclass [shale_vs_non, well hold-out]** (Dec 09 03:22 UTC): per-well 0.828, pooled 0.833, within 500-ft depth bands 0.799 (gamma cutoff: 0.784, 0.794, 0.764)
+- **v6_full [shale_vs_non, well hold-out]** (Dec 09 03:22 UTC): per-well 0.822, pooled 0.828, within 500-ft depth bands 0.796 (gamma cutoff: 0.784, 0.794, 0.764)
+- **probe_depth_only [shale_vs_non, well hold-out] (diagnostic)** (Dec 09 03:22 UTC): per-well 0.626, pooled 0.709, within 500-ft depth bands 0.523 (gamma cutoff: 0.784, 0.794, 0.764)
+- **gr_cutoff [3-class, core wells, leave-one-well-out]** (Dec 09 03:22 UTC): per-well 0.529, pooled 0.543
+- **gr_cutoff_wellnorm [3-class, core wells, leave-one-well-out]** (Dec 09 03:22 UTC): per-well 0.529, pooled 0.534
+- **physics_rule [3-class, core wells, leave-one-well-out]** (Dec 09 03:22 UTC): per-well 0.501, pooled 0.504
+- **v1_hgb_all [3-class, core wells, leave-one-well-out]** (Dec 09 03:22 UTC): per-well 0.672, pooled 0.676
+- **v2_hgb_wellnorm_gr [3-class, core wells, leave-one-well-out]** (Dec 09 03:22 UTC): per-well 0.682, pooled 0.684
+- **v3_context [3-class, core wells, leave-one-well-out]** (Dec 09 03:22 UTC): per-well 0.724, pooled 0.73
+- **v4_context_force [3-class, core wells, leave-one-well-out]** (Dec 09 03:22 UTC): per-well 0.703, pooled 0.697
+- **v5_context_wellclass [3-class, core wells, leave-one-well-out]** (Dec 09 03:22 UTC): per-well 0.706, pooled 0.718
+- **v6_full [3-class, core wells, leave-one-well-out]** (Dec 09 03:22 UTC): per-well 0.612, pooled 0.614
+- **probe_depth_only [3-class, core wells, leave-one-well-out]** (Dec 09 03:22 UTC): per-well 0.305, pooled 0.308
+- **gr_cutoff [3-class, train on Kansas proxy, test on core wells]** (Dec 09 03:22 UTC): per-well 0.393, pooled 0.394
+- **physics_rule [3-class, train on Kansas proxy, test on core wells]** (Dec 09 03:22 UTC): per-well 0.516, pooled 0.523
+- **v1_hgb_all [3-class, train on Kansas proxy, test on core wells]** (Dec 09 03:22 UTC): per-well 0.516, pooled 0.516
+- **v3_context [3-class, train on Kansas proxy, test on core wells]** (Dec 09 03:22 UTC): per-well 0.486, pooled 0.51
+- **v6_full [3-class, train on Kansas proxy, test on core wells]** (Dec 09 03:22 UTC): per-well 0.472, pooled 0.497
+- **Summary** : 3-class drops from 0.66 (well hold-out, v1) to 0.62 under area hold-out; log-context features (v3) bring it to 0.68 per well / 0.64 inside depth bands vs gamma cutoff 0.51 / 0.53. Adding FORCE North Sea wells and well×class weighting made things worse (v6 headline 0.66; v6 collapses on core shale). Training on the Kansas proxy and testing on the 11 core wells fails (3-class ≤0.52, sandstone recall ~0). 0.80 not reached.

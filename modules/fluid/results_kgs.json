@@ -1720,5 +1720,1893 @@
    }
   }
  },
- "minutes": 4.925
+ "minutes": 4.925,
+ "followup": {
+  "settings": {
+   "area_deg": 0.5,
+   "band_ft": 500,
+   "band_min": 100,
+   "ctx_feats": [
+    "GR_m5",
+    "GR_m10",
+    "GR_s5",
+    "GR_grad",
+    "GR_WELLNORM_m5",
+    "GR_WELLNORM_m10",
+    "GR_WELLNORM_s5",
+    "GR_WELLNORM_grad",
+    "RDEP_m5",
+    "RDEP_m10",
+    "RDEP_s5",
+    "RDEP_grad",
+    "RHOB_m5",
+    "RHOB_m10",
+    "RHOB_s5",
+    "RHOB_grad",
+    "NPHI_m5",
+    "NPHI_m10",
+    "NPHI_s5",
+    "NPHI_grad",
+    "PE_m5",
+    "PE_m10",
+    "PE_s5",
+    "PE_grad",
+    "DT_m5",
+    "DT_m10",
+    "DT_s5",
+    "DT_grad"
+   ],
+   "force_step": 6,
+   "force_map": {
+    "30000": "sandstone",
+    "65000": "shale",
+    "70000": "carbonate",
+    "70032": "carbonate",
+    "74000": "carbonate"
+   },
+   "variants": {
+    "v1_hgb_all": [
+     [
+      "GR",
+      "RDEP",
+      "RHOB",
+      "NPHI",
+      "PE",
+      "DT"
+     ],
+     "balanced",
+     false
+    ],
+    "v2_hgb_wellnorm_gr": [
+     [
+      "GR_WELLNORM",
+      "RDEP",
+      "RHOB",
+      "NPHI",
+      "PE",
+      "DT"
+     ],
+     "balanced",
+     false
+    ],
+    "v3_context": [
+     "34 features",
+     "balanced",
+     false
+    ],
+    "v4_context_force": [
+     "34 features",
+     "force_half",
+     true
+    ],
+    "v5_context_wellclass": [
+     "34 features",
+     "wellclass",
+     false
+    ],
+    "v6_full": [
+     "34 features",
+     "wellclass",
+     true
+    ],
+    "probe_depth_only": [
+     [
+      "depth_ft"
+     ],
+     "balanced",
+     false
+    ]
+   },
+   "headline": [
+    "area",
+    "3class",
+    "v6_full",
+    "mean_well_bal_acc"
+   ]
+  },
+  "data": {
+   "kansas_wells": 263,
+   "kansas_samples": 119163,
+   "area_blocks": 30,
+   "force_wells": 98,
+   "force_samples": {
+    "shale": 119830,
+    "sandstone": 28123,
+    "carbonate": 11384
+   },
+   "core_samples": {
+    "carbonate": 2268,
+    "sandstone": 2240,
+    "shale": 358
+   }
+  },
+  "area": {
+   "3class": {
+    "majority": {
+     "pooled_bal_acc": 0.333,
+     "pooled_recall": {
+      "carbonate": 1.0,
+      "sandstone": 0.0,
+      "shale": 0.0
+     },
+     "mean_well_bal_acc": 0.393,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.333,
+      "weighted_bin_bal_acc": 0.333,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.333,
+       "4500": 0.333,
+       "5000": 0.333,
+       "5500": 0.333
+      }
+     }
+    },
+    "gr_cutoff": {
+     "pooled_bal_acc": 0.566,
+     "pooled_recall": {
+      "carbonate": 0.393,
+      "sandstone": 0.495,
+      "shale": 0.811
+     },
+     "mean_well_bal_acc": 0.511,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.531,
+      "weighted_bin_bal_acc": 0.545,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.475,
+       "4500": 0.525,
+       "5000": 0.54,
+       "5500": 0.585
+      }
+     }
+    },
+    "gr_cutoff_wellnorm": {
+     "pooled_bal_acc": 0.563,
+     "pooled_recall": {
+      "carbonate": 0.351,
+      "sandstone": 0.549,
+      "shale": 0.787
+     },
+     "mean_well_bal_acc": 0.521,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.541,
+      "weighted_bin_bal_acc": 0.538,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.536,
+       "4500": 0.496,
+       "5000": 0.518,
+       "5500": 0.617
+      }
+     }
+    },
+    "physics_rule": {
+     "pooled_bal_acc": 0.565,
+     "pooled_recall": {
+      "carbonate": 0.733,
+      "sandstone": 0.122,
+      "shale": 0.841
+     },
+     "mean_well_bal_acc": 0.552,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.565,
+      "weighted_bin_bal_acc": 0.585,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.504,
+       "4500": 0.594,
+       "5000": 0.562,
+       "5500": 0.597
+      }
+     }
+    },
+    "v1_hgb_all": {
+     "pooled_bal_acc": 0.667,
+     "pooled_recall": {
+      "carbonate": 0.712,
+      "sandstone": 0.572,
+      "shale": 0.718
+     },
+     "mean_well_bal_acc": 0.618,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.554,
+      "weighted_bin_bal_acc": 0.587,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.438,
+       "4500": 0.585,
+       "5000": 0.625,
+       "5500": 0.569
+      }
+     }
+    },
+    "v2_hgb_wellnorm_gr": {
+     "pooled_bal_acc": 0.684,
+     "pooled_recall": {
+      "carbonate": 0.71,
+      "sandstone": 0.601,
+      "shale": 0.74
+     },
+     "mean_well_bal_acc": 0.635,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.617,
+      "weighted_bin_bal_acc": 0.612,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.623,
+       "4500": 0.599,
+       "5000": 0.646,
+       "5500": 0.601
+      }
+     }
+    },
+    "v3_context": {
+     "pooled_bal_acc": 0.718,
+     "pooled_recall": {
+      "carbonate": 0.764,
+      "sandstone": 0.606,
+      "shale": 0.785
+     },
+     "mean_well_bal_acc": 0.677,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.639,
+      "weighted_bin_bal_acc": 0.637,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.648,
+       "4500": 0.651,
+       "5000": 0.67,
+       "5500": 0.59
+      }
+     }
+    },
+    "v4_context_force": {
+     "pooled_bal_acc": 0.668,
+     "pooled_recall": {
+      "carbonate": 0.876,
+      "sandstone": 0.445,
+      "shale": 0.683
+     },
+     "mean_well_bal_acc": 0.654,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.578,
+      "weighted_bin_bal_acc": 0.597,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.51,
+       "4500": 0.603,
+       "5000": 0.632,
+       "5500": 0.566
+      }
+     }
+    },
+    "v5_context_wellclass": {
+     "pooled_bal_acc": 0.69,
+     "pooled_recall": {
+      "carbonate": 0.793,
+      "sandstone": 0.467,
+      "shale": 0.809
+     },
+     "mean_well_bal_acc": 0.66,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.616,
+      "weighted_bin_bal_acc": 0.617,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.617,
+       "4500": 0.635,
+       "5000": 0.639,
+       "5500": 0.573
+      }
+     }
+    },
+    "v6_full": {
+     "pooled_bal_acc": 0.68,
+     "pooled_recall": {
+      "carbonate": 0.846,
+      "sandstone": 0.478,
+      "shale": 0.717
+     },
+     "mean_well_bal_acc": 0.662,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.596,
+      "weighted_bin_bal_acc": 0.609,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.54,
+       "4500": 0.599,
+       "5000": 0.658,
+       "5500": 0.586
+      }
+     }
+    },
+    "probe_depth_only": {
+     "pooled_bal_acc": 0.603,
+     "pooled_recall": {
+      "carbonate": 0.418,
+      "sandstone": 0.639,
+      "shale": 0.752
+     },
+     "mean_well_bal_acc": 0.485,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.315,
+      "weighted_bin_bal_acc": 0.295,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.333,
+       "4500": 0.207,
+       "5000": 0.335,
+       "5500": 0.386
+      }
+     }
+    },
+    "_n": {
+     "carbonate": 71829,
+     "sandstone": 4515,
+     "shale": 42819
+    },
+    "_split": {
+     "kind": "area",
+     "n_groups": 30,
+     "n_folds": 5
+    },
+    "_chance": 0.333
+   },
+   "shale_vs_non": {
+    "majority": {
+     "pooled_bal_acc": 0.5,
+     "pooled_recall": {
+      "non_shale": 1.0,
+      "shale": 0.0
+     },
+     "mean_well_bal_acc": 0.5,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.5,
+      "weighted_bin_bal_acc": 0.5,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.5,
+       "2000": 0.5,
+       "2500": 0.5,
+       "3000": 0.5,
+       "3500": 0.5,
+       "4000": 0.5,
+       "4500": 0.5,
+       "5000": 0.5,
+       "5500": 0.5
+      }
+     }
+    },
+    "gr_cutoff": {
+     "pooled_bal_acc": 0.794,
+     "pooled_recall": {
+      "non_shale": 0.747,
+      "shale": 0.841
+     },
+     "mean_well_bal_acc": 0.784,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.764,
+      "weighted_bin_bal_acc": 0.78,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.731,
+       "2000": 0.642,
+       "2500": 0.782,
+       "3000": 0.784,
+       "3500": 0.759,
+       "4000": 0.783,
+       "4500": 0.803,
+       "5000": 0.756,
+       "5500": 0.839
+      }
+     }
+    },
+    "gr_cutoff_wellnorm": {
+     "pooled_bal_acc": 0.798,
+     "pooled_recall": {
+      "non_shale": 0.763,
+      "shale": 0.833
+     },
+     "mean_well_bal_acc": 0.788,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.771,
+      "weighted_bin_bal_acc": 0.784,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.737,
+       "2000": 0.64,
+       "2500": 0.776,
+       "3000": 0.791,
+       "3500": 0.765,
+       "4000": 0.787,
+       "4500": 0.801,
+       "5000": 0.775,
+       "5500": 0.869
+      }
+     }
+    },
+    "physics_rule": {
+     "pooled_bal_acc": 0.794,
+     "pooled_recall": {
+      "non_shale": 0.747,
+      "shale": 0.841
+     },
+     "mean_well_bal_acc": 0.784,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.764,
+      "weighted_bin_bal_acc": 0.78,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.731,
+       "2000": 0.642,
+       "2500": 0.782,
+       "3000": 0.784,
+       "3500": 0.759,
+       "4000": 0.783,
+       "4500": 0.803,
+       "5000": 0.756,
+       "5500": 0.839
+      }
+     }
+    },
+    "v1_hgb_all": {
+     "pooled_bal_acc": 0.808,
+     "pooled_recall": {
+      "non_shale": 0.824,
+      "shale": 0.792
+     },
+     "mean_well_bal_acc": 0.789,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.756,
+      "weighted_bin_bal_acc": 0.775,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.748,
+       "2000": 0.651,
+       "2500": 0.805,
+       "3000": 0.804,
+       "3500": 0.747,
+       "4000": 0.76,
+       "4500": 0.753,
+       "5000": 0.742,
+       "5500": 0.792
+      }
+     }
+    },
+    "v2_hgb_wellnorm_gr": {
+     "pooled_bal_acc": 0.811,
+     "pooled_recall": {
+      "non_shale": 0.833,
+      "shale": 0.788
+     },
+     "mean_well_bal_acc": 0.793,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.767,
+      "weighted_bin_bal_acc": 0.78,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.783,
+       "2000": 0.661,
+       "2500": 0.806,
+       "3000": 0.804,
+       "3500": 0.747,
+       "4000": 0.765,
+       "4500": 0.759,
+       "5000": 0.762,
+       "5500": 0.814
+      }
+     }
+    },
+    "v3_context": {
+     "pooled_bal_acc": 0.83,
+     "pooled_recall": {
+      "non_shale": 0.845,
+      "shale": 0.816
+     },
+     "mean_well_bal_acc": 0.824,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.789,
+      "weighted_bin_bal_acc": 0.802,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.819,
+       "2000": 0.694,
+       "2500": 0.832,
+       "3000": 0.809,
+       "3500": 0.789,
+       "4000": 0.836,
+       "4500": 0.793,
+       "5000": 0.778,
+       "5500": 0.749
+      }
+     }
+    },
+    "v4_context_force": {
+     "pooled_bal_acc": 0.811,
+     "pooled_recall": {
+      "non_shale": 0.9,
+      "shale": 0.722
+     },
+     "mean_well_bal_acc": 0.809,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.78,
+      "weighted_bin_bal_acc": 0.794,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.784,
+       "2000": 0.721,
+       "2500": 0.84,
+       "3000": 0.8,
+       "3500": 0.757,
+       "4000": 0.785,
+       "4500": 0.754,
+       "5000": 0.77,
+       "5500": 0.807
+      }
+     }
+    },
+    "v5_context_wellclass": {
+     "pooled_bal_acc": 0.815,
+     "pooled_recall": {
+      "non_shale": 0.804,
+      "shale": 0.825
+     },
+     "mean_well_bal_acc": 0.809,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.782,
+      "weighted_bin_bal_acc": 0.786,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.85,
+       "2000": 0.662,
+       "2500": 0.787,
+       "3000": 0.784,
+       "3500": 0.794,
+       "4000": 0.836,
+       "4500": 0.811,
+       "5000": 0.773,
+       "5500": 0.742
+      }
+     }
+    },
+    "v6_full": {
+     "pooled_bal_acc": 0.809,
+     "pooled_recall": {
+      "non_shale": 0.865,
+      "shale": 0.753
+     },
+     "mean_well_bal_acc": 0.805,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.778,
+      "weighted_bin_bal_acc": 0.788,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.801,
+       "2000": 0.701,
+       "2500": 0.81,
+       "3000": 0.792,
+       "3500": 0.775,
+       "4000": 0.8,
+       "4500": 0.777,
+       "5000": 0.781,
+       "5500": 0.767
+      }
+     }
+    },
+    "probe_depth_only": {
+     "pooled_bal_acc": 0.682,
+     "pooled_recall": {
+      "non_shale": 0.59,
+      "shale": 0.775
+     },
+     "mean_well_bal_acc": 0.609,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.496,
+      "weighted_bin_bal_acc": 0.489,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.5,
+       "2000": 0.49,
+       "2500": 0.498,
+       "3000": 0.5,
+       "3500": 0.59,
+       "4000": 0.471,
+       "4500": 0.407,
+       "5000": 0.508,
+       "5500": 0.5
+      }
+     }
+    },
+    "_n": {
+     "non_shale": 76344,
+     "shale": 42819
+    },
+    "_split": {
+     "kind": "area",
+     "n_groups": 30,
+     "n_folds": 5
+    },
+    "_chance": 0.5
+   }
+  },
+  "well": {
+   "3class": {
+    "majority": {
+     "pooled_bal_acc": 0.333,
+     "pooled_recall": {
+      "carbonate": 1.0,
+      "sandstone": 0.0,
+      "shale": 0.0
+     },
+     "mean_well_bal_acc": 0.393,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.333,
+      "weighted_bin_bal_acc": 0.333,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.333,
+       "4500": 0.333,
+       "5000": 0.333,
+       "5500": 0.333
+      }
+     }
+    },
+    "gr_cutoff": {
+     "pooled_bal_acc": 0.566,
+     "pooled_recall": {
+      "carbonate": 0.382,
+      "sandstone": 0.506,
+      "shale": 0.811
+     },
+     "mean_well_bal_acc": 0.513,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.53,
+      "weighted_bin_bal_acc": 0.543,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.48,
+       "4500": 0.519,
+       "5000": 0.528,
+       "5500": 0.594
+      }
+     }
+    },
+    "gr_cutoff_wellnorm": {
+     "pooled_bal_acc": 0.565,
+     "pooled_recall": {
+      "carbonate": 0.345,
+      "sandstone": 0.553,
+      "shale": 0.797
+     },
+     "mean_well_bal_acc": 0.524,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.543,
+      "weighted_bin_bal_acc": 0.538,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.544,
+       "4500": 0.495,
+       "5000": 0.502,
+       "5500": 0.631
+      }
+     }
+    },
+    "physics_rule": {
+     "pooled_bal_acc": 0.565,
+     "pooled_recall": {
+      "carbonate": 0.733,
+      "sandstone": 0.121,
+      "shale": 0.84
+     },
+     "mean_well_bal_acc": 0.551,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.563,
+      "weighted_bin_bal_acc": 0.584,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.503,
+       "4500": 0.592,
+       "5000": 0.559,
+       "5500": 0.6
+      }
+     }
+    },
+    "v1_hgb_all": {
+     "pooled_bal_acc": 0.718,
+     "pooled_recall": {
+      "carbonate": 0.731,
+      "sandstone": 0.659,
+      "shale": 0.763
+     },
+     "mean_well_bal_acc": 0.664,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.628,
+      "weighted_bin_bal_acc": 0.624,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.633,
+       "4500": 0.626,
+       "5000": 0.672,
+       "5500": 0.58
+      }
+     }
+    },
+    "v2_hgb_wellnorm_gr": {
+     "pooled_bal_acc": 0.719,
+     "pooled_recall": {
+      "carbonate": 0.728,
+      "sandstone": 0.655,
+      "shale": 0.774
+     },
+     "mean_well_bal_acc": 0.665,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.646,
+      "weighted_bin_bal_acc": 0.64,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.648,
+       "4500": 0.618,
+       "5000": 0.687,
+       "5500": 0.63
+      }
+     }
+    },
+    "v3_context": {
+     "pooled_bal_acc": 0.764,
+     "pooled_recall": {
+      "carbonate": 0.783,
+      "sandstone": 0.688,
+      "shale": 0.82
+     },
+     "mean_well_bal_acc": 0.72,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.693,
+      "weighted_bin_bal_acc": 0.7,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.668,
+       "4500": 0.711,
+       "5000": 0.743,
+       "5500": 0.649
+      }
+     }
+    },
+    "v4_context_force": {
+     "pooled_bal_acc": 0.694,
+     "pooled_recall": {
+      "carbonate": 0.879,
+      "sandstone": 0.488,
+      "shale": 0.715
+     },
+     "mean_well_bal_acc": 0.677,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.606,
+      "weighted_bin_bal_acc": 0.62,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.566,
+       "4500": 0.649,
+       "5000": 0.663,
+       "5500": 0.545
+      }
+     }
+    },
+    "v5_context_wellclass": {
+     "pooled_bal_acc": 0.72,
+     "pooled_recall": {
+      "carbonate": 0.795,
+      "sandstone": 0.519,
+      "shale": 0.845
+     },
+     "mean_well_bal_acc": 0.693,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.659,
+      "weighted_bin_bal_acc": 0.657,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.68,
+       "4500": 0.694,
+       "5000": 0.676,
+       "5500": 0.586
+      }
+     }
+    },
+    "v6_full": {
+     "pooled_bal_acc": 0.707,
+     "pooled_recall": {
+      "carbonate": 0.853,
+      "sandstone": 0.51,
+      "shale": 0.758
+     },
+     "mean_well_bal_acc": 0.688,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.637,
+      "weighted_bin_bal_acc": 0.639,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.635,
+       "4500": 0.664,
+       "5000": 0.673,
+       "5500": 0.575
+      }
+     }
+    },
+    "probe_depth_only": {
+     "pooled_bal_acc": 0.67,
+     "pooled_recall": {
+      "carbonate": 0.438,
+      "sandstone": 0.804,
+      "shale": 0.768
+     },
+     "mean_well_bal_acc": 0.583,
+     "wells_scored": 229,
+     "depth_bands": {
+      "n_bins": 4,
+      "mean_bin_bal_acc": 0.403,
+      "weighted_bin_bal_acc": 0.427,
+      "samples_in_bins": 34290,
+      "per_bin": {
+       "500": 0.333,
+       "4500": 0.445,
+       "5000": 0.406,
+       "5500": 0.427
+      }
+     }
+    },
+    "_n": {
+     "carbonate": 71829,
+     "sandstone": 4515,
+     "shale": 42819
+    },
+    "_split": {
+     "kind": "well",
+     "n_groups": 263,
+     "n_folds": 5
+    },
+    "_chance": 0.333
+   },
+   "shale_vs_non": {
+    "majority": {
+     "pooled_bal_acc": 0.5,
+     "pooled_recall": {
+      "non_shale": 1.0,
+      "shale": 0.0
+     },
+     "mean_well_bal_acc": 0.5,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.5,
+      "weighted_bin_bal_acc": 0.5,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.5,
+       "2000": 0.5,
+       "2500": 0.5,
+       "3000": 0.5,
+       "3500": 0.5,
+       "4000": 0.5,
+       "4500": 0.5,
+       "5000": 0.5,
+       "5500": 0.5
+      }
+     }
+    },
+    "gr_cutoff": {
+     "pooled_bal_acc": 0.794,
+     "pooled_recall": {
+      "non_shale": 0.747,
+      "shale": 0.84
+     },
+     "mean_well_bal_acc": 0.784,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.764,
+      "weighted_bin_bal_acc": 0.78,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.728,
+       "2000": 0.642,
+       "2500": 0.783,
+       "3000": 0.784,
+       "3500": 0.758,
+       "4000": 0.784,
+       "4500": 0.801,
+       "5000": 0.752,
+       "5500": 0.844
+      }
+     }
+    },
+    "gr_cutoff_wellnorm": {
+     "pooled_bal_acc": 0.799,
+     "pooled_recall": {
+      "non_shale": 0.764,
+      "shale": 0.834
+     },
+     "mean_well_bal_acc": 0.789,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.771,
+      "weighted_bin_bal_acc": 0.785,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.741,
+       "2000": 0.641,
+       "2500": 0.78,
+       "3000": 0.793,
+       "3500": 0.763,
+       "4000": 0.789,
+       "4500": 0.796,
+       "5000": 0.768,
+       "5500": 0.869
+      }
+     }
+    },
+    "physics_rule": {
+     "pooled_bal_acc": 0.794,
+     "pooled_recall": {
+      "non_shale": 0.747,
+      "shale": 0.84
+     },
+     "mean_well_bal_acc": 0.784,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.764,
+      "weighted_bin_bal_acc": 0.78,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.728,
+       "2000": 0.642,
+       "2500": 0.783,
+       "3000": 0.784,
+       "3500": 0.758,
+       "4000": 0.784,
+       "4500": 0.801,
+       "5000": 0.752,
+       "5500": 0.844
+      }
+     }
+    },
+    "v1_hgb_all": {
+     "pooled_bal_acc": 0.814,
+     "pooled_recall": {
+      "non_shale": 0.821,
+      "shale": 0.807
+     },
+     "mean_well_bal_acc": 0.794,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.756,
+      "weighted_bin_bal_acc": 0.777,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.744,
+       "2000": 0.658,
+       "2500": 0.814,
+       "3000": 0.804,
+       "3500": 0.747,
+       "4000": 0.77,
+       "4500": 0.763,
+       "5000": 0.742,
+       "5500": 0.759
+      }
+     }
+    },
+    "v2_hgb_wellnorm_gr": {
+     "pooled_bal_acc": 0.817,
+     "pooled_recall": {
+      "non_shale": 0.827,
+      "shale": 0.808
+     },
+     "mean_well_bal_acc": 0.797,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.765,
+      "weighted_bin_bal_acc": 0.782,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.778,
+       "2000": 0.664,
+       "2500": 0.814,
+       "3000": 0.805,
+       "3500": 0.751,
+       "4000": 0.774,
+       "4500": 0.765,
+       "5000": 0.75,
+       "5500": 0.786
+      }
+     }
+    },
+    "v3_context": {
+     "pooled_bal_acc": 0.843,
+     "pooled_recall": {
+      "non_shale": 0.845,
+      "shale": 0.84
+     },
+     "mean_well_bal_acc": 0.839,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.797,
+      "weighted_bin_bal_acc": 0.813,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.816,
+       "2000": 0.703,
+       "2500": 0.843,
+       "3000": 0.811,
+       "3500": 0.792,
+       "4000": 0.864,
+       "4500": 0.817,
+       "5000": 0.796,
+       "5500": 0.733
+      }
+     }
+    },
+    "v4_context_force": {
+     "pooled_bal_acc": 0.824,
+     "pooled_recall": {
+      "non_shale": 0.9,
+      "shale": 0.747
+     },
+     "mean_well_bal_acc": 0.822,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.788,
+      "weighted_bin_bal_acc": 0.804,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.8,
+       "2000": 0.728,
+       "2500": 0.856,
+       "3000": 0.809,
+       "3500": 0.765,
+       "4000": 0.803,
+       "4500": 0.764,
+       "5000": 0.779,
+       "5500": 0.786
+      }
+     }
+    },
+    "v5_context_wellclass": {
+     "pooled_bal_acc": 0.833,
+     "pooled_recall": {
+      "non_shale": 0.803,
+      "shale": 0.864
+     },
+     "mean_well_bal_acc": 0.828,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.799,
+      "weighted_bin_bal_acc": 0.804,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.848,
+       "2000": 0.658,
+       "2500": 0.803,
+       "3000": 0.79,
+       "3500": 0.8,
+       "4000": 0.864,
+       "4500": 0.829,
+       "5000": 0.811,
+       "5500": 0.786
+      }
+     }
+    },
+    "v6_full": {
+     "pooled_bal_acc": 0.828,
+     "pooled_recall": {
+      "non_shale": 0.868,
+      "shale": 0.787
+     },
+     "mean_well_bal_acc": 0.822,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.796,
+      "weighted_bin_bal_acc": 0.806,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.827,
+       "2000": 0.696,
+       "2500": 0.831,
+       "3000": 0.802,
+       "3500": 0.783,
+       "4000": 0.828,
+       "4500": 0.796,
+       "5000": 0.796,
+       "5500": 0.802
+      }
+     }
+    },
+    "probe_depth_only": {
+     "pooled_bal_acc": 0.709,
+     "pooled_recall": {
+      "non_shale": 0.634,
+      "shale": 0.783
+     },
+     "mean_well_bal_acc": 0.626,
+     "wells_scored": 172,
+     "depth_bands": {
+      "n_bins": 9,
+      "mean_bin_bal_acc": 0.523,
+      "weighted_bin_bal_acc": 0.516,
+      "samples_in_bins": 110959,
+      "per_bin": {
+       "500": 0.5,
+       "2000": 0.515,
+       "2500": 0.5,
+       "3000": 0.5,
+       "3500": 0.596,
+       "4000": 0.507,
+       "4500": 0.526,
+       "5000": 0.566,
+       "5500": 0.5
+      }
+     }
+    },
+    "_n": {
+     "non_shale": 76344,
+     "shale": 42819
+    },
+    "_split": {
+     "kind": "well",
+     "n_groups": 263,
+     "n_folds": 5
+    },
+    "_chance": 0.5
+   }
+  },
+  "core_lowo": {
+   "3class": {
+    "majority": {
+     "pooled_bal_acc": 0.265,
+     "pooled_recall": {
+      "carbonate": 0.475,
+      "sandstone": 0.319,
+      "shale": 0.0
+     },
+     "mean_well_bal_acc": 0.333,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.301,
+      "weighted_bin_bal_acc": 0.292,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.279,
+       "3000": 0.323
+      }
+     }
+    },
+    "gr_cutoff": {
+     "pooled_bal_acc": 0.543,
+     "pooled_recall": {
+      "carbonate": 0.662,
+      "sandstone": 0.78,
+      "shale": 0.187
+     },
+     "mean_well_bal_acc": 0.529,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.546,
+      "weighted_bin_bal_acc": 0.543,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.539,
+       "3000": 0.554
+      }
+     }
+    },
+    "gr_cutoff_wellnorm": {
+     "pooled_bal_acc": 0.534,
+     "pooled_recall": {
+      "carbonate": 0.704,
+      "sandstone": 0.721,
+      "shale": 0.176
+     },
+     "mean_well_bal_acc": 0.529,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.551,
+      "weighted_bin_bal_acc": 0.537,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.517,
+       "3000": 0.584
+      }
+     }
+    },
+    "physics_rule": {
+     "pooled_bal_acc": 0.504,
+     "pooled_recall": {
+      "carbonate": 0.596,
+      "sandstone": 0.001,
+      "shale": 0.913
+     },
+     "mean_well_bal_acc": 0.501,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.502,
+      "weighted_bin_bal_acc": 0.505,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.509,
+       "3000": 0.494
+      }
+     }
+    },
+    "v1_hgb_all": {
+     "pooled_bal_acc": 0.676,
+     "pooled_recall": {
+      "carbonate": 0.832,
+      "sandstone": 0.831,
+      "shale": 0.366
+     },
+     "mean_well_bal_acc": 0.672,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.666,
+      "weighted_bin_bal_acc": 0.674,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.685,
+       "3000": 0.646
+      }
+     }
+    },
+    "v2_hgb_wellnorm_gr": {
+     "pooled_bal_acc": 0.684,
+     "pooled_recall": {
+      "carbonate": 0.832,
+      "sandstone": 0.82,
+      "shale": 0.399
+     },
+     "mean_well_bal_acc": 0.682,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.686,
+      "weighted_bin_bal_acc": 0.681,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.673,
+       "3000": 0.7
+      }
+     }
+    },
+    "v3_context": {
+     "pooled_bal_acc": 0.73,
+     "pooled_recall": {
+      "carbonate": 0.884,
+      "sandstone": 0.887,
+      "shale": 0.419
+     },
+     "mean_well_bal_acc": 0.724,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.734,
+      "weighted_bin_bal_acc": 0.729,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.722,
+       "3000": 0.746
+      }
+     }
+    },
+    "v4_context_force": {
+     "pooled_bal_acc": 0.697,
+     "pooled_recall": {
+      "carbonate": 0.884,
+      "sandstone": 0.924,
+      "shale": 0.282
+     },
+     "mean_well_bal_acc": 0.703,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.704,
+      "weighted_bin_bal_acc": 0.692,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.675,
+       "3000": 0.733
+      }
+     }
+    },
+    "v5_context_wellclass": {
+     "pooled_bal_acc": 0.718,
+     "pooled_recall": {
+      "carbonate": 0.881,
+      "sandstone": 0.887,
+      "shale": 0.385
+     },
+     "mean_well_bal_acc": 0.706,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.724,
+      "weighted_bin_bal_acc": 0.717,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.706,
+       "3000": 0.741
+      }
+     }
+    },
+    "v6_full": {
+     "pooled_bal_acc": 0.614,
+     "pooled_recall": {
+      "carbonate": 0.909,
+      "sandstone": 0.888,
+      "shale": 0.045
+     },
+     "mean_well_bal_acc": 0.612,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.612,
+      "weighted_bin_bal_acc": 0.611,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.609,
+       "3000": 0.616
+      }
+     }
+    },
+    "probe_depth_only": {
+     "pooled_bal_acc": 0.308,
+     "pooled_recall": {
+      "carbonate": 0.384,
+      "sandstone": 0.329,
+      "shale": 0.212
+     },
+     "mean_well_bal_acc": 0.305,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.271,
+      "weighted_bin_bal_acc": 0.288,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.313,
+       "3000": 0.23
+      }
+     }
+    },
+    "_n": {
+     "carbonate": 2268,
+     "sandstone": 2240,
+     "shale": 358
+    },
+    "_split": {
+     "kind": "lowo",
+     "n_groups": 11,
+     "n_folds": 11
+    },
+    "_chance": 0.333
+   },
+   "shale_vs_non": {
+    "majority": {
+     "pooled_bal_acc": 0.5,
+     "pooled_recall": {
+      "non_shale": 1.0,
+      "shale": 0.0
+     },
+     "mean_well_bal_acc": 0.5,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.5,
+      "weighted_bin_bal_acc": 0.5,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.5,
+       "3000": 0.5
+      }
+     }
+    },
+    "gr_cutoff": {
+     "pooled_bal_acc": 0.614,
+     "pooled_recall": {
+      "non_shale": 0.315,
+      "shale": 0.913
+     },
+     "mean_well_bal_acc": 0.622,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.626,
+      "weighted_bin_bal_acc": 0.616,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.601,
+       "3000": 0.651
+      }
+     }
+    },
+    "gr_cutoff_wellnorm": {
+     "pooled_bal_acc": 0.671,
+     "pooled_recall": {
+      "non_shale": 0.431,
+      "shale": 0.911
+     },
+     "mean_well_bal_acc": 0.656,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.685,
+      "weighted_bin_bal_acc": 0.671,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.649,
+       "3000": 0.722
+      }
+     }
+    },
+    "physics_rule": {
+     "pooled_bal_acc": 0.614,
+     "pooled_recall": {
+      "non_shale": 0.315,
+      "shale": 0.913
+     },
+     "mean_well_bal_acc": 0.622,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.626,
+      "weighted_bin_bal_acc": 0.616,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.601,
+       "3000": 0.651
+      }
+     }
+    },
+    "v1_hgb_all": {
+     "pooled_bal_acc": 0.726,
+     "pooled_recall": {
+      "non_shale": 0.907,
+      "shale": 0.545
+     },
+     "mean_well_bal_acc": 0.72,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.733,
+      "weighted_bin_bal_acc": 0.72,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.7,
+       "3000": 0.766
+      }
+     }
+    },
+    "v2_hgb_wellnorm_gr": {
+     "pooled_bal_acc": 0.736,
+     "pooled_recall": {
+      "non_shale": 0.897,
+      "shale": 0.575
+     },
+     "mean_well_bal_acc": 0.728,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.741,
+      "weighted_bin_bal_acc": 0.731,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.717,
+       "3000": 0.766
+      }
+     }
+    },
+    "v3_context": {
+     "pooled_bal_acc": 0.671,
+     "pooled_recall": {
+      "non_shale": 0.965,
+      "shale": 0.377
+     },
+     "mean_well_bal_acc": 0.675,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.677,
+      "weighted_bin_bal_acc": 0.666,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.651,
+       "3000": 0.702
+      }
+     }
+    },
+    "v4_context_force": {
+     "pooled_bal_acc": 0.641,
+     "pooled_recall": {
+      "non_shale": 0.983,
+      "shale": 0.299
+     },
+     "mean_well_bal_acc": 0.644,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.655,
+      "weighted_bin_bal_acc": 0.631,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.595,
+       "3000": 0.716
+      }
+     }
+    },
+    "v5_context_wellclass": {
+     "pooled_bal_acc": 0.67,
+     "pooled_recall": {
+      "non_shale": 0.963,
+      "shale": 0.377
+     },
+     "mean_well_bal_acc": 0.674,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.678,
+      "weighted_bin_bal_acc": 0.664,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.643,
+       "3000": 0.714
+      }
+     }
+    },
+    "v6_full": {
+     "pooled_bal_acc": 0.511,
+     "pooled_recall": {
+      "non_shale": 0.989,
+      "shale": 0.034
+     },
+     "mean_well_bal_acc": 0.507,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.508,
+      "weighted_bin_bal_acc": 0.512,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.518,
+       "3000": 0.497
+      }
+     }
+    },
+    "probe_depth_only": {
+     "pooled_bal_acc": 0.441,
+     "pooled_recall": {
+      "non_shale": 0.654,
+      "shale": 0.229
+     },
+     "mean_well_bal_acc": 0.457,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.419,
+      "weighted_bin_bal_acc": 0.444,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.48,
+       "3000": 0.358
+      }
+     }
+    },
+    "_n": {
+     "non_shale": 4508,
+     "shale": 358
+    },
+    "_split": {
+     "kind": "lowo",
+     "n_groups": 11,
+     "n_folds": 11
+    },
+    "_chance": 0.5
+   }
+  },
+  "proxy_to_core": {
+   "3class": {
+    "gr_cutoff": {
+     "pooled_bal_acc": 0.394,
+     "pooled_recall": {
+      "carbonate": 0.224,
+      "sandstone": 0.04,
+      "shale": 0.919
+     },
+     "mean_well_bal_acc": 0.393,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.393,
+      "weighted_bin_bal_acc": 0.396,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.402,
+       "3000": 0.384
+      }
+     }
+    },
+    "physics_rule": {
+     "pooled_bal_acc": 0.523,
+     "pooled_recall": {
+      "carbonate": 0.63,
+      "sandstone": 0.001,
+      "shale": 0.939
+     },
+     "mean_well_bal_acc": 0.516,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.524,
+      "weighted_bin_bal_acc": 0.522,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.519,
+       "3000": 0.53
+      }
+     }
+    },
+    "v1_hgb_all": {
+     "pooled_bal_acc": 0.516,
+     "pooled_recall": {
+      "carbonate": 0.73,
+      "sandstone": 0.037,
+      "shale": 0.782
+     },
+     "mean_well_bal_acc": 0.516,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.524,
+      "weighted_bin_bal_acc": 0.519,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.511,
+       "3000": 0.536
+      }
+     }
+    },
+    "v3_context": {
+     "pooled_bal_acc": 0.51,
+     "pooled_recall": {
+      "carbonate": 0.701,
+      "sandstone": 0.017,
+      "shale": 0.813
+     },
+     "mean_well_bal_acc": 0.486,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.517,
+      "weighted_bin_bal_acc": 0.51,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.499,
+       "3000": 0.536
+      }
+     }
+    },
+    "v6_full": {
+     "pooled_bal_acc": 0.497,
+     "pooled_recall": {
+      "carbonate": 0.788,
+      "sandstone": 0.022,
+      "shale": 0.682
+     },
+     "mean_well_bal_acc": 0.472,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.503,
+      "weighted_bin_bal_acc": 0.494,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.481,
+       "3000": 0.525
+      }
+     }
+    }
+   },
+   "shale_vs_non": {
+    "gr_cutoff": {
+     "pooled_bal_acc": 0.637,
+     "pooled_recall": {
+      "non_shale": 0.335,
+      "shale": 0.939
+     },
+     "mean_well_bal_acc": 0.636,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.654,
+      "weighted_bin_bal_acc": 0.636,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.609,
+       "3000": 0.699
+      }
+     }
+    },
+    "physics_rule": {
+     "pooled_bal_acc": 0.637,
+     "pooled_recall": {
+      "non_shale": 0.335,
+      "shale": 0.939
+     },
+     "mean_well_bal_acc": 0.636,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.654,
+      "weighted_bin_bal_acc": 0.636,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.609,
+       "3000": 0.699
+      }
+     }
+    },
+    "v1_hgb_all": {
+     "pooled_bal_acc": 0.611,
+     "pooled_recall": {
+      "non_shale": 0.384,
+      "shale": 0.838
+     },
+     "mean_well_bal_acc": 0.623,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.627,
+      "weighted_bin_bal_acc": 0.612,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.591,
+       "3000": 0.662
+      }
+     }
+    },
+    "v3_context": {
+     "pooled_bal_acc": 0.616,
+     "pooled_recall": {
+      "non_shale": 0.394,
+      "shale": 0.838
+     },
+     "mean_well_bal_acc": 0.588,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.636,
+      "weighted_bin_bal_acc": 0.612,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.578,
+       "3000": 0.694
+      }
+     }
+    },
+    "v6_full": {
+     "pooled_bal_acc": 0.592,
+     "pooled_recall": {
+      "non_shale": 0.422,
+      "shale": 0.763
+     },
+     "mean_well_bal_acc": 0.559,
+     "wells_scored": 11,
+     "depth_bands": {
+      "n_bins": 2,
+      "mean_bin_bal_acc": 0.615,
+      "weighted_bin_bal_acc": 0.589,
+      "samples_in_bins": 4866,
+      "per_bin": {
+       "2500": 0.551,
+       "3000": 0.678
+      }
+     }
+    }
+   }
+  },
+  "minutes": 64.363
+ }
 }

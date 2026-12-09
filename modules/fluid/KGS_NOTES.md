@@ -1,5 +1,7 @@
 # Kansas (KGS) wells: can logs tell carbonate, shale and sandstone apart in wells they never saw?
 
+> **Update (Dec 9 follow-up, see the last section):** when whole **areas** are held out instead of single wells, the plain model drops from 0.66 to **0.62** per well, against 0.51 for the gamma cutoff. Inside 500-ft depth bands it barely beats gamma (0.55 vs 0.53). Adding log-context features lifts it to **0.68** (0.64 inside depth bands). The pre-registered "everything" model (context + FORCE North Sea pretraining + well×class weights) scores **0.66**. FORCE pretraining hurt. No model reached 0.80. Models trained on the Kansas tops proxy **do not transfer to core-described wells**.
+
 Short answer: **partly, and better than in Fox Creek, but the labels are a proxy.** On 263 Kansas wells, a boosted-tree model on the log curves gets a mean per-well balanced accuracy of **0.66** for three classes (carbonate / sandstone / shale; pooled 0.72). A single gamma-ray cutoff (two thresholds) gets **0.51** (pooled 0.57), and chance is 0.33. For shale vs non-shale, the model barely beats a gamma cutoff: **0.79 vs 0.78** per well (pooled 0.81 vs 0.79). On a small set with real **core** labels (11 KGS wells), the ranking holds: 3-class 0.67 vs 0.53 for the gamma cutoff.
 
 The big caveat: **depth alone predicts the proxy label almost as well (0.67 pooled 3-class)**. Kansas formations sit at fairly regular depths, so some of what the model "knows" may be stratigraphic position (through compaction trends in the curves) rather than rock physics. That probe was run after I had seen the results, so it is diagnostic only, not an honest score.
@@ -102,3 +104,68 @@ On this set, "sandstone" is mostly siltstone and "shale" is marine siltstone-sha
 3. **Sandstone is rare** (3.8% of samples) and is dominated by the silty Permian Cedar Hills Sandstone plus Morrowan and Chesteran beds.
 4. **The core check is small** (11 wells, one interval, Council Grove) and comes from pre-processed contest curves.
 5. This test reaches the opposite verdict to Fox Creek, where ML lost to gamma. The differences here: many more wells, more consistent curve suites, and carbonate as a class, which gamma alone cannot separate from sandstone.
+
+## Follow-up (Dec 9): area hold-out, depth bands, context features, FORCE pretraining
+Every setting below was fixed in code (the `FOLLOW-UP` block in `kgs.py`) before anything was scored. The run takes about 64 min (`python3 -I modules/fluid/kgs.py followup`); results are under `followup` in `results_kgs.json`.
+
+**Test design**
+- **Area hold-out:** wells are grouped into 0.5° × 0.5° lat-long blocks (30 blocks; the largest holds 61 wells), and GroupKFold(5) runs on the blocks. A test well never has a training well in the same block.
+- **Within-depth-band score:** predictions are cut into 500-ft depth bins, and balanced accuracy is computed inside each bin where every class has at least 100 samples, then averaged over bins. This removes "deeper = carbonate" as a shortcut. Because sandstone is rare, only 4 bins qualify for 3-class (9 for shale vs non-shale).
+
+**Model variants**
+- **v3 (context):** v2 (all curves, per-well normalised gamma) plus 28 context features computed from each well's own logs. For each of GR, normalised GR, log RDEP, RHOB, NPHI, PE and DT: the mean over ±2.5 ft and ±5 ft, the standard deviation over ±2.5 ft, and the gradient (mean of the 5 ft below minus the 5 ft above). Absolute depth is still not a feature.
+- **v4:** v3 plus the 98 FORCE 2020 North Sea training wells in every training fold. Lithology is mapped as limestone, chalk or dolomite → carbonate, 65000 → shale and 30000 → sandstone; marl and the rest are dropped. That adds 159k samples (every 6th 0.5-ft sample), which together weigh as much as the Kansas samples.
+- **v5:** v3 trained with every well weighted equally and the classes balanced on top (aimed at the rare sandstone). v1-v4 were already class-balanced.
+- **v6 (pre-registered headline):** v3 + FORCE + well×class weights.
+- **probe_depth_only:** HGB on depth alone. This is a diagnostic, not a candidate.
+
+**Kansas, 263 wells, 3-class.** Each cell is mean per-well / pooled / within-depth-band balanced accuracy.
+
+| method | area hold-out | well hold-out |
+|---|---|---|
+| gamma cutoff | 0.51 / 0.57 / 0.53 | 0.51 / 0.57 / 0.53 |
+| gamma cutoff, normalised GR | 0.52 / 0.56 / 0.54 | 0.52 / 0.57 / 0.54 |
+| textbook rule | 0.55 / 0.57 / 0.57 | 0.55 / 0.57 / 0.56 |
+| v1 HGB, all curves | 0.62 / 0.67 / 0.55 | 0.66 / 0.72 / 0.63 |
+| v2 + normalised GR | 0.63 / 0.68 / 0.62 | 0.67 / 0.72 / 0.65 |
+| **v3 + context** | **0.68 / 0.72 / 0.64** | 0.72 / 0.76 / 0.69 |
+| v4 v3 + FORCE | 0.65 / 0.67 / 0.58 | 0.68 / 0.69 / 0.61 |
+| v5 v3 + well×class weights | 0.66 / 0.69 / 0.62 | 0.69 / 0.72 / 0.66 |
+| **v6 full (headline)** | **0.66 / 0.68 / 0.60** | 0.69 / 0.71 / 0.64 |
+| depth only (diagnostic) | 0.48 / 0.60 / 0.32 | 0.58 / 0.67 / 0.40 |
+
+**Kansas, shale vs non-shale**
+
+| method | area hold-out | well hold-out |
+|---|---|---|
+| gamma cutoff | 0.78 / 0.79 / 0.76 | 0.78 / 0.79 / 0.76 |
+| v1 HGB, all curves | 0.79 / 0.81 / 0.76 | 0.79 / 0.81 / 0.76 |
+| **v3 + context** | **0.82 / 0.83 / 0.79** | 0.84 / 0.84 / 0.80 |
+| v6 full | 0.80 / 0.81 / 0.78 | 0.82 / 0.83 / 0.80 |
+| depth only (diagnostic) | 0.61 / 0.68 / 0.50 | 0.63 / 0.71 / 0.52 |
+
+**Core check, 11 Council Grove wells.** Each cell is per-well / pooled balanced accuracy.
+
+| method | core, leave-one-well-out, 3-class | core, LOWO, shale vs non | **train on Kansas proxy → test on core**, 3-class | proxy → core, shale vs non |
+|---|---|---|---|---|
+| gamma cutoff | 0.53 / 0.54 | 0.62 / 0.61 | 0.39 / 0.39 | 0.64 / 0.64 |
+| textbook rule | 0.50 / 0.50 | 0.62 / 0.61 | 0.52 / 0.52 | 0.64 / 0.64 |
+| v1 HGB | 0.67 / 0.68 | 0.72 / 0.73 | 0.52 / 0.52 | 0.62 / 0.61 |
+| v3 context | **0.72 / 0.73** | 0.68 / 0.67 | 0.49 / 0.51 | 0.59 / 0.62 |
+| v4 + FORCE | 0.70 / 0.70 | 0.64 / 0.64 | – | – |
+| v5 well×class | 0.71 / 0.72 | 0.67 / 0.67 | – | – |
+| v6 full | 0.61 / 0.61 | 0.51 / 0.51 | 0.47 / 0.50 | 0.56 / 0.59 |
+
+**What this says (plainly)**
+1. **Holding out areas costs about 0.04-0.05.** v1 drops from 0.66 to 0.62 per well (pooled 0.72 → 0.67). Part of the earlier gain was nearby wells sharing the same stratigraphy and tools.
+2. **Most of v1's edge over gamma was depth context.** Inside 500-ft bins, plain v1 is only 0.55 vs 0.53 for gamma under area hold-out. A depth-only model falls to chance (0.32) inside bins, so the band score does remove the depth shortcut.
+3. **Context features are the one change that clearly helped,** and they still help inside depth bands. Area hold-out 3-class: 0.62 → 0.68 per well, 0.55 → 0.64 in bands. Shale vs non-shale: 0.79 → 0.82 per well (gamma cutoff 0.78). They also help on the core wells for 3-class (0.67 → 0.72), but hurt there for shale vs non-shale (0.72 → 0.68).
+4. **FORCE pretraining hurt everywhere** (v4 < v3). North Sea rocks are shale-dominated, mostly clastic, and on different tool scales. Its carbonate is largely chalk. v6 (FORCE + well weights) almost never predicts shale on the core wells (shale recall 0.05).
+5. **Well×class weighting did not help the rare sandstone.** Sandstone recall fell from 0.61 (v3) to 0.47 (v5) under area hold-out.
+6. **The tops proxy does not transfer to core labels.** A model trained on all 263 proxy wells scores ≤0.52 on the 11 core wells for 3-class (chance 0.33). Core "sandstone" (nonmarine siltstone in the Council Grove) is almost never recognised (recall ≤0.04). For shale vs non-shale it scores 0.56-0.64, no better than a gamma cutoff. The proxy classes and the core facies classes are not the same thing.
+7. **0.80 was not reached honestly.** The pre-registered headline (v6, area hold-out, 3-class) is **0.66 per well** (pooled 0.68, in bands 0.60) vs 0.51 for the gamma cutoff. The best variant, v3 at 0.68, is reported but was not pre-chosen; calling it "the" score would be choosing after seeing.
+
+**Not honest / caveats for the follow-up**
+- **Only 4 depth bins qualify for the 3-class band score**, because sandstone is rare, so that score rests on few bins.
+- **The core check is small** (11 wells), and its curves come pre-processed from the contest.
+- **Next honest steps:** more sandstone wells from outside southwest Kansas (eastern Kansas Cherokee and Pennsylvanian sands); actual core-described intervals from the 89 cored wells (this would need the scanned PDFs read by hand or by OCR); and testing context features on Fox Creek.

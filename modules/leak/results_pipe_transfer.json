@@ -1,0 +1,1339 @@
+{
+ "protocol": {
+  "band_hz": [
+   20.0,
+   1000.0
+  ],
+  "stft": {
+   "nperseg": 256,
+   "hop": 128,
+   "window": "hann"
+  },
+  "n_bands": 6,
+  "default_features": "invariant set (no absolute level); 'lvl_' columns only in arm B2",
+  "model_primary": "LogisticRegression(C=0.1, L2, max_iter=3000) on standardised features, clipped to +-6",
+  "model_secondary": "HistGradientBoosting, same params as pipe_acoustic.HGB",
+  "sample_weights": "every training source has equal total weight; inside a source the two classes have equal weight",
+  "zero_shot_scaling": "robust z-score (median / 1.4826*MAD) fitted on the pooled training windows",
+  "unsupervised_scaling": "robust z-score per domain (source x device type) using that domain's own windows, labels never used; held-out domain uses only its own unlabelled windows",
+  "coral": "after per-domain scaling, source covariance whitened and re-coloured to the target's (ridge 1.0)",
+  "few_shot": {
+   "k": [
+    5,
+    10,
+    20
+   ],
+   "draws": 20,
+   "unit": "recording",
+   "methods": {
+    "combined": "arm B1 training data + the k-shot target recordings, target total weight = all sources' total weight (50/50), LR primary",
+    "target_only": "LR trained on the k-shot recordings only (same per-domain scaling)"
+   },
+   "test": "rest of the source, excluding every group (site) that a shot came from; if that leaves < 5 recordings of a class, fall back to recording-disjoint and flag it"
+  },
+  "headline": "window-level ROC AUC per held-out source, LR primary; mean over the 4 sources with >= 100 windows (vietnam has 24 windows and is reported but not averaged into the headline)",
+  "ci": "95% cluster bootstrap over recordings, 300 resamples",
+  "seed": 0
+ },
+ "n_features": 36,
+ "features": [
+  "rel_band0",
+  "rel_band1",
+  "rel_band2",
+  "rel_band3",
+  "rel_band4",
+  "rel_band5",
+  "tilt",
+  "curvature",
+  "flatness",
+  "flatness_lo",
+  "flatness_mid",
+  "flatness_hi",
+  "log_lo_hi_ratio",
+  "tonal_max_db",
+  "tonal_frac_6db",
+  "stat_band0_std",
+  "stat_band1_std",
+  "stat_band2_std",
+  "stat_band3_std",
+  "stat_band4_std",
+  "stat_band5_std",
+  "stat_mean_std",
+  "frame_logE_std",
+  "frame_E_kurt",
+  "frame_transient_frac",
+  "frame_peak_over_median",
+  "whitened_dev_mean",
+  "whitened_dev_p90",
+  "flux",
+  "frame_spec_corr",
+  "frame_flat_mean",
+  "frame_flat_std",
+  "kurtosis",
+  "crest",
+  "env_cv",
+  "env_mod_1_20hz"
+ ],
+ "datasets": {
+  "hongkong": {
+   "windows": 1614,
+   "recordings": 140,
+   "leak_windows": 784,
+   "domains": [
+    "hongkong:hydrophone",
+    "hongkong:noise_logger"
+   ]
+  },
+  "dongguan": {
+   "windows": 1000,
+   "recordings": 658,
+   "leak_windows": 500,
+   "domains": [
+    "dongguan:hydrophone",
+    "dongguan:noise_logger"
+   ]
+  },
+  "testbed": {
+   "windows": 2440,
+   "recordings": 122,
+   "leak_windows": 1920,
+   "domains": [
+    "testbed:hydrophone"
+   ]
+  },
+  "sheffield": {
+   "windows": 4900,
+   "recordings": 245,
+   "leak_windows": 4040,
+   "domains": [
+    "sheffield:accelerometer"
+   ]
+  },
+  "vietnam": {
+   "windows": 24,
+   "recordings": 12,
+   "leak_windows": 16,
+   "domains": [
+    "vietnam:ground_sensor"
+   ]
+  }
+ },
+ "leave_one_source_out": {
+  "A_zero_shot_lr": {
+   "per_source": {
+    "hongkong": {
+     "n_windows": 1614,
+     "n_leak_windows": 784,
+     "n_recordings": 140,
+     "window_auc": 0.664144332431768,
+     "recording_auc": 0.6951020408163265,
+     "window_auc_ci95": [
+      0.5744635263805509,
+      0.7493379740636348
+     ]
+    },
+    "dongguan": {
+     "n_windows": 1000,
+     "n_leak_windows": 500,
+     "n_recordings": 658,
+     "window_auc": 0.47724,
+     "recording_auc": 0.5054889653520878,
+     "window_auc_ci95": [
+      0.4370025197297015,
+      0.5125990293568156
+     ]
+    },
+    "testbed": {
+     "n_windows": 2440,
+     "n_leak_windows": 1920,
+     "n_recordings": 122,
+     "window_auc": 0.4476662660256411,
+     "recording_auc": 0.3982371794871795,
+     "window_auc_ci95": [
+      0.3324718596288977,
+      0.5769378982843134
+     ]
+    },
+    "sheffield": {
+     "n_windows": 4900,
+     "n_leak_windows": 4040,
+     "n_recordings": 245,
+     "window_auc": 0.37548929311535806,
+     "recording_auc": 0.3694450840432881,
+     "window_auc_ci95": [
+      0.32589640577795737,
+      0.43520059631955627
+     ]
+    },
+    "vietnam": {
+     "n_windows": 24,
+     "n_leak_windows": 16,
+     "n_recordings": 12,
+     "window_auc": 0.5390625,
+     "recording_auc": 0.59375,
+     "window_auc_ci95": [
+      0.260078125,
+      0.8183035714285712
+     ]
+    }
+   },
+   "headline_mean_auc_4_sources": 0.49113497289319175
+  },
+  "A_zero_shot_hgb": {
+   "per_source": {
+    "hongkong": {
+     "n_windows": 1614,
+     "n_leak_windows": 784,
+     "n_recordings": 140,
+     "window_auc": 0.5617685025817556,
+     "recording_auc": 0.6226530612244898,
+     "window_auc_ci95": [
+      0.4656549077014779,
+      0.6634834038681385
+     ]
+    },
+    "dongguan": {
+     "n_windows": 1000,
+     "n_leak_windows": 500,
+     "n_recordings": 658,
+     "window_auc": 0.5203040000000001,
+     "recording_auc": 0.549930048776799,
+     "window_auc_ci95": [
+      0.4752507423804517,
+      0.5577747047991964
+     ]
+    },
+    "testbed": {
+     "n_windows": 2440,
+     "n_leak_windows": 1920,
+     "n_recordings": 122,
+     "window_auc": 0.4889973958333333,
+     "recording_auc": 0.43589743589743596,
+     "window_auc_ci95": [
+      0.3902668555468304,
+      0.6204617925982975
+     ]
+    },
+    "sheffield": {
+     "n_windows": 4900,
+     "n_leak_windows": 4040,
+     "n_recordings": 245,
+     "window_auc": 0.2807857471793691,
+     "recording_auc": 0.2410775961317062,
+     "window_auc_ci95": [
+      0.23691579511760846,
+      0.32924484173242463
+     ]
+    },
+    "vietnam": {
+     "n_windows": 24,
+     "n_leak_windows": 16,
+     "n_recordings": 12,
+     "window_auc": 0.34375,
+     "recording_auc": 0.3125,
+     "window_auc_ci95": [
+      0.0,
+      0.7828240740740738
+     ]
+    }
+   },
+   "headline_mean_auc_4_sources": 0.46296391139861454
+  },
+  "B1_site_standardised_lr": {
+   "per_source": {
+    "hongkong": {
+     "n_windows": 1614,
+     "n_leak_windows": 784,
+     "n_recordings": 140,
+     "window_auc": 0.731076346201131,
+     "recording_auc": 0.7412244897959184,
+     "window_auc_ci95": [
+      0.6427355544830274,
+      0.7997478326708851
+     ]
+    },
+    "dongguan": {
+     "n_windows": 1000,
+     "n_leak_windows": 500,
+     "n_recordings": 658,
+     "window_auc": 0.42638000000000004,
+     "recording_auc": 0.4265386118148246,
+     "window_auc_ci95": [
+      0.38766648745386245,
+      0.4659277807902696
+     ]
+    },
+    "testbed": {
+     "n_windows": 2440,
+     "n_leak_windows": 1920,
+     "n_recordings": 122,
+     "window_auc": 0.4060586939102564,
+     "recording_auc": 0.37900641025641024,
+     "window_auc_ci95": [
+      0.31770182638756667,
+      0.5055996175523348
+     ]
+    },
+    "sheffield": {
+     "n_windows": 4900,
+     "n_leak_windows": 4040,
+     "n_recordings": 245,
+     "window_auc": 0.2803471102924246,
+     "recording_auc": 0.2675569882569653,
+     "window_auc_ci95": [
+      0.23029447461988803,
+      0.3390429779930466
+     ]
+    },
+    "vietnam": {
+     "n_windows": 24,
+     "n_leak_windows": 16,
+     "n_recordings": 12,
+     "window_auc": 0.375,
+     "recording_auc": 0.375,
+     "window_auc_ci95": [
+      0.10853174603174603,
+      0.6513616071428567
+     ]
+    }
+   },
+   "headline_mean_auc_4_sources": 0.46096553760095305
+  },
+  "B1_site_standardised_hgb": {
+   "per_source": {
+    "hongkong": {
+     "n_windows": 1614,
+     "n_leak_windows": 784,
+     "n_recordings": 140,
+     "window_auc": 0.5658808704204573,
+     "recording_auc": 0.606938775510204,
+     "window_auc_ci95": [
+      0.48418436869944936,
+      0.6443067518878172
+     ]
+    },
+    "dongguan": {
+     "n_windows": 1000,
+     "n_leak_windows": 500,
+     "n_recordings": 658,
+     "window_auc": 0.685836,
+     "recording_auc": 0.719438877755511,
+     "window_auc_ci95": [
+      0.6446470378407994,
+      0.7287672418007598
+     ]
+    },
+    "testbed": {
+     "n_windows": 2440,
+     "n_leak_windows": 1920,
+     "n_recordings": 122,
+     "window_auc": 0.5045763221153846,
+     "recording_auc": 0.532051282051282,
+     "window_auc_ci95": [
+      0.392860601963141,
+      0.6250961329838223
+     ]
+    },
+    "sheffield": {
+     "n_windows": 4900,
+     "n_leak_windows": 4040,
+     "n_recordings": 245,
+     "window_auc": 0.4294799102003224,
+     "recording_auc": 0.4222887405019572,
+     "window_auc_ci95": [
+      0.37451165328731406,
+      0.4888794844175624
+     ]
+    },
+    "vietnam": {
+     "n_windows": 24,
+     "n_leak_windows": 16,
+     "n_recordings": 12,
+     "window_auc": 0.703125,
+     "recording_auc": 0.6875,
+     "window_auc_ci95": [
+      0.33666666666666667,
+      0.9750434027777777
+     ]
+    }
+   },
+   "headline_mean_auc_4_sources": 0.546443275684041
+  },
+  "B2_site_standardised_plus_site_relative_level_lr": {
+   "per_source": {
+    "hongkong": {
+     "n_windows": 1614,
+     "n_leak_windows": 784,
+     "n_recordings": 140,
+     "window_auc": 0.7600673100565528,
+     "recording_auc": 0.7808163265306123,
+     "window_auc_ci95": [
+      0.6908407464961075,
+      0.8256940889179886
+     ]
+    },
+    "dongguan": {
+     "n_windows": 1000,
+     "n_leak_windows": 500,
+     "n_recordings": 658,
+     "window_auc": 0.519,
+     "recording_auc": 0.5125345029682006,
+     "window_auc_ci95": [
+      0.47854741986915045,
+      0.5579432517767619
+     ]
+    },
+    "testbed": {
+     "n_windows": 2440,
+     "n_leak_windows": 1920,
+     "n_recordings": 122,
+     "window_auc": 0.4252283653846154,
+     "recording_auc": 0.40224358974358976,
+     "window_auc_ci95": [
+      0.332034819923284,
+      0.5219978638483574
+     ]
+    },
+    "sheffield": {
+     "n_windows": 4900,
+     "n_leak_windows": 4040,
+     "n_recordings": 245,
+     "window_auc": 0.32429829610868066,
+     "recording_auc": 0.30865760994704117,
+     "window_auc_ci95": [
+      0.2670321570121951,
+      0.3830615787146226
+     ]
+    },
+    "vietnam": {
+     "n_windows": 24,
+     "n_leak_windows": 16,
+     "n_recordings": 12,
+     "window_auc": 0.640625,
+     "recording_auc": 0.625,
+     "window_auc_ci95": [
+      0.23741319444444448,
+      0.9722643097643094
+     ]
+    }
+   },
+   "headline_mean_auc_4_sources": 0.5071484928874622
+  },
+  "B3_site_standardised_coral_lr": {
+   "per_source": {
+    "hongkong": {
+     "n_windows": 1614,
+     "n_leak_windows": 784,
+     "n_recordings": 140,
+     "window_auc": 0.6696659085320875,
+     "recording_auc": 0.7193877551020409,
+     "window_auc_ci95": [
+      0.5891486982424782,
+      0.7356773190292804
+     ]
+    },
+    "dongguan": {
+     "n_windows": 1000,
+     "n_leak_windows": 500,
+     "n_recordings": 658,
+     "window_auc": 0.39825200000000005,
+     "recording_auc": 0.3766904878940271,
+     "window_auc_ci95": [
+      0.35486162115397923,
+      0.44041425270006607
+     ]
+    },
+    "testbed": {
+     "n_windows": 2440,
+     "n_leak_windows": 1920,
+     "n_recordings": 122,
+     "window_auc": 0.3471935096153846,
+     "recording_auc": 0.29767628205128205,
+     "window_auc_ci95": [
+      0.27556621886411214,
+      0.428348550052016
+     ]
+    },
+    "sheffield": {
+     "n_windows": 4900,
+     "n_leak_windows": 4040,
+     "n_recordings": 245,
+     "window_auc": 0.41840691918029016,
+     "recording_auc": 0.4075523831452913,
+     "window_auc_ci95": [
+      0.3509008104674797,
+      0.49464984806710666
+     ]
+    },
+    "vietnam": {
+     "n_windows": 24,
+     "n_leak_windows": 16,
+     "n_recordings": 12,
+     "window_auc": 0.4296875,
+     "recording_auc": 0.40625,
+     "window_auc_ci95": [
+      0.16064814814814812,
+      0.6756944444444442
+     ]
+    }
+   },
+   "headline_mean_auc_4_sources": 0.4583795843319406
+  }
+ },
+ "within_source_grouped_cv": {
+  "lr": {
+   "hongkong": {
+    "folds": 5,
+    "n_windows": 1614,
+    "n_leak_windows": 784,
+    "n_recordings": 140,
+    "window_auc": 0.7688022498155889,
+    "recording_auc": 0.7708163265306123,
+    "window_auc_ci95": [
+     0.6718543447119721,
+     0.8572121302661351
+    ]
+   },
+   "dongguan": {
+    "folds": 5,
+    "n_windows": 1000,
+    "n_leak_windows": 500,
+    "n_recordings": 658,
+    "window_auc": 0.963616,
+    "recording_auc": 0.9717674342395483,
+    "window_auc_ci95": [
+     0.9489586037743601,
+     0.9764859217023522
+    ]
+   },
+   "testbed": {
+    "folds": 5,
+    "n_windows": 2440,
+    "n_leak_windows": 1920,
+    "n_recordings": 122,
+    "window_auc": 0.8136488381410257,
+    "recording_auc": 0.8818108974358975,
+    "window_auc_ci95": [
+     0.7373307458251063,
+     0.8852242770008201
+    ]
+   },
+   "sheffield": {
+    "folds": 5,
+    "n_windows": 4900,
+    "n_leak_windows": 4040,
+    "n_recordings": 245,
+    "window_auc": 0.9258335252129865,
+    "recording_auc": 0.9493437715864611,
+    "window_auc_ci95": [
+     0.8949283065865499,
+     0.9520749927085732
+    ]
+   },
+   "vietnam": {
+    "folds": 4,
+    "n_windows": 24,
+    "n_leak_windows": 16,
+    "n_recordings": 12,
+    "window_auc": 0.3984375,
+    "recording_auc": 0.34375,
+    "window_auc_ci95": [
+     0.12662037037037036,
+     0.7378571428571425
+    ]
+   }
+  },
+  "hgb": {
+   "hongkong": {
+    "folds": 5,
+    "n_windows": 1614,
+    "n_leak_windows": 784,
+    "n_recordings": 140,
+    "window_auc": 0.748644578313253,
+    "recording_auc": 0.7793877551020408,
+    "window_auc_ci95": [
+     0.6622545640694,
+     0.8307568873602137
+    ]
+   },
+   "dongguan": {
+    "folds": 5,
+    "n_windows": 1000,
+    "n_leak_windows": 500,
+    "n_recordings": 658,
+    "window_auc": 0.9717159999999999,
+    "recording_auc": 0.9799221083676788,
+    "window_auc_ci95": [
+     0.9570426598291705,
+     0.9831284664290034
+    ]
+   },
+   "testbed": {
+    "folds": 5,
+    "n_windows": 2440,
+    "n_leak_windows": 1920,
+    "n_recordings": 122,
+    "window_auc": 0.9299509214743591,
+    "recording_auc": 0.9747596153846154,
+    "window_auc_ci95": [
+     0.892724596387468,
+     0.9620216859491655
+    ]
+   },
+   "sheffield": {
+    "folds": 5,
+    "n_windows": 4900,
+    "n_leak_windows": 4040,
+    "n_recordings": 245,
+    "window_auc": 0.9061302670964771,
+    "recording_auc": 0.9298871747639881,
+    "window_auc_ci95": [
+     0.8738058824777386,
+     0.941145994163143
+    ]
+   },
+   "vietnam": {
+    "folds": 4,
+    "n_windows": 24,
+    "n_leak_windows": 16,
+    "n_recordings": 12,
+    "window_auc": 0.5,
+    "recording_auc": 0.5,
+    "window_auc_ci95": [
+     0.5,
+     0.5
+    ]
+   }
+  }
+ },
+ "transfer_matrix_window_auc": {
+  "A_zero_shot_lr": {
+   "hongkong->dongguan": 0.5572280000000001,
+   "hongkong->testbed": 0.518105969551282,
+   "hongkong->sheffield": 0.41897075754087043,
+   "hongkong->vietnam": 0.71875,
+   "dongguan->hongkong": 0.6236507253503811,
+   "dongguan->testbed": 0.4370292467948718,
+   "dongguan->sheffield": 0.3009152659451992,
+   "dongguan->vietnam": 0.4609375,
+   "testbed->hongkong": 0.574526678141136,
+   "testbed->dongguan": 0.523932,
+   "testbed->sheffield": 0.505461086806355,
+   "testbed->vietnam": 0.4921875,
+   "sheffield->hongkong": 0.4194338578805016,
+   "sheffield->dongguan": 0.308432,
+   "sheffield->testbed": 0.41014022435897435,
+   "sheffield->vietnam": 0.4140625,
+   "vietnam->hongkong": 0.7518441111384314,
+   "vietnam->dongguan": 0.5615399999999999,
+   "vietnam->testbed": 0.5016626602564103,
+   "vietnam->sheffield": 0.15588849873359428
+  },
+  "B1_site_standardised_lr": {
+   "hongkong->dongguan": 0.570816,
+   "hongkong->testbed": 0.5037279647435897,
+   "hongkong->sheffield": 0.4608634584388671,
+   "hongkong->vietnam": 0.765625,
+   "dongguan->hongkong": 0.4549468281288419,
+   "dongguan->testbed": 0.36603766025641027,
+   "dongguan->sheffield": 0.33837439557909277,
+   "dongguan->vietnam": 0.546875,
+   "testbed->hongkong": 0.6869390828620605,
+   "testbed->dongguan": 0.32450799999999996,
+   "testbed->sheffield": 0.5156703315680405,
+   "testbed->vietnam": 0.6328125,
+   "sheffield->hongkong": 0.28968988197688716,
+   "sheffield->dongguan": 0.35036,
+   "sheffield->testbed": 0.43829226762820517,
+   "sheffield->vietnam": 0.3828125,
+   "vietnam->hongkong": 0.6619559872141629,
+   "vietnam->dongguan": 0.5643320000000001,
+   "vietnam->testbed": 0.5642798477564104,
+   "vietnam->sheffield": 0.17473520607874743
+  }
+ },
+ "same_sensor_type_loso": {
+  "hydrophone": {
+   "sources": [
+    "hongkong",
+    "dongguan",
+    "testbed"
+   ],
+   "A_zero_shot_lr": {
+    "hongkong": {
+     "n_windows": 748,
+     "n_leak_windows": 388,
+     "n_recordings": 80,
+     "window_auc": 0.7926403207331041,
+     "recording_auc": 0.82375,
+     "window_auc_ci95": [
+      0.7078750670421025,
+      0.8779934967393016
+     ]
+    },
+    "dongguan": {
+     "n_windows": 214,
+     "n_leak_windows": 107,
+     "n_recordings": 141,
+     "window_auc": 0.442222028124727,
+     "recording_auc": 0.5323450134770888,
+     "window_auc_ci95": [
+      0.36221417884175316,
+      0.5332410654229329
+     ]
+    },
+    "testbed": {
+     "n_windows": 2440,
+     "n_leak_windows": 1920,
+     "n_recordings": 122,
+     "window_auc": 0.5155228365384615,
+     "recording_auc": 0.5152243589743589,
+     "window_auc_ci95": [
+      0.40464423968226804,
+      0.6254754528985507
+     ]
+    }
+   },
+   "B1_site_standardised_lr": {
+    "hongkong": {
+     "n_windows": 748,
+     "n_leak_windows": 388,
+     "n_recordings": 80,
+     "window_auc": 0.8436784077892325,
+     "recording_auc": 0.86125,
+     "window_auc_ci95": [
+      0.7798217201188349,
+      0.9043318203400291
+     ]
+    },
+    "dongguan": {
+     "n_windows": 214,
+     "n_leak_windows": 107,
+     "n_recordings": 141,
+     "window_auc": 0.24779456721111015,
+     "recording_auc": 0.23072776280323448,
+     "window_auc_ci95": [
+      0.17826189189569397,
+      0.32126556866601114
+     ]
+    },
+    "testbed": {
+     "n_windows": 2440,
+     "n_leak_windows": 1920,
+     "n_recordings": 122,
+     "window_auc": 0.41120192307692305,
+     "recording_auc": 0.3942307692307692,
+     "window_auc_ci95": [
+      0.31683011259191174,
+      0.526147100424328
+     ]
+    }
+   }
+  },
+  "noise_logger": {
+   "sources": [
+    "hongkong",
+    "dongguan"
+   ],
+   "A_zero_shot_lr": {
+    "hongkong": {
+     "n_windows": 866,
+     "n_leak_windows": 396,
+     "n_recordings": 60,
+     "window_auc": 0.5868203309692671,
+     "recording_auc": 0.5177777777777777,
+     "window_auc_ci95": [
+      0.4058831516149703,
+      0.7204300082563712
+     ]
+    },
+    "dongguan": {
+     "n_windows": 786,
+     "n_leak_windows": 393,
+     "n_recordings": 517,
+     "window_auc": 0.5532505875725968,
+     "recording_auc": 0.5629976196339161,
+     "window_auc_ci95": [
+      0.5089209388162772,
+      0.5949298697270471
+     ]
+    }
+   },
+   "B1_site_standardised_lr": {
+    "hongkong": {
+     "n_windows": 866,
+     "n_leak_windows": 396,
+     "n_recordings": 60,
+     "window_auc": 0.5086879432624113,
+     "recording_auc": 0.42666666666666664,
+     "window_auc_ci95": [
+      0.35435882061824275,
+      0.6353633711946762
+     ]
+    },
+    "dongguan": {
+     "n_windows": 786,
+     "n_leak_windows": 393,
+     "n_recordings": 517,
+     "window_auc": 0.5826842517594805,
+     "recording_auc": 0.5985799885085775,
+     "window_auc_ci95": [
+      0.5390541163039164,
+      0.6274078079684428
+     ]
+    }
+   }
+  }
+ },
+ "few_shot_SEPARATE_ARM_uses_target_labels": {
+  "hongkong": {
+   "k5": {
+    "combined": {
+     "mean": 0.711197703816831,
+     "sd": 0.048843300789248305,
+     "p10": 0.6568286282524888,
+     "p90": 0.761915086261338
+    },
+    "target_only": {
+     "mean": 0.7214919946046676,
+     "sd": 0.08789271829521074,
+     "p10": 0.5900475417034046,
+     "p90": 0.8151150627847884
+    },
+    "zero_shot_same_test_set": {
+     "mean": 0.7263734106183592,
+     "sd": 0.041962125476973,
+     "p10": 0.6762756454414967,
+     "p90": 0.7810343808409439
+    },
+    "group_disjoint_fraction": 1.0
+   },
+   "k10": {
+    "combined": {
+     "mean": 0.6981258488836952,
+     "sd": 0.05925242232155318,
+     "p10": 0.6028213633943084,
+     "p90": 0.767975344556961
+    },
+    "target_only": {
+     "mean": 0.7016520896741548,
+     "sd": 0.09450072456419148,
+     "p10": 0.5582699283683709,
+     "p90": 0.8006322627397396
+    },
+    "zero_shot_same_test_set": {
+     "mean": 0.7025004963931314,
+     "sd": 0.0497423671440064,
+     "p10": 0.6345199462021436,
+     "p90": 0.7671503713378732
+    },
+    "group_disjoint_fraction": 1.0
+   },
+   "k20": {
+    "combined": {
+     "mean": 0.7306971836822995,
+     "sd": 0.09735321874912309,
+     "p10": 0.6003926312414376,
+     "p90": 0.8461437208457874
+    },
+    "target_only": {
+     "mean": 0.718087439453663,
+     "sd": 0.12753954233917336,
+     "p10": 0.5468657102695308,
+     "p90": 0.8527700769903593
+    },
+    "zero_shot_same_test_set": {
+     "mean": 0.7244358954156379,
+     "sd": 0.09548386602601233,
+     "p10": 0.6080575683439841,
+     "p90": 0.8266922473867596
+    },
+    "group_disjoint_fraction": 1.0
+   }
+  },
+  "dongguan": {
+   "k5": {
+    "combined": {
+     "mean": 0.7751733251346584,
+     "sd": 0.07738700660606412,
+     "p10": 0.6633150770908702,
+     "p90": 0.8709076781769975
+    },
+    "target_only": {
+     "mean": 0.9002129266121027,
+     "sd": 0.033529102704432566,
+     "p10": 0.8448833053437622,
+     "p90": 0.9302921742021338
+    },
+    "zero_shot_same_test_set": {
+     "mean": 0.4210495349839139,
+     "sd": 0.01217709523553062,
+     "p10": 0.40660149109947236,
+     "p90": 0.4360796874727347
+    },
+    "group_disjoint_fraction": 1.0
+   },
+   "k10": {
+    "combined": {
+     "mean": 0.8387124369858091,
+     "sd": 0.058671045799883706,
+     "p10": 0.7799595760418772,
+     "p90": 0.9081647470726285
+    },
+    "target_only": {
+     "mean": 0.9144393479962769,
+     "sd": 0.031090299238936584,
+     "p10": 0.8879479349627443,
+     "p90": 0.944541470595671
+    },
+    "zero_shot_same_test_set": {
+     "mean": 0.41945658814814496,
+     "sd": 0.021194009670818935,
+     "p10": 0.3967299896499742,
+     "p90": 0.4449909408051316
+    },
+    "group_disjoint_fraction": 1.0
+   },
+   "k20": {
+    "combined": {
+     "mean": 0.9069089538244335,
+     "sd": 0.02259424270261926,
+     "p10": 0.8778008539844568,
+     "p90": 0.9383628188570762
+    },
+    "target_only": {
+     "mean": 0.9379380298596942,
+     "sd": 0.018910030152793494,
+     "p10": 0.9207903234028865,
+     "p90": 0.9566059873259786
+    },
+    "zero_shot_same_test_set": {
+     "mean": 0.438764451164875,
+     "sd": 0.026824695529606,
+     "p10": 0.3996185342115499,
+     "p90": 0.4719556786437109
+    },
+    "group_disjoint_fraction": 1.0
+   }
+  },
+  "testbed": {
+   "k5": {
+    "combined": {
+     "mean": 0.6156935158268734,
+     "sd": 0.07214711493019711,
+     "p10": 0.5391117369186047,
+     "p90": 0.7272229287790698
+    },
+    "target_only": {
+     "mean": 0.661079595234687,
+     "sd": 0.06542247502342649,
+     "p10": 0.5791045272859409,
+     "p90": 0.7335936426400633
+    },
+    "zero_shot_same_test_set": {
+     "mean": 0.4067668472515857,
+     "sd": 0.018162687921348362,
+     "p10": 0.3832540374677003,
+     "p90": 0.427650753997093
+    },
+    "group_disjoint_fraction": 1.0
+   },
+   "k10": {
+    "combined": {
+     "mean": 0.7086967796092797,
+     "sd": 0.07458540026839838,
+     "p10": 0.6218835737179488,
+     "p90": 0.7938275845864663
+    },
+    "target_only": {
+     "mean": 0.7586998346226141,
+     "sd": 0.0813211910861622,
+     "p10": 0.6917995002530365,
+     "p90": 0.8462528195488721
+    },
+    "zero_shot_same_test_set": {
+     "mean": 0.41394231537377096,
+     "sd": 0.03170735962424975,
+     "p10": 0.36759333881578954,
+     "p90": 0.4459823633603239
+    },
+    "group_disjoint_fraction": 1.0
+   },
+   "k20": {
+    "combined": {
+     "mean": 0.773233004385965,
+     "sd": 0.07180142575540614,
+     "p10": 0.6841332236842105,
+     "p90": 0.8610317982456139
+    },
+    "target_only": {
+     "mean": 0.8417425986842104,
+     "sd": 0.056798980800162796,
+     "p10": 0.7648739035087719,
+     "p90": 0.9140745614035087
+    },
+    "zero_shot_same_test_set": {
+     "mean": 0.4092519188596492,
+     "sd": 0.07394093528852819,
+     "p10": 0.3273859649122807,
+     "p90": 0.5060252192982457
+    },
+    "group_disjoint_fraction": 0.0
+   }
+  },
+  "sheffield": {
+   "k5": {
+    "combined": {
+     "mean": 0.7330236299977491,
+     "sd": 0.11643747529066593,
+     "p10": 0.5934621784544034,
+     "p90": 0.8436009551162169
+    },
+    "target_only": {
+     "mean": 0.8544606958207405,
+     "sd": 0.07765190681386279,
+     "p10": 0.7806495458188619,
+     "p90": 0.9382337748142737
+    },
+    "zero_shot_same_test_set": {
+     "mean": 0.2581017948806964,
+     "sd": 0.06228733574793188,
+     "p10": 0.17926016395688713,
+     "p90": 0.28904037536735244
+    },
+    "group_disjoint_fraction": 0.15
+   },
+   "k10": {
+    "combined": {
+     "mean": 0.8298326625631314,
+     "sd": 0.04033357132219718,
+     "p10": 0.7859783775252526,
+     "p90": 0.8721452414772728
+    },
+    "target_only": {
+     "mean": 0.8886417297979798,
+     "sd": 0.01973493866545947,
+     "p10": 0.8554285432449494,
+     "p90": 0.908530855429293
+    },
+    "zero_shot_same_test_set": {
+     "mean": 0.27895604482323233,
+     "sd": 0.010777686089447295,
+     "p10": 0.26895880681818185,
+     "p90": 0.2957063604797979
+    },
+    "group_disjoint_fraction": 0.0
+   },
+   "k20": {
+    "combined": {
+     "mean": 0.8447760093167702,
+     "sd": 0.029707798843815535,
+     "p10": 0.8155327281414237,
+     "p90": 0.878311872909699
+    },
+    "target_only": {
+     "mean": 0.8984987756808408,
+     "sd": 0.029360064815640192,
+     "p10": 0.8584414118490206,
+     "p90": 0.9295563186813187
+    },
+    "zero_shot_same_test_set": {
+     "mean": 0.27954831581462014,
+     "sd": 0.024125185108906936,
+     "p10": 0.251320353559484,
+     "p90": 0.3125687410415671
+    },
+    "group_disjoint_fraction": 0.0
+   }
+  },
+  "vietnam": {
+   "k5": null,
+   "k10": null,
+   "k20": null
+  }
+ },
+ "shortcut_probes": {
+  "hk_hydrophone_original_sample_rate_auc": 1.0,
+  "hk_hydrophone_leak_8192Hz_only": {
+   "folds": 3,
+   "n_windows": 468,
+   "n_leak_windows": 108,
+   "n_recordings": 52,
+   "window_auc": 0.646682098765432,
+   "recording_auc": 0.7041666666666666,
+   "window_auc_ci95": [
+    0.45788670917294105,
+    0.8384456678901121
+   ]
+  },
+  "which_source_auc_pooled_scaling": {
+   "hongkong": 0.9294231429084463,
+   "dongguan": 0.973134885275117,
+   "testbed": 0.9947696153695594,
+   "sheffield": 0.9812827643857858,
+   "vietnam": 0.9900249480945683
+  },
+  "which_source_auc_per_domain_scaling": {
+   "hongkong": 0.7335686458220366,
+   "dongguan": 0.8326043662285587,
+   "testbed": 0.9021288857765465,
+   "sheffield": 0.8140737957254585,
+   "vietnam": 0.7428588172259059
+  },
+  "metadata_checked": {
+   "sample_rate": "differs by label only in Hong Kong (leak 4096/8092, no-leak 8092 hydrophones); features use 20-1000 Hz only; probe above",
+   "duration": "windows capped at 20 per recording and every feature is per 1-s window; Dongguan no-leak recordings have more 1-s pieces than leak ones, which only affects recording-level averaging",
+   "channels": "multi-channel WAVs are averaged to mono; Sheffield accelerometer columns are separate recordings",
+   "file_names": "never used as features (only for grouping)",
+   "level": "absolute level ('lvl_log_rms') excluded from every arm except B2, where it is z-scored within the site using unlabelled audio"
+  }
+ },
+ "POSTHOC_NOT_HONEST": {
+  "label": "POST-HOC, NOT HONEST: chosen after seeing held-out scores",
+  "univariate_auc_per_source": {
+   "hongkong": {
+    "lvl_log_rms": 0.6259205188099337,
+    "rel_band0": 0.434022313744775,
+    "rel_band1": 0.42051573641504797,
+    "rel_band2": 0.3554093926727317,
+    "rel_band3": 0.32696705188099334,
+    "rel_band4": 0.5584706171625278,
+    "rel_band5": 0.8031057905089747,
+    "tilt": 0.8249231620358988,
+    "curvature": 0.7432075239734448,
+    "flatness": 0.6945368207523974,
+    "flatness_lo": 0.7133467543643963,
+    "flatness_mid": 0.4994452298991886,
+    "flatness_hi": 0.4054969879518072,
+    "log_lo_hi_ratio": 0.23296963363658715,
+    "tonal_max_db": 0.5598229653307105,
+    "tonal_frac_6db": 0.5888316019178756,
+    "stat_band0_std": 0.4775141381853947,
+    "stat_band1_std": 0.4310056552741579,
+    "stat_band2_std": 0.4430307966560118,
+    "stat_band3_std": 0.4116932013769363,
+    "stat_band4_std": 0.5474274649618884,
+    "stat_band5_std": 0.5337964101303172,
+    "stat_mean_std": 0.43458937791984265,
+    "frame_logE_std": 0.22036359724612736,
+    "frame_E_kurt": 0.4145807720678633,
+    "frame_transient_frac": 0.25158670395869187,
+    "frame_peak_over_median": 0.24460136464224244,
+    "whitened_dev_mean": 0.4269209491025326,
+    "whitened_dev_p90": 0.4098198918121465,
+    "flux": 0.4870528030489304,
+    "frame_spec_corr": 0.46746373248094414,
+    "frame_flat_mean": 0.6738720186869929,
+    "frame_flat_std": 0.572112429309073,
+    "kurtosis": 0.5214070567986231,
+    "crest": 0.6193539463978363,
+    "env_cv": 0.4848782886648636,
+    "env_mod_1_20hz": 0.26451161790017214
+   },
+   "dongguan": {
+    "lvl_log_rms": 0.904484,
+    "rel_band0": 0.55284,
+    "rel_band1": 0.412064,
+    "rel_band2": 0.37004800000000004,
+    "rel_band3": 0.30578,
+    "rel_band4": 0.543488,
+    "rel_band5": 0.45607999999999993,
+    "tilt": 0.5564520000000001,
+    "curvature": 0.563568,
+    "flatness": 0.191884,
+    "flatness_lo": 0.608132,
+    "flatness_mid": 0.201188,
+    "flatness_hi": 0.273292,
+    "log_lo_hi_ratio": 0.312856,
+    "tonal_max_db": 0.6954639999999999,
+    "tonal_frac_6db": 0.683694,
+    "stat_band0_std": 0.6428639999999999,
+    "stat_band1_std": 0.674544,
+    "stat_band2_std": 0.736,
+    "stat_band3_std": 0.7413799999999999,
+    "stat_band4_std": 0.629372,
+    "stat_band5_std": 0.489356,
+    "stat_mean_std": 0.713204,
+    "frame_logE_std": 0.5077879999999999,
+    "frame_E_kurt": 0.44706399999999996,
+    "frame_transient_frac": 0.51422,
+    "frame_peak_over_median": 0.47962,
+    "whitened_dev_mean": 0.7501359999999999,
+    "whitened_dev_p90": 0.714452,
+    "flux": 0.806692,
+    "frame_spec_corr": 0.629,
+    "frame_flat_mean": 0.149072,
+    "frame_flat_std": 0.255452,
+    "kurtosis": 0.134488,
+    "crest": 0.176796,
+    "env_cv": 0.10770400000000002,
+    "env_mod_1_20hz": 0.6557280000000001
+   },
+   "testbed": {
+    "lvl_log_rms": 0.4744961939102564,
+    "rel_band0": 0.46086638621794873,
+    "rel_band1": 0.6012259615384615,
+    "rel_band2": 0.5940665064102564,
+    "rel_band3": 0.5742938701923077,
+    "rel_band4": 0.5563491586538462,
+    "rel_band5": 0.5148076923076923,
+    "tilt": 0.43518930288461544,
+    "curvature": 0.41699519230769233,
+    "flatness": 0.5631189903846154,
+    "flatness_lo": 0.6132762419871794,
+    "flatness_mid": 0.4587690304487179,
+    "flatness_hi": 0.5368890224358974,
+    "log_lo_hi_ratio": 0.49281250000000004,
+    "tonal_max_db": 0.5886508413461539,
+    "tonal_frac_6db": 0.5013721955128205,
+    "stat_band0_std": 0.42631911057692307,
+    "stat_band1_std": 0.5138711939102565,
+    "stat_band2_std": 0.4963411458333334,
+    "stat_band3_std": 0.41245492788461535,
+    "stat_band4_std": 0.2960186298076922,
+    "stat_band5_std": 0.5193189102564102,
+    "stat_mean_std": 0.3899739583333333,
+    "frame_logE_std": 0.44741987179487175,
+    "frame_E_kurt": 0.47511217948717954,
+    "frame_transient_frac": 0.4681876001602565,
+    "frame_peak_over_median": 0.45706931089743585,
+    "whitened_dev_mean": 0.32398337339743594,
+    "whitened_dev_p90": 0.3242538060897435,
+    "flux": 0.41076121794871795,
+    "frame_spec_corr": 0.5202013221153846,
+    "frame_flat_mean": 0.5470933493589744,
+    "frame_flat_std": 0.5241055689102564,
+    "kurtosis": 0.44600160256410254,
+    "crest": 0.4679607371794872,
+    "env_cv": 0.4432001201923077,
+    "env_mod_1_20hz": 0.3592377804487179
+   },
+   "sheffield": {
+    "lvl_log_rms": 0.891843771586461,
+    "rel_band0": 0.19430117430347685,
+    "rel_band1": 0.25436967533962695,
+    "rel_band2": 0.45583841814413995,
+    "rel_band3": 0.7867816025788625,
+    "rel_band4": 0.7778747409624682,
+    "rel_band5": 0.6603197674418604,
+    "tilt": 0.1633136656688925,
+    "curvature": 0.12666158185586002,
+    "flatness": 0.5613467073451531,
+    "flatness_lo": 0.642945832373935,
+    "flatness_mid": 0.590647018190191,
+    "flatness_hi": 0.19075926778724386,
+    "log_lo_hi_ratio": 0.18057132166705042,
+    "tonal_max_db": 0.4639701819019111,
+    "tonal_frac_6db": 0.4409834791618697,
+    "stat_band0_std": 0.5079567695141607,
+    "stat_band1_std": 0.45435614782408473,
+    "stat_band2_std": 0.5572311766060327,
+    "stat_band3_std": 0.6604579207920791,
+    "stat_band4_std": 0.741323106147824,
+    "stat_band5_std": 0.7299551001611789,
+    "stat_mean_std": 0.675153983421598,
+    "frame_logE_std": 0.3976994588993783,
+    "frame_E_kurt": 0.5493814759382915,
+    "frame_transient_frac": 0.4304337439557909,
+    "frame_peak_over_median": 0.4530681556527746,
+    "whitened_dev_mean": 0.7473106147824085,
+    "whitened_dev_p90": 0.7187258231637117,
+    "flux": 0.7291794266635966,
+    "frame_spec_corr": 0.7578301289431268,
+    "frame_flat_mean": 0.48784279300023026,
+    "frame_flat_std": 0.2602527055031085,
+    "kurtosis": 0.718938233939673,
+    "crest": 0.7536187543172921,
+    "env_cv": 0.6960824890628597,
+    "env_mod_1_20hz": 0.286319364494589
+   }
+  },
+  "features_same_direction_in_all_4_sources(>0.6 or <0.4)": [
+   "flatness_lo"
+  ],
+  "nested_sign_consistent_selection_B1_lr": {
+   "hongkong": {
+    "features": [
+     "flatness_lo"
+    ],
+    "n_windows": 1614,
+    "n_leak_windows": 784,
+    "n_recordings": 140,
+    "window_auc": 0.719218711581018,
+    "recording_auc": 0.7316326530612245,
+    "window_auc_ci95": [
+     0.6315307282351353,
+     0.7992921448112514
+    ]
+   },
+   "dongguan": {
+    "features": [
+     "flatness_lo",
+     "env_mod_1_20hz"
+    ],
+    "n_windows": 1000,
+    "n_leak_windows": 500,
+    "n_recordings": 658,
+    "window_auc": 0.361468,
+    "recording_auc": 0.3211958508211391,
+    "window_auc_ci95": [
+     0.32442518023310535,
+     0.39938053682918834
+    ]
+   },
+   "testbed": {
+    "features": [
+     "lvl_log_rms",
+     "flatness_lo",
+     "log_lo_hi_ratio"
+    ],
+    "n_windows": 2440,
+    "n_leak_windows": 1920,
+    "n_recordings": 122,
+    "window_auc": 0.4934525240384615,
+    "recording_auc": 0.49719551282051283,
+    "window_auc_ci95": [
+     0.36852515197781266,
+     0.6212154630426222
+    ]
+   },
+   "sheffield": {
+    "features": [
+     "flatness_lo"
+    ],
+    "n_windows": 4900,
+    "n_leak_windows": 4040,
+    "n_recordings": 245,
+    "window_auc": 0.642945832373935,
+    "recording_auc": 0.6752244991941055,
+    "window_auc_ci95": [
+     0.5643735973654865,
+     0.7232482195437007
+    ]
+   }
+  },
+  "single_feature_site_relative_level_auc": {
+   "hongkong": 0.6259205188099337,
+   "dongguan": 0.904484,
+   "testbed": 0.4744961939102564,
+   "sheffield": 0.891843771586461
+  }
+ },
+ "previous_pipe_acoustic_loso_window_auc": {
+  "v1": {
+   "hongkong": 0.4,
+   "dongguan": 0.66,
+   "testbed": 0.48,
+   "sheffield": 0.61,
+   "vietnam": 0.56
+  },
+  "v2": {
+   "hongkong": 0.61,
+   "dongguan": 0.56,
+   "testbed": 0.5,
+   "sheffield": 0.37,
+   "vietnam": 0.31
+  }
+ },
+ "minutes_total": 2.83
+}

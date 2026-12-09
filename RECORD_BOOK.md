@@ -161,3 +161,33 @@ Same metric as v1's "where" row: k picks per stage (k = clusters), cluster found
 
 - **Main lesson:** v1 put channels at the `Depth (ft)` column, but cluster depths are ftKB; the vendor's channel table puts every channel 26.0 ft deeper (all 50 stages). Fixing that datum alone takes v1's map from 0.70 to 0.91 (all 50); NMS at 2 x tolerance adds ~0.05; the trained model adds nothing on hidden stages.
 - **Caveats:** the vendor's channel window is centred on the clusters, so DAS-free even spacing already scores 0.73-0.78: the fibre's own gain is ~0.78 -> 0.98, not 0.39 -> 0.98. k (number of clusters) is given. Truth assumes every cluster flowed. End-of-stage answer (first 10 min of flow only: 0.85). 11 hidden stages / 101 clusters (2 missed). Scorecard row left at v1 (0.70 / 0.39) by instruction.
+
+## Pipe leaks: new-network transfer (Dec 09)
+
+Code `modules/leak/pipe_transfer.py`, numbers `modules/leak/results_pipe_transfer.json`, plain notes
+`modules/leak/PIPE_TRANSFER_NOTES.md`. Leave-one-SOURCE-out over hongkong / dongguan / testbed / sheffield (+ vietnam,
+24 windows, not averaged). All model settings fixed before any held-out score. Window-level AUC.
+
+| | Experiment | What was tried | Hidden (honest), mean AUC over 4 held-out sources | Per source HK / DG / TB / SH |
+|---|---|---|---|---|
+| ❌ | A zero-shot, invariant features, LR | 37 level-free features 20-1000 Hz: shape, tilt, flatness, tonality, stationarity, per-window whitening, envelope | 0.49 | 0.66 / 0.48 / 0.45 / 0.38 |
+| ❌ | A zero-shot, HGB | same features, gradient boosting | 0.46 | 0.56 / 0.52 / 0.49 / 0.28 |
+| ❌ | B1 unsupervised site standardisation, LR | robust z-score per source x sensor type using only the new site's unlabelled audio | 0.46 | 0.73 / 0.43 / 0.41 / 0.28 |
+| ➖ | B1 site standardisation, HGB | same, gradient boosting | 0.55 | 0.57 / 0.69 / 0.50 / 0.43 |
+| ❌ | B2 B1 + site-relative loudness, LR | adds log RMS z-scored within the site | 0.51 | 0.76 / 0.52 / 0.43 / 0.32 |
+| ❌ | B3 B1 + CORAL, LR | covariance alignment to the new site | 0.46 | 0.67 / 0.40 / 0.35 / 0.42 |
+| 🔧 | C few-shot k=20 per class (SEPARATE ARM, uses new-site labels) | target-only LR on 20 leak + 20 no-leak recordings; combined (pre-declared primary) in brackets | 0.84 (0.81) | 0.72 / 0.94 / 0.84* / 0.90* |
+
+- **Outcome: 0.80 not reached on an unheard network.** Zero-shot and unsupervised adaptation stay at chance (0.46-0.55).
+  Cause: feature directions flip between datasets (e.g. frame-to-frame unsteadiness AUC 0.43 HK, 0.71 DG, 0.39 testbed,
+  0.68 Sheffield; only 1 of 37 features agrees in all four). Per-site standardisation removes the "which dataset"
+  signal (source-ID AUC 0.93-0.99 -> 0.73-0.90) but not the flips.
+- Few-shot calibration works where the site is consistent: k=10 target-only HK 0.70 / DG 0.91 / testbed 0.76 / Sheffield 0.89.
+  *testbed k=20 and Sheffield could not keep test recordings group-disjoint from the shots (optimistic). Other sources'
+  data never helped the few-shot model.
+- Same-city grouped CV with the stricter features holds: HK 0.77, DG 0.96, testbed 0.81 (HGB 0.93), Sheffield 0.93.
+  HK hydrophone original sample rate is still predictable (AUC 1.00) even in 20-1000 Hz: HK hydrophone numbers are upper bounds.
+- Post-hoc (NOT honest): nested sign-consistent feature selection 0.55 mean; site-relative loudness alone 0.72 mean but reversed-ish on testbed.
+- Needed for honest zero-shot 0.80: same sensor model at >= 5 field networks, paired leak / after-repair recordings with identical
+  recorder settings. Practical route: per-sensor-type model + install-time calibration of ~10-20 known leak and no-leak
+  recordings (5-10 labelled minutes) per site.

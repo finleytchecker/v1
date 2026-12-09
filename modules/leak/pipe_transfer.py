@@ -420,6 +420,27 @@ def probes(df, cols):
     return out
 
 
+# ------------------------------------------------------------------------- post-hoc (designed after looking)
+def posthoc(df):
+    """NOT HONEST: everything here was designed after the protocol results were seen. Diagnostics only."""
+    cols_lvl = feat_cols(df, level=True)
+    sign = {s: {c: auc(df[df.source == s].label, df[df.source == s][c]) for c in cols_lvl} for s in HEADLINE_SOURCES}
+    out = {"label": "POST-HOC, NOT HONEST: chosen after seeing held-out scores",
+           "univariate_auc_per_source": sign,
+           "features_same_direction_in_all_4_sources(>0.6 or <0.4)":
+               [c for c in cols_lvl if all(sign[s][c] > 0.6 for s in sign) or all(sign[s][c] < 0.4 for s in sign)]}
+    # nested sign-consistent selection: features chosen on the 3 training headline sources only, then B1 + LR
+    nested = {}
+    for held in HEADLINE_SOURCES:
+        trs = [s for s in HEADLINE_SOURCES if s != held]
+        keep = [c for c in cols_lvl if all(sign[s][c] > 0.6 for s in trs) or all(sign[s][c] < 0.4 for s in trs)]
+        tr, te = df[(df.source != held)], df[df.source == held]
+        nested[held] = {"features": keep, **(score(te, predict_arm(tr, te, keep, "B1")) if keep else {})}
+    out["nested_sign_consistent_selection_B1_lr"] = nested
+    out["single_feature_site_relative_level_auc"] = {s: sign[s]["lvl_log_rms"] for s in sign}
+    return out
+
+
 # --------------------------------------------------------------------------------------------------- driver
 def _mean(xs):
     xs = [x for x in xs if x is not None]
@@ -477,6 +498,7 @@ def run(rebuild=False, log_records=True):
     res["few_shot_SEPARATE_ARM_uses_target_labels"] = fs
 
     res["shortcut_probes"] = probes(df, cols)
+    res["POSTHOC_NOT_HONEST"] = posthoc(df)
     res["previous_pipe_acoustic_loso_window_auc"] = {
         "v1": {"hongkong": 0.40, "dongguan": 0.66, "testbed": 0.48, "sheffield": 0.61, "vietnam": 0.56},
         "v2": {"hongkong": 0.61, "dongguan": 0.56, "testbed": 0.50, "sheffield": 0.37, "vietnam": 0.31}}

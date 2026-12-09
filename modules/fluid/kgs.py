@@ -518,8 +518,9 @@ def evaluate(df: pd.DataFrame, setup: str, folds="group5"):
         for m, X in (("hgb_all_curves", Xall), ("hgb_all_curves_wellnorm_gr", Xwn), ("hgb_gr_only", Xgr)):
             clf = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_leaf_nodes=15,
                                                  min_samples_leaf=40, class_weight="balanced", random_state=SEED)
-            clf.fit(X[tr], y[tr])
-            P[m][te] = clf.predict(X[te])
+            cols = np.isfinite(X[tr]).any(axis=0)       # drop curves absent from every training well
+            clf.fit(X[tr][:, cols], y[tr])
+            P[m][te] = clf.predict(X[te][:, cols])
         fold_info.append(dict(fold=k, n_test_wells=int(len(set(wells[te]))), n_test=int(len(te)),
                               gr_cutoffs=[round(float(c), 1) for c in cuts], gr_order=order))
     out = {}

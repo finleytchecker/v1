@@ -146,3 +146,18 @@ Legend: ✅ better than before · ❌ worse · ➖ no real change · ⏹ stopped
 - **v1b: HGB, gamma only** (Dec 08 06:48 UTC): mean per-well balanced acc 0.71 vs gamma cutoff 0.71; beats baseline in 3/6 wells; pooled 0.68
 - **v2: HGB, well-normalised curves** (Dec 08 06:48 UTC): mean per-well balanced acc 0.57 vs gamma cutoff 0.69; beats baseline in 0/6 wells; pooled 0.47
 - **v1m: HGB 3-class (sandstone / siltstone / shale)** (Dec 08 06:48 UTC): chance 0.33; gamma two-cutoff baseline 0.51 mean per well; recall per class {'sandstone': 0.619, 'siltstone': 0.0, 'shale_mudstone': 0.338}
+
+## Fiber: where is fluid flowing (HFTS-2) - v2 localisation (Dec 09 2026)
+
+Same metric as v1's "where" row: k picks per stage (k = clusters), cluster found if a pick is within 10 ft; recall = mean share found per stage, precision = share of picks within 10 ft of a cluster. Settings fixed on the 39 dev stages; 11 hidden stages (B3H 20-25, B4H 21-26; 101 clusters) scored once. Code `modules/leak/hfts2_flow_v2.py`, notes `modules/leak/HFTS2_FLOW_NOTES.md`.
+
+| | Experiment | Recall / precision, hidden 11 (honest) | All 50 stages |
+|---|---|---|---|
+| 📍 | random k channels | 0.47 / 0.58 | 0.49 / 0.59 |
+| 📍 | shortcut probe: k evenly spaced channels, no DAS | 0.78 / 0.78 | 0.73 / 0.73 |
+| ➖ | v1 as published | 0.76 / 0.80 | 0.70 / 0.73 |
+| ✅ | v2: ftKB channel datum + 20 ft non-max suppression (unsupervised) | **0.98 / 0.98** | 0.96 / 0.96 |
+| ➖ | v2b: trained per-channel HGB + same NMS (cross-well 0.96 / 0.96-0.97) | 0.98 / 0.98 | dev CV 0.96 / 0.97 |
+
+- **Main lesson:** v1 put channels at the `Depth (ft)` column, but cluster depths are ftKB; the vendor's channel table puts every channel 26.0 ft deeper (all 50 stages). Fixing that datum alone takes v1's map from 0.70 to 0.91 (all 50); NMS at 2 x tolerance adds ~0.05; the trained model adds nothing on hidden stages.
+- **Caveats:** the vendor's channel window is centred on the clusters, so DAS-free even spacing already scores 0.73-0.78: the fibre's own gain is ~0.78 -> 0.98, not 0.39 -> 0.98. k (number of clusters) is given. Truth assumes every cluster flowed. End-of-stage answer (first 10 min of flow only: 0.85). 11 hidden stages / 101 clusters (2 missed). Scorecard row left at v1 (0.70 / 0.39) by instruction.

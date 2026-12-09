@@ -12,8 +12,10 @@ This file does four things, with every setting fixed in PREREG below BEFORE any 
      campus (campus rebuilt from the raw HDF5 by das_campus_lf.py as 250 Hz x 5.1 m arrays). Every example becomes the
      same object: a 10-s x 9-channel patch at 30 Hz, recentred (label-blind) on its own 1-15 Hz energy peak, with
      ~10 m channels where the spacing is known (Granada 10 m, campus 2 x 5.1 m; CFOS spacing is not published).
-     Features are unit-free: band-power shares, spectral slope, envelope peak/median, onset sharpness, kurtosis,
-     quasi-static (<1 Hz) to 1-14 Hz ratio, and moving-source cues across the 9 channels (moveout R^2 of envelope
+     CFOS was low-passed at ~1 Hz by its publishers, so the PRIMARY band is the only shared one, 0.1-1.2 Hz (the
+     quasi-static load of a vehicle); 1-13.5 Hz is a secondary campus<->Granada pair.
+     Features are unit-free and polarity-free: band-power shares, spectral slope, envelope peak/median, onset
+     sharpness, kurtosis, and moving-source cues across the 9 channels (moveout R^2 of envelope
      peaks, slant-stack gain, lag-sign consistency, adjacent-channel coherence, f-k off-zero share, spatial extent).
      Xihua cannot enter: its examples are single-channel 0.5-s rows (see diagnosis).
   2. ADAPTATION arms that only use UNLABELLED windows of the held-out site: per-site robust z (label-blind pool),
@@ -85,7 +87,10 @@ PREREG = {
                                "empty if the mask is off on all 9 channels over the window +-0.5 s; else left out",
                 "campus_candidates": "the labelled cells das_events.py sampled (<= 1200 per recording), "
                                      "<= 150 per recording, label-blind random pick; vehicle = class car",
-                "cap_per_class_per_site": 600},
+                "cap_per_class_per_site": 600,
+                "band": "primary 0.1-1.2 Hz (CFOS is low-passed at ~1 Hz by its publishers: found from a label-blind "
+                        "median spectrum BEFORE any score; the first draft used 1-13.5 Hz and was changed for that "
+                        "reason only); secondary 1-13.5 Hz for campus<->Granada only"},
     "models": {"logreg": "StandardScaler + LogisticRegression(C=0.3, class_weight=balanced)",
                "hgb": dict(learning_rate=0.06, max_iter=200, max_leaf_nodes=15, min_samples_leaf=30,
                            l2_regularization=1.0, class_weight="balanced", random_state=0)},
@@ -250,51 +255,62 @@ def campus_patches(per_rec=150):
 
 
 # ============================================================================ TRACK A features (unit-free)
-A_NAMES = ["relpow_0.25-1Hz", "relpow_1-3Hz", "relpow_3-7Hz", "relpow_7-14Hz", "spec_slope",
-           "env_peak_over_median", "env_active_frac", "env_kurtosis", "onset_rise_1s", "wave_kurtosis",
-           "quasistatic_ratio", "spatial_extent", "spatial_contrast", "moveout_r2", "moveout_spearman",
-           "slant_stack_gain", "lag_sign_consistency", "adjacent_env_xcorr", "adjacent_wave_corr0", "fk_offzero_share",
-           "centre_vs_patch_energy"]
-_SOS_BP = _sos(1.0, 13.5, FS_A)
-_SOS_LF = butter(4, [0.2, 1.0], btype="bandpass", fs=FS_A, output="sos")
+BANDS = {
+    # PRIMARY (the only band all three sites share): CFOS was low-passed by its publishers at ~1 Hz (median PSD falls
+    # 1e-2 -> 1e-6 between 0.9 and 1.9 Hz; checked label-blind before any score). In it a vehicle shows as the
+    # quasi-static strain of its weight moving along the fibre - the classic DAS traffic signature.
+    "common": dict(lo=0.1, hi=1.2, rel=((0.1, 0.3), (0.3, 0.6), (0.6, 1.2)), env_n=30, rise_n=60),
+    # SECONDARY (campus + Granada only, CFOS has nothing there): 1-13.5 Hz surface waves / tyre-road noise.
+    "hf": dict(lo=1.0, hi=13.5, rel=((1, 3), (3, 7), (7, 13.5)), env_n=15, rise_n=30),
+}
 
 
-def feats_a(P: np.ndarray) -> np.ndarray:
-    """P: (9 channels, 300 samples) at 30 Hz, any units. Returns unit-free features (scale cancels everywhere)."""
+def a_names(band):
+    lo_hi = [f"relpow_{a:g}-{b:g}Hz" for a, b in BANDS[band]["rel"]]
+    return lo_hi + ["spec_slope", "env_peak_over_median", "env_active_frac", "env_kurtosis", "onset_rise",
+                    "wave_kurtosis", "spatial_extent", "spatial_contrast", "moveout_r2", "moveout_spearman",
+                    "slant_stack_gain", "lag_sign_consistency", "adjacent_env_xcorr", "adjacent_wave_corr0",
+                    "fk_offzero_share", "centre_vs_patch_energy"]
+
+
+A_NAMES = a_names("common")
+_SOS = {b: butter(4, [v["lo"], v["hi"]], btype="bandpass", fs=FS_A, output="sos") for b, v in BANDS.items()}
+
+
+def feats_a(P: np.ndarray, band: str = "common") -> np.ndarray:
+    """P: (9 channels, 300 samples) at 30 Hz, any units. Unit-free and polarity-free features of one band."""
+    B = BANDS[band]
     P = _detrend_rows(np.asarray(P, np.float64))
     c = NCH_A // 2
-    bp = sosfiltfilt(_SOS_BP, P, axis=1)
-    lf = sosfiltfilt(_SOS_LF, P, axis=1)
-    f, S = welch(P[c], fs=FS_A, nperseg=128, noverlap=64, detrend=False)
-    keep = (f >= 0.25) & (f < 14)
+    bp = sosfiltfilt(_SOS[band], P, axis=1)
+    f, S = welch(P[c], fs=FS_A, nperseg=300, noverlap=150, detrend=False)
+    keep = (f >= B["lo"]) & (f < B["hi"])
     f, S = f[keep], S[keep] + 1e-30
     tot = S.sum()
-    rel = [np.log10(S[(f >= lo) & (f < hi)].sum() / tot + 1e-6) for lo, hi in ((0.25, 1), (1, 3), (3, 7), (7, 14))]
+    rel = [np.log10(S[(f >= lo) & (f < hi)].sum() / tot + 1e-6) for lo, hi in B["rel"]]
     slope = float(np.polyfit(np.log10(f), np.log10(S), 1)[0])
-    E = _movavg(bp ** 2, 15, axis=1) + 1e-30                     # 0.5-s envelope, every channel
+    E = _movavg(bp ** 2, B["env_n"], axis=1) + 1e-30
     ec = E[c]
     med = np.median(ec)
     peak_med = np.log10(ec.max() / med)
     active = float(np.mean(ec > 0.5 * ec.max()))
     ekurt = float(kurtosis(ec))
     le = np.log10(ec)
-    rise = float(np.max(le[30:] - le[:-30]))
+    rn = B["rise_n"]
+    rise = float(np.max(le[rn:] - le[:-rn]))
     wkurt = float(kurtosis(bp[c]))
-    qs = float(np.log10((lf[c].std() + 1e-30) / (bp[c].std() + 1e-30)))
     ch_e = E.mean(1)
     extent = float(np.mean(ch_e > 0.5 * ch_e.max()))
     contrast = float(np.log10(ch_e.max() / np.median(ch_e)))
-    # moving source: envelope peak time per channel
     act = np.flatnonzero(ch_e > 0.25 * ch_e.max())
     tp = np.argmax(E, axis=1).astype(float)
     if len(act) >= 4 and np.ptp(tp[act]) > 0:
-        r = np.corrcoef(act, tp[act])[0, 1]
-        r2 = float(r ** 2)
+        r2 = float(np.corrcoef(act, tp[act])[0, 1] ** 2)
         sp = float(abs(spearmanr(act, tp[act])[0]))
     else:
         r2, sp = 0.0, 0.0
-    # slant stack of normalised log-envelopes: gain of the best moving slowness over the zero-slowness stack
-    Ln = (np.log10(E) - np.log10(E).mean(1, keepdims=True)) / (np.log10(E).std(1, keepdims=True) + 1e-9)
+    L = np.log10(E)
+    Ln = (L - L.mean(1, keepdims=True)) / (L.std(1, keepdims=True) + 1e-9)
     offs = np.arange(NCH_A) - c
     best0, best = None, -np.inf
     for s in range(-40, 41, 2):
@@ -308,29 +324,28 @@ def feats_a(P: np.ndarray) -> np.ndarray:
                 acc[:WIN_A - sh] += Ln[j, sh:]; cnt[:WIN_A - sh] += 1
             else:
                 acc[-sh:] += Ln[j, :WIN_A + sh]; cnt[-sh:] += 1
-        v = np.max(acc[cnt >= NCH_A - 2] / cnt[cnt >= NCH_A - 2]) if (cnt >= NCH_A - 2).any() else -np.inf
+        ok = cnt >= NCH_A - 2
+        v = np.max(acc[ok] / cnt[ok]) if ok.any() else -np.inf
         if s == 0:
             best0 = v
         elif v > best:
             best = v
     gain = float(best - best0)
-    # adjacent channels: envelope cross-correlation (lag +-3 s) and lag-sign consistency; zero-lag waveform corr
     lags, xc = [], []
     for j in range(NCH_A - 1):
         a_, b_ = Ln[j], Ln[j + 1]
         cc = np.correlate(a_ - a_.mean(), b_ - b_.mean(), "full") / (len(a_) * a_.std() * b_.std() + 1e-12)
         mid = len(a_) - 1
         w = cc[mid - 90:mid + 91]
-        k = int(np.argmax(w)) - 90
-        lags.append(k); xc.append(float(w.max()))
+        lags.append(int(np.argmax(w)) - 90); xc.append(float(w.max()))
     lags = np.array(lags)
     nz = lags[lags != 0]
     lag_cons = float(max((nz > 0).sum(), (nz < 0).sum()) / len(lags)) if len(nz) else 0.0
-    wcorr = float(np.mean([np.corrcoef(bp[j], bp[j + 1])[0, 1] for j in range(NCH_A - 1)]))
+    wcorr = float(np.mean([abs(np.corrcoef(bp[j], bp[j + 1])[0, 1]) for j in range(NCH_A - 1)]))
     F = np.abs(np.fft.fft2(bp * np.hanning(WIN_A)[None, :])) ** 2
     fk_off = float(1 - F[0].sum() / (F.sum() + 1e-30))
     cvp = float(np.log10(ch_e[c] / ch_e.mean()))
-    out = rel + [slope, peak_med, active, ekurt, rise, wkurt, qs, extent, contrast, r2, sp, gain, lag_cons,
+    out = rel + [slope, peak_med, active, ekurt, rise, wkurt, extent, contrast, r2, sp, gain, lag_cons,
                  float(np.mean(xc)), wcorr, fk_off, cvp]
     return np.nan_to_num(np.array(out, np.float32), nan=0.0, posinf=0.0, neginf=0.0)
 
@@ -347,7 +362,8 @@ def build_track_a(rebuild=False):
         t = time.time()
         print(f"[track A] {s}: building patches", flush=True)
         d = fn()
-        d["F"] = np.array([feats_a(x) for x in d["P"]], np.float32)
+        d["F"] = np.array([feats_a(x, "common") for x in d["P"]], np.float32)
+        d["F_hf"] = np.array([feats_a(x, "hf") for x in d["P"]], np.float32)
         np.savez_compressed(p, **d)
         out[s] = d
         print(f"[track A] {s}: {len(d['y'])} patches in {time.time() - t:.0f}s", flush=True)
@@ -944,6 +960,11 @@ def run():
     res["track_a"]["features_flipping"] = [
         f for f, d in uni.items() if any(a >= 0.6 for a in d.values()) and any(a <= 0.4 for a in d.values())]
     print(json.dumps(res["track_a"]["loso_auc"], indent=1), flush=True)
+    # secondary: campus <-> Granada in 1-13.5 Hz (CFOS has no energy there)
+    H2 = Sites({s: dict(A[s], F=A[s]["F_hf"]) for s in ("campus", "granada")})
+    res["track_a_hf_pair"] = {"features": a_names("hf"), "loso_auc": _summ_loso(H2.loso()),
+                              "few_shot": H2.few_shot(), "univariate_auc_sitez": H2.univariate(a_names("hf"))}
+    print(json.dumps(res["track_a_hf_pair"]["loso_auc"], indent=1), flush=True)
 
     # ---- event types
     print("[events: campus]", flush=True)

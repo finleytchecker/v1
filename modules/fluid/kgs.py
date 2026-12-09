@@ -54,6 +54,7 @@ LAS_DIR = DATA / "las"
 SEG = DATA / "seg2016"
 MANIFEST = DATA / "manifest.csv"
 TABLE_CACHE = DATA / "kgs_table.parquet"
+TABLE_CACHE_CTX = DATA / "kgs_table_ctx.parquet"
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results_kgs.json"
 PROJECT = "KGS Kansas wells (rock type)"
@@ -348,9 +349,10 @@ def load_well(kid: str):
 
 
 # --------------------------------------------------------------------------------------------- table
-def build_table(use_cache=True) -> pd.DataFrame:
-    if use_cache and TABLE_CACHE.exists():
-        return pd.read_parquet(TABLE_CACHE)
+def build_table(use_cache=True, ctx=False) -> pd.DataFrame:
+    cache = TABLE_CACHE_CTX if ctx else TABLE_CACHE
+    if use_cache and cache.exists():
+        return pd.read_parquet(cache)
     man = pd.read_csv(MANIFEST, dtype={"kid": str})
     tops = read_tops(man.kid)
     win = label_windows(tops)
@@ -363,6 +365,8 @@ def build_table(use_cache=True) -> pd.DataFrame:
         gr = logs.GR.dropna()
         p5, p95 = np.percentile(gr, 5), np.percentile(gr, 95)
         logs["GR_WELLNORM"] = (logs.GR - p5) / max(p95 - p5, 1.0)
+        if ctx:
+            logs = add_context(logs)
         w = win[win.kid == kid]
         d = logs.index.to_numpy()
         cls = np.full(len(d), None, dtype=object)
@@ -382,7 +386,7 @@ def build_table(use_cache=True) -> pd.DataFrame:
         rows.append(t)
     tab = pd.concat(rows, ignore_index=True)
     tab = tab[tab.GR.notna()].reset_index(drop=True)
-    tab.to_parquet(TABLE_CACHE)
+    tab.to_parquet(cache)
     return tab
 
 
@@ -562,6 +566,322 @@ def shortcut_probes(tab):
     return out
 
 
+
+# ============================================================================================================
+# FOLLOW-UP (Dec 9): area hold-out, within-depth-band scores, log-context features, FORCE 2020 pretraining,
+# well x class weighting. EVERY setting below was written down before any of it was scored.
+# ============================================================================================================
+AREA_DEG = 0.5            # wells grouped into 0.5 deg lat x 0.5 deg lon blocks (30 blocks); GroupKFold(5) on blocks
+BAND_FT = 500             # within-depth-band score: 500-ft bins; a bin counts if every class has >= BAND_MIN samples
+BAND_MIN = 100
+CTX_CURVES = ["GR", "GR_WELLNORM", "RDEP", "RHOB", "NPHI", "PE", "DT"]
+CTX_FEATS = [f"{c}_{k}" for c in CTX_CURVES for k in ("m5", "m10", "s5", "grad")]
+FEATS_V2 = ["GR_WELLNORM"] + FEATS[1:]
+FEATS_V3 = FEATS_V2 + CTX_FEATS
+FORCE_CSV = PROJECT_ROOT / "data/real/force-2020/competition/train.csv"   # the 98 FORCE training wells
+FORCE_CACHE = DATA / "force_ctx.parquet"
+FORCE_STEP = 6            # keep every 6th labelled FORCE sample (~3 ft) to keep training size sane
+FORCE_MAP = {30000: "sandstone", 65000: "shale", 70000: "carbonate", 70032: "carbonate", 74000: "carbonate"}
+# hgb variants: (features, weighting, add FORCE wells to training)
+VARIANTS = {"v1_hgb_all": (FEATS, "balanced", False),
+            "v2_hgb_wellnorm_gr": (FEATS_V2, "balanced", False),
+            "v3_context": (FEATS_V3, "balanced", False),
+            "v4_context_force": (FEATS_V3, "force_half", True),
+            "v5_context_wellclass": (FEATS_V3, "wellclass", False),
+            "v6_full": (FEATS_V3, "wellclass", True),
+            "probe_depth_only": (["depth_ft"], "balanced", False)}   # diagnostic, never a candidate
+HEADLINE = ("area", "3class", "v6_full", "mean_well_bal_acc")      # pre-registered scorecard number
+LOG_CTX = {"RDEP"}
+
+
+def add_context(logs: pd.DataFrame) -> pd.DataFrame:
+    """Rolling context from the well's own logs (no absolute depth): per curve, mean over +-2.5 ft and +-5 ft,
+    std over +-2.5 ft, and gradient = mean of the 5 ft below minus mean of the 5 ft above."""
+    idx = logs.index
+    grid = np.round(np.arange(idx.min(), idx.max() + STEP_FT / 2, STEP_FT) / STEP_FT) * STEP_FT
+    L = logs.reindex(grid)
+    new = {}
+    for c in CTX_CURVES:
+        v = L[c].astype(float)
+        if c in LOG_CTX:
+            v = np.log10(v.clip(lower=0.01))
+        new[f"{c}_m5"] = v.rolling(11, center=True, min_periods=6).mean()
+        new[f"{c}_m10"] = v.rolling(21, center=True, min_periods=11).mean()
+        new[f"{c}_s5"] = v.rolling(11, center=True, min_periods=6).std()
+        above = v.rolling(10, min_periods=5).mean()
+        below = v[::-1].rolling(10, min_periods=5).mean()[::-1]
+        new[f"{c}_grad"] = below - above
+    L = pd.concat([L, pd.DataFrame(new, index=L.index)], axis=1)
+    return L.loc[idx]
+
+
+def force_table() -> pd.DataFrame:
+    """FORCE 2020 training wells (North Sea) on the same 0.5-ft grid, curves and context features; lithology
+    mapped to carbonate (limestone, chalk, dolomite) / shale / sandstone; marl, sandstone-shale and the rest
+    dropped."""
+    if FORCE_CACHE.exists():
+        return pd.read_parquet(FORCE_CACHE)
+    d = pd.read_csv(FORCE_CSV, sep=";", usecols=["WELL", "DEPTH_MD", "GR", "RDEP", "RHOB", "NPHI", "PEF", "DTC",
+                                                 "FORCE_2020_LITHOFACIES_LITHOLOGY"])
+    d = d.rename(columns={"PEF": "PE", "DTC": "DT"})
+    d["label"] = d.FORCE_2020_LITHOFACIES_LITHOLOGY.map(FORCE_MAP)
+    for k, (lo, hi) in {"GR": (0, 1500), "RDEP": (0.01, 1e5), "RHOB": (1.0, 3.3), "NPHI": (-0.15, 1.0),
+                        "PE": (0, 20), "DT": (35, 250)}.items():
+        d.loc[(d[k] < lo) | (d[k] > hi), k] = np.nan
+    parts = []
+    for w, g in d.groupby("WELL"):
+        g = g.assign(depth_ft=np.round(g.DEPTH_MD / 0.3048 / STEP_FT) * STEP_FT)
+        lab = g.groupby("depth_ft").label.first()
+        logs = g.groupby("depth_ft")[FEATS].mean()
+        gr = logs.GR.dropna()
+        if len(gr) < 50:
+            continue
+        p5, p95 = np.percentile(gr, [5, 95])
+        logs["GR_WELLNORM"] = (logs.GR - p5) / max(p95 - p5, 1.0)
+        logs = add_context(logs)
+        logs["label"] = lab.reindex(logs.index)
+        t = logs[logs.label.notna() & logs.GR.notna()].iloc[::FORCE_STEP].reset_index()
+        t.insert(0, "well", "FORCE_" + str(w))
+        parts.append(t)
+    out = pd.concat(parts, ignore_index=True)
+    out.to_parquet(FORCE_CACHE)
+    return out
+
+
+def seg_core_table_ctx() -> pd.DataFrame:
+    """Same 11 core wells as seg_core_table, with context features computed on each well's full log (blind
+    wells: on all their feature rows, before the core labels are attached)."""
+    a = pd.read_csv(SEG / "facies_vectors.csv")
+    a = a[a["Well Name"] != "Recruit F9"]
+    v = pd.read_csv(SEG / "validation_data_nofacies.csv")
+    b = pd.read_csv(SEG / "blind_stuart_crawford_core_facies.csv").rename(
+        columns={"WellName": "Well Name", "Depth.ft": "Depth", "LithCode": "Facies"})
+    v = v.merge(b[["Well Name", "Depth", "Facies"]], on=["Well Name", "Depth"], how="left")
+    d = pd.concat([a, v], ignore_index=True)
+    fac = {1: "sandstone", 2: "sandstone", 3: "sandstone", 4: "shale", 5: "carbonate", 6: "carbonate",
+           7: "carbonate", 8: "carbonate", 9: "carbonate"}
+    parts = []
+    for w, g in d.groupby("Well Name"):
+        nphi = (g.PHIND + g.DeltaPHI / 2) / 100
+        dphi = (g.PHIND - g.DeltaPHI / 2) / 100
+        logs = pd.DataFrame(dict(GR=g.GR.values, RDEP=10 ** g.ILD_log10.values, RHOB=(2.71 - 1.71 * dphi).values,
+                                 NPHI=nphi.values, PE=g.PE.values, DT=np.nan, facies=g.Facies.values),
+                            index=pd.Index(np.round(g.Depth.values / STEP_FT) * STEP_FT, name="depth_ft"))
+        logs = logs[~logs.index.duplicated()].sort_index()
+        p5, p95 = np.percentile(logs.GR.dropna(), [5, 95])
+        logs["GR_WELLNORM"] = (logs.GR - p5) / max(p95 - p5, 1.0)
+        logs = add_context(logs)
+        logs["label"] = logs.facies.map(fac)
+        t = logs[logs.label.notna() & logs.GR.notna()].reset_index()
+        t.insert(0, "well", w)
+        parts.append(t)
+    return pd.concat(parts, ignore_index=True)
+
+
+def area_groups(wells) -> np.ndarray:
+    l = read_las_index().drop_duplicates("KGS_ID").set_index("KGS_ID")
+    ll = l.loc[list(wells), ["Latitude", "Longitude"]].astype(float)
+    return (np.floor(ll.Latitude / AREA_DEG).astype(int).astype(str) + "_" +
+            np.floor(ll.Longitude / AREA_DEG).astype(int).astype(str)).to_numpy()
+
+
+def _weights(y, wells, mode, is_force):
+    w = np.ones(len(y))
+    if mode == "force_half" and is_force.any():      # FORCE rows together weigh as much as the Kansas rows
+        w[is_force] = (~is_force).sum() / is_force.sum()
+    elif mode == "wellclass":                         # every well weighs the same (FORCE wells included)
+        ws = pd.Series(wells)
+        w = 1.0 / ws.map(ws.value_counts()).to_numpy()
+    tot = pd.Series(w).groupby(y).sum()               # then balance the classes on the weighted totals
+    return w * (tot.mean() / pd.Series(y).map(tot).to_numpy())
+
+
+def _hgb_predict(train: pd.DataFrame, ytr, test: pd.DataFrame, feats, mode):
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    Xtr, Xte = _X(train, feats), _X(test, feats)
+    cols = np.isfinite(Xtr).any(axis=0)
+    w = _weights(ytr, train.well.to_numpy(), mode, train.well.str.startswith("FORCE_").to_numpy())
+    clf = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=40,
+                                         random_state=SEED)
+    clf.fit(Xtr[:, cols], ytr, sample_weight=w)
+    return clf.predict(Xte[:, cols])
+
+
+def band_score(y, p, depth, classes):
+    """Balanced accuracy inside 500-ft depth bins where every class has >= BAND_MIN samples (removes the
+    'which depth = which formation' shortcut between bins)."""
+    b = np.floor(depth / BAND_FT).astype(int)
+    per = {}
+    for k in np.unique(b):
+        m = b == k
+        if all((y[m] == c).sum() >= BAND_MIN for c in classes):
+            per[int(k * BAND_FT)] = (_bal(y[m], p[m], classes), int(m.sum()))
+    if not per:
+        return dict(n_bins=0)
+    v = np.array([a for a, _ in per.values()])
+    n = np.array([c for _, c in per.values()])
+    return dict(n_bins=len(per), mean_bin_bal_acc=float(v.mean()), weighted_bin_bal_acc=float((v * n).sum() / n.sum()),
+                samples_in_bins=int(n.sum()), per_bin={k: round(a, 3) for k, (a, _) in per.items()})
+
+
+def _score(y, p, wells, depth, classes):
+    per = {w: _bal(y[wells == w], p[wells == w], classes) for w in pd.unique(wells)}
+    ok = [v for v in per.values() if v is not None]
+    return dict(pooled_bal_acc=_bal(y, p, classes), pooled_recall=_recalls(y, p, classes),
+                mean_well_bal_acc=float(np.mean(ok)) if ok else None, wells_scored=len(ok),
+                depth_bands=band_score(y, p, depth, classes))
+
+
+def evaluate2(df, setup, split="area", force=None, methods=None):
+    """split: 'area' (GroupKFold(5) on 0.5-deg blocks), 'well' (GroupKFold(5) on wells), 'lowo' (core set)."""
+    from sklearn.model_selection import GroupKFold, LeaveOneGroupOut
+    classes = SETUP_CLASSES[setup]
+    methods = methods or (["majority", "gr_cutoff", "gr_cutoff_wellnorm", "physics_rule"] + list(VARIANTS))
+    y = setup_labels(df.label.to_numpy().astype(str), setup)
+    wells = df.well.to_numpy()
+    if split == "area":
+        g = dict(zip(pd.unique(wells), area_groups(pd.unique(wells))))
+        groups = np.array([g[w] for w in wells])
+        splits = list(GroupKFold(n_splits=5).split(df, y, groups))
+    elif split == "well":
+        groups = wells
+        splits = list(GroupKFold(n_splits=5).split(df, y, groups))
+    else:
+        groups = wells
+        splits = list(LeaveOneGroupOut().split(df, y, groups))
+    yF = setup_labels(force.label.to_numpy().astype(str), setup) if force is not None else None
+    P = {m: np.empty(len(y), dtype=object) for m in methods}
+    gr, grn = df.GR.to_numpy(float), df.GR_WELLNORM.to_numpy(float)
+    lab_raw = df.label.to_numpy().astype(str)
+    for tr, te in splits:
+        assert not set(groups[tr]) & set(groups[te]) and not set(wells[tr]) & set(wells[te])
+        vals, cnt = np.unique(y[tr], return_counts=True)
+        for m in methods:
+            if m == "majority":
+                P[m][te] = vals[cnt.argmax()]
+            elif m == "gr_cutoff":
+                o, c = _fit_cuts(gr[tr], y[tr], classes)
+                P[m][te] = _apply_cuts(gr[te], o, c)
+            elif m == "gr_cutoff_wellnorm":
+                o, c = _fit_cuts(grn[tr], y[tr], classes)
+                P[m][te] = _apply_cuts(grn[te], o, c)
+            elif m == "physics_rule":
+                _, csh = _fit_cuts(gr[tr], np.where(lab_raw[tr] == "shale", "shale", "x"), ["x", "shale"])
+                P[m][te] = physics_rule(df.iloc[te], csh[0], setup)
+            else:
+                feats, mode, use_force = VARIANTS[m]
+                train, ytr = df.iloc[tr], y[tr]
+                if use_force and force is not None:
+                    train = pd.concat([train, force], ignore_index=True)
+                    ytr = np.r_[ytr, yF]
+                P[m][te] = _hgb_predict(train, ytr, df.iloc[te], feats, mode)
+    depth = df.depth_ft.to_numpy(float)
+    out = {m: _score(y, P[m].astype(str), wells, depth, classes) for m in methods}
+    out["_n"] = {c: int((y == c).sum()) for c in classes}
+    out["_split"] = dict(kind=split, n_groups=int(len(set(groups))), n_folds=len(splits))
+    out["_chance"] = 1.0 / len(classes)
+    return out
+
+
+def transfer_to_core(tab, core, force, setup, methods=("gr_cutoff", "physics_rule", "v1_hgb_all", "v3_context",
+                                                       "v6_full")):
+    """Train on ALL Kansas tops-proxy wells (+ FORCE for v4/v6), test on the 11 core-described wells."""
+    classes = SETUP_CLASSES[setup]
+    y = setup_labels(tab.label.to_numpy().astype(str), setup)
+    yc = setup_labels(core.label.to_numpy().astype(str), setup)
+    out = {}
+    for m in methods:
+        if m == "gr_cutoff":
+            o, c = _fit_cuts(tab.GR.to_numpy(float), y, classes)
+            p = _apply_cuts(core.GR.to_numpy(float), o, c)
+        elif m == "physics_rule":
+            _, csh = _fit_cuts(tab.GR.to_numpy(float), np.where(tab.label == "shale", "shale", "x"), ["x", "shale"])
+            p = physics_rule(core, csh[0], setup)
+        else:
+            feats, mode, use_force = VARIANTS[m]
+            train, ytr = tab, y
+            if use_force:
+                train = pd.concat([tab, force], ignore_index=True)
+                ytr = np.r_[y, setup_labels(force.label.to_numpy().astype(str), setup)]
+            p = _hgb_predict(train, ytr, core, feats, mode)
+        out[m] = _score(yc, np.asarray(p).astype(str), core.well.to_numpy(), core.depth_ft.to_numpy(float), classes)
+    return out
+
+
+def run_followup(log_records=True):
+    t0 = time.time()
+    tab = build_table(ctx=True)
+    core = seg_core_table_ctx()
+    force = force_table()
+    res = json.loads(RESULTS.read_text()) if RESULTS.exists() else {}
+    fu = dict(settings=dict(area_deg=AREA_DEG, band_ft=BAND_FT, band_min=BAND_MIN, ctx_feats=CTX_FEATS,
+                            force_step=FORCE_STEP, force_map={str(k): v for k, v in FORCE_MAP.items()},
+                            variants={k: [v[0] if len(v[0]) < 8 else f"{len(v[0])} features", v[1], v[2]]
+                                      for k, v in VARIANTS.items()}, headline=HEADLINE),
+              data=dict(kansas_wells=int(tab.well.nunique()), kansas_samples=int(len(tab)),
+                        area_blocks=int(len(set(area_groups(tab.well.unique())))),
+                        force_wells=int(force.well.nunique()), force_samples=force.label.value_counts().to_dict(),
+                        core_samples=core.label.value_counts().to_dict()))
+    for split in ("area", "well"):
+        fu[split] = {s: evaluate2(tab, s, split, force) for s in ("3class", "shale_vs_non")}
+        print(split, {s: {m: (v[m]["mean_well_bal_acc"], v[m]["pooled_bal_acc"],
+                              v[m]["depth_bands"].get("mean_bin_bal_acc")) for m in v if not m.startswith("_")}
+                      for s, v in fu[split].items()}, flush=True)
+    fu["core_lowo"] = {s: evaluate2(core, s, "lowo", force) for s in ("3class", "shale_vs_non")}
+    fu["proxy_to_core"] = {s: transfer_to_core(tab, core, force, s) for s in ("3class", "shale_vs_non")}
+    for k in ("core_lowo", "proxy_to_core"):
+        print(k, {s: {m: (v[m]["mean_well_bal_acc"], v[m]["pooled_bal_acc"]) for m in v if not m.startswith("_")}
+                  for s, v in fu[k].items()}, flush=True)
+    fu["minutes"] = (time.time() - t0) / 60
+    res["followup"] = _r(fu)
+    RESULTS.write_text(json.dumps(res, indent=1))
+    if log_records:
+        _record_followup(res["followup"])
+    return res
+
+
+def _record_followup(fu):
+    from engine.records import record
+    d = fu["data"]
+    for split, lab in (("area", "area hold-out"), ("well", "well hold-out")):
+        for s in ("3class", "shale_vs_non"):
+            v = fu[split][s]
+            base = v["gr_cutoff"]
+            for m, r in v.items():
+                if m.startswith("_") or m in ("majority",):
+                    continue
+                if split == "well" and m in ("gr_cutoff_wellnorm", "physics_rule", "v1_hgb_all", "v2_hgb_wellnorm_gr"):
+                    continue          # already in the book from the first run
+                nm = f"{m} [{s}, {lab}]" + (" (diagnostic)" if m.startswith("probe") else "")
+                record(PROJECT, nm, tried=f"{m}; {lab} ({v['_split']['n_groups']} groups, 5 folds); log curves only",
+                       why="follow-up: close the depth shortcut, push 3-class honestly",
+                       data=f"{d['kansas_wells']} Kansas wells, tops proxy; FORCE {d['force_wells']} wells in v4/v6",
+                       hidden_score=r["mean_well_bal_acc"], hidden_accuracy=r["pooled_bal_acc"],
+                       per_class=r["pooled_recall"],
+                       outcome="baseline" if m.startswith(("gr_", "physics")) else (
+                           "better" if r["mean_well_bal_acc"] > base["mean_well_bal_acc"] + 0.02 else
+                           "worse" if r["mean_well_bal_acc"] < base["mean_well_bal_acc"] - 0.02 else "same"),
+                       verified=f"{lab}, groups disjoint (asserted); settings fixed before scoring",
+                       lesson=(f"per-well {r['mean_well_bal_acc']}, pooled {r['pooled_bal_acc']}, within 500-ft depth "
+                               f"bands {r['depth_bands'].get('mean_bin_bal_acc')} "
+                               f"(gamma cutoff: {base['mean_well_bal_acc']}, {base['pooled_bal_acc']}, "
+                               f"{base['depth_bands'].get('mean_bin_bal_acc')})"), minutes=0.0)
+    for k, lab in (("core_lowo", "core wells, leave-one-well-out"), ("proxy_to_core", "train on Kansas proxy, test on core wells")):
+        v = fu[k]["3class"]
+        for m, r in v.items():
+            if m.startswith("_") or m == "majority":
+                continue
+            record(PROJECT, f"{m} [3-class, {lab}]", tried=f"{m}; {lab}",
+                   why="follow-up: same question with real core labels", data="11 KGS Council Grove core wells",
+                   hidden_score=r["mean_well_bal_acc"], hidden_accuracy=r["pooled_bal_acc"],
+                   per_class=r["pooled_recall"],
+                   outcome="baseline" if m.startswith(("gr_", "physics")) else (
+                       "better" if r["mean_well_bal_acc"] > v["gr_cutoff"]["mean_well_bal_acc"] + 0.02 else
+                       "worse" if r["mean_well_bal_acc"] < v["gr_cutoff"]["mean_well_bal_acc"] - 0.02 else "same"),
+                   verified=lab, lesson=f"per-well {r['mean_well_bal_acc']}, pooled {r['pooled_bal_acc']}",
+                   minutes=0.0)
+
+
 # ------------------------------------------------------------------------------------------------ run
 def _r(x, n=3):
     if isinstance(x, dict):
@@ -672,7 +992,7 @@ def _record(res):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["select", "download", "run"])
+    ap.add_argument("cmd", choices=["select", "download", "run", "followup"])
     ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--no-records", action="store_true")
     ap.add_argument("--rebuild", action="store_true")
@@ -681,6 +1001,8 @@ def main():
         select(a.n)
     elif a.cmd == "download":
         download()
+    elif a.cmd == "followup":
+        run_followup(log_records=not a.no_records)
     else:
         if a.rebuild and TABLE_CACHE.exists():
             TABLE_CACHE.unlink()

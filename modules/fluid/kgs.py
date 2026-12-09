@@ -541,6 +541,27 @@ def evaluate(df: pd.DataFrame, setup: str, folds="group5"):
     return out
 
 
+def shortcut_probes(tab):
+    """Added AFTER the main results were seen, so NOT an honest score: how much of the 3-class label can be
+    guessed without lithology physics? (a) which curves exist at that depth (tool vintage / depth proxy),
+    (b) depth alone. If these are high, the tops proxy is partly learnable from context, not rock."""
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    from sklearn.model_selection import GroupKFold
+    y = tab.label.to_numpy().astype(str)
+    wells = tab.well.to_numpy()
+    out = {}
+    for name, X in (("curve_presence_only", tab[FEATS].notna().to_numpy(float)),
+                    ("depth_only", tab[["depth_ft"]].to_numpy(float))):
+        p = np.empty(len(y), dtype=object)
+        for tr, te in GroupKFold(n_splits=5).split(X, y, wells):
+            clf = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_leaf_nodes=15,
+                                                 min_samples_leaf=40, class_weight="balanced", random_state=SEED)
+            p[te] = clf.fit(X[tr], y[tr]).predict(X[te])
+        out[name] = dict(pooled_bal_acc=_bal(y, p.astype(str), CLASSES3),
+                         pooled_recall=_recalls(y, p.astype(str), CLASSES3))
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ run
 def _r(x, n=3):
     if isinstance(x, dict):
@@ -587,12 +608,14 @@ def run(log_records=True):
     res["tops_proxy"] = {s: evaluate(tab, s) for s in ("3class", "shale_vs_non", "clastic_vs_carbonate")}
     res["core_check"] = {s: evaluate(core, s, folds="lowo")
                          for s in ("3class", "shale_vs_non", "clastic_vs_carbonate")}
+    res["diagnostics_not_honest"] = shortcut_probes(tab)
     res["minutes"] = (time.time() - t0) / 60
     res = _r(res)
     RESULTS.write_text(json.dumps(res, indent=1))
     for part in ("tops_proxy", "core_check"):
         for s, v in res[part].items():
             print(part, s, {m: (v[m]["pooled_bal_acc"], v[m]["mean_well_bal_acc"]) for m in v if not m.startswith("_")})
+    print("diagnostics (not honest)", res["diagnostics_not_honest"])
     if log_records:
         _record(res)
     return res

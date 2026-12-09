@@ -1,0 +1,1706 @@
+{
+ "data": {
+  "tops_proxy": {
+   "wells": 263,
+   "samples": 119163,
+   "samples_per_class": {
+    "carbonate": 71829,
+    "shale": 42819,
+    "sandstone": 4515
+   },
+   "wells_per_class": {
+    "carbonate": 237,
+    "sandstone": 227,
+    "shale": 172
+   },
+   "curve_coverage": {
+    "GR": 1.0,
+    "RDEP": 0.853,
+    "RHOB": 0.653,
+    "NPHI": 0.673,
+    "PE": 0.473,
+    "DT": 0.399
+   },
+   "rhob_from_dphi_share": 0.259,
+   "median_by_class": {
+    "carbonate": {
+     "GR": 34.041,
+     "RDEP": 12.05,
+     "RHOB": 2.623,
+     "NPHI": 0.084,
+     "PE": 4.151,
+     "DT": 59.481
+    },
+    "sandstone": {
+     "GR": 41.44,
+     "RDEP": 8.466,
+     "RHOB": 2.481,
+     "NPHI": 0.165,
+     "PE": 2.7,
+     "DT": 73.0
+    },
+    "shale": {
+     "GR": 70.686,
+     "RDEP": 4.4,
+     "RHOB": 2.532,
+     "NPHI": 0.189,
+     "PE": 3.241,
+     "DT": 74.326
+    }
+   },
+   "label_sanity_report_only": {
+    "wells_with_both": 171,
+    "share_shale_gr_above_carbonate": 0.982,
+    "median_gap_api": 37.0
+   },
+   "top_formations_per_class": {
+    "carbonate": {
+     "St. Louis Limestone Formation": 9234,
+     "Ste. Genevieve Limestone Formation": 5278,
+     "Mississippian System": 5123,
+     "Winfield Limestone Formation": 2386,
+     "Fort Scott Limestone Formation": 2185,
+     "Swope Limestone Formation": 2176,
+     "Iola Limestone Formation": 2112,
+     "Hertha Limestone Formation": 2096,
+     "Dewey Limestone Formation": 2074,
+     "Middle Morrowan Limestone Bed": 1893,
+     "Crouse Limestone Formation": 1862,
+     "Wreford Limestone Formation": 1818
+    },
+    "sandstone": {
+     "Cedar Hills Sandstone Formation": 1630,
+     "Morrowan A Sandstone Bed": 477,
+     "Lower Morrowan Sandstone Bed": 430,
+     "Chesteran Sandstone Lower Bed": 358,
+     "Morrowan C Sandstone Bed": 307,
+     "Middle Morrowan Sandstone Bed": 306,
+     "Morrowan B Sandstone Bed": 294,
+     "Keyes Sandstone Bed": 278,
+     "Reagan Sandstone Formation": 60,
+     "Bartlesville Sandstone Bed": 38,
+     "Englevale Sandstone Member": 31,
+     "Chesteran Sandstone Upper Bed": 30
+    },
+    "shale": {
+     "Root Shale Formation": 2422,
+     "Odell Shale Formation": 2280,
+     "Eskridge Shale Formation": 2274,
+     "Matfield Shale Formation": 2260,
+     "Roca Shale Formation": 2250,
+     "Blue Rapids Shale Formation": 2230,
+     "Speiser Shale Formation": 2222,
+     "Onaga Shale Formation": 1998,
+     "Easly Creek Shale Formation": 1992,
+     "Johnson Shale Formation": 1958,
+     "Stearns Shale Formation": 1940,
+     "Janesville Shale Formation": 1708
+    }
+   }
+  },
+  "core": {
+   "wells": 11,
+   "samples": 4869,
+   "samples_per_class": {
+    "carbonate": 2269,
+    "sandstone": 2242,
+    "shale": 358
+   },
+   "wells_per_class": {
+    "carbonate": 11,
+    "sandstone": 11,
+    "shale": 11
+   },
+   "curve_coverage": {
+    "GR": 1.0,
+    "RDEP": 1.0,
+    "RHOB": 1.0,
+    "NPHI": 1.0,
+    "PE": 0.814,
+    "DT": 0.0
+   },
+   "rhob_from_dphi_share": 0.0,
+   "median_by_class": {
+    "carbonate": {
+     "GR": 42.625,
+     "RDEP": 6.397,
+     "RHOB": 2.59,
+     "NPHI": 0.099,
+     "PE": 4.242,
+     "DT": null
+    },
+    "sandstone": {
+     "GR": 73.439,
+     "RDEP": 3.571,
+     "RHOB": 2.523,
+     "NPHI": 0.183,
+     "PE": 3.185,
+     "DT": null
+    },
+    "shale": {
+     "GR": 70.87,
+     "RDEP": 5.715,
+     "RHOB": 2.561,
+     "NPHI": 0.153,
+     "PE": 3.6,
+     "DT": null
+    }
+   },
+   "label_sanity_report_only": {
+    "wells_with_both": 11,
+    "share_shale_gr_above_carbonate": 1.0,
+    "median_gap_api": 29.798
+   },
+   "top_formations_per_class": null
+  }
+ },
+ "tops_proxy": {
+  "3class": {
+   "majority": {
+    "pooled_bal_acc": 0.333,
+    "pooled_recall": {
+     "carbonate": 1.0,
+     "sandstone": 0.0,
+     "shale": 0.0
+    },
+    "mean_well_bal_acc": 0.393,
+    "wells_scored": 229,
+    "fold_bal_acc": [
+     0.333,
+     0.333,
+     0.333,
+     0.333,
+     0.333
+    ],
+    "accuracy": 0.603
+   },
+   "gr_cutoff": {
+    "pooled_bal_acc": 0.566,
+    "pooled_recall": {
+     "carbonate": 0.382,
+     "sandstone": 0.506,
+     "shale": 0.811
+    },
+    "mean_well_bal_acc": 0.513,
+    "wells_scored": 229,
+    "fold_bal_acc": [
+     0.563,
+     0.568,
+     0.583,
+     0.56,
+     0.556
+    ],
+    "accuracy": 0.541
+   },
+   "gr_cutoff_wellnorm": {
+    "pooled_bal_acc": 0.565,
+    "pooled_recall": {
+     "carbonate": 0.345,
+     "sandstone": 0.553,
+     "shale": 0.797
+    },
+    "mean_well_bal_acc": 0.524,
+    "wells_scored": 229,
+    "fold_bal_acc": [
+     0.569,
+     0.583,
+     0.574,
+     0.558,
+     0.537
+    ],
+    "accuracy": 0.515
+   },
+   "physics_rule": {
+    "pooled_bal_acc": 0.565,
+    "pooled_recall": {
+     "carbonate": 0.733,
+     "sandstone": 0.121,
+     "shale": 0.84
+    },
+    "mean_well_bal_acc": 0.551,
+    "wells_scored": 229,
+    "fold_bal_acc": [
+     0.557,
+     0.558,
+     0.581,
+     0.563,
+     0.564
+    ],
+    "accuracy": 0.748
+   },
+   "hgb_all_curves": {
+    "pooled_bal_acc": 0.718,
+    "pooled_recall": {
+     "carbonate": 0.731,
+     "sandstone": 0.659,
+     "shale": 0.763
+    },
+    "mean_well_bal_acc": 0.664,
+    "wells_scored": 229,
+    "fold_bal_acc": [
+     0.77,
+     0.697,
+     0.734,
+     0.683,
+     0.71
+    ],
+    "accuracy": 0.74
+   },
+   "hgb_all_curves_wellnorm_gr": {
+    "pooled_bal_acc": 0.719,
+    "pooled_recall": {
+     "carbonate": 0.728,
+     "sandstone": 0.655,
+     "shale": 0.774
+    },
+    "mean_well_bal_acc": 0.665,
+    "wells_scored": 229,
+    "fold_bal_acc": [
+     0.765,
+     0.708,
+     0.74,
+     0.681,
+     0.706
+    ],
+    "accuracy": 0.742
+   },
+   "hgb_gr_only": {
+    "pooled_bal_acc": 0.561,
+    "pooled_recall": {
+     "carbonate": 0.407,
+     "sandstone": 0.479,
+     "shale": 0.798
+    },
+    "mean_well_bal_acc": 0.511,
+    "wells_scored": 229,
+    "fold_bal_acc": [
+     0.56,
+     0.556,
+     0.579,
+     0.557,
+     0.552
+    ],
+    "accuracy": 0.55
+   },
+   "_folds": [
+    {
+     "fold": 0,
+     "n_test_wells": 52,
+     "n_test": 23828,
+     "gr_cutoffs": [
+      29.0,
+      54.2
+     ],
+     "gr_order": [
+      "carbonate",
+      "sandstone",
+      "shale"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_test_wells": 52,
+     "n_test": 23828,
+     "gr_cutoffs": [
+      28.8,
+      52.9
+     ],
+     "gr_order": [
+      "carbonate",
+      "sandstone",
+      "shale"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_test_wells": 53,
+     "n_test": 23835,
+     "gr_cutoffs": [
+      28.5,
+      52.2
+     ],
+     "gr_order": [
+      "carbonate",
+      "sandstone",
+      "shale"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_test_wells": 53,
+     "n_test": 23836,
+     "gr_cutoffs": [
+      28.3,
+      52.1
+     ],
+     "gr_order": [
+      "carbonate",
+      "sandstone",
+      "shale"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_test_wells": 53,
+     "n_test": 23836,
+     "gr_cutoffs": [
+      31.0,
+      52.6
+     ],
+     "gr_order": [
+      "carbonate",
+      "sandstone",
+      "shale"
+     ]
+    }
+   ],
+   "_n": {
+    "carbonate": 71829,
+    "sandstone": 4515,
+    "shale": 42819
+   },
+   "_wells_per_class": {
+    "carbonate": 237,
+    "sandstone": 227,
+    "shale": 172
+   },
+   "_chance": 0.333
+  },
+  "shale_vs_non": {
+   "majority": {
+    "pooled_bal_acc": 0.5,
+    "pooled_recall": {
+     "non_shale": 1.0,
+     "shale": 0.0
+    },
+    "mean_well_bal_acc": 0.5,
+    "wells_scored": 172,
+    "fold_bal_acc": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "accuracy": 0.641
+   },
+   "gr_cutoff": {
+    "pooled_bal_acc": 0.794,
+    "pooled_recall": {
+     "non_shale": 0.747,
+     "shale": 0.84
+    },
+    "mean_well_bal_acc": 0.784,
+    "wells_scored": 172,
+    "fold_bal_acc": [
+     0.799,
+     0.784,
+     0.801,
+     0.795,
+     0.79
+    ],
+    "accuracy": 0.781
+   },
+   "gr_cutoff_wellnorm": {
+    "pooled_bal_acc": 0.799,
+    "pooled_recall": {
+     "non_shale": 0.764,
+     "shale": 0.834
+    },
+    "mean_well_bal_acc": 0.789,
+    "wells_scored": 172,
+    "fold_bal_acc": [
+     0.807,
+     0.788,
+     0.81,
+     0.798,
+     0.792
+    ],
+    "accuracy": 0.789
+   },
+   "physics_rule": {
+    "pooled_bal_acc": 0.794,
+    "pooled_recall": {
+     "non_shale": 0.747,
+     "shale": 0.84
+    },
+    "mean_well_bal_acc": 0.784,
+    "wells_scored": 172,
+    "fold_bal_acc": [
+     0.799,
+     0.784,
+     0.801,
+     0.795,
+     0.79
+    ],
+    "accuracy": 0.781
+   },
+   "hgb_all_curves": {
+    "pooled_bal_acc": 0.814,
+    "pooled_recall": {
+     "non_shale": 0.821,
+     "shale": 0.807
+    },
+    "mean_well_bal_acc": 0.794,
+    "wells_scored": 172,
+    "fold_bal_acc": [
+     0.831,
+     0.811,
+     0.822,
+     0.808,
+     0.798
+    ],
+    "accuracy": 0.816
+   },
+   "hgb_all_curves_wellnorm_gr": {
+    "pooled_bal_acc": 0.817,
+    "pooled_recall": {
+     "non_shale": 0.827,
+     "shale": 0.808
+    },
+    "mean_well_bal_acc": 0.797,
+    "wells_scored": 172,
+    "fold_bal_acc": [
+     0.839,
+     0.813,
+     0.826,
+     0.809,
+     0.799
+    ],
+    "accuracy": 0.82
+   },
+   "hgb_gr_only": {
+    "pooled_bal_acc": 0.794,
+    "pooled_recall": {
+     "non_shale": 0.752,
+     "shale": 0.836
+    },
+    "mean_well_bal_acc": 0.784,
+    "wells_scored": 172,
+    "fold_bal_acc": [
+     0.8,
+     0.786,
+     0.801,
+     0.796,
+     0.788
+    ],
+    "accuracy": 0.782
+   },
+   "_folds": [
+    {
+     "fold": 0,
+     "n_test_wells": 52,
+     "n_test": 23828,
+     "gr_cutoffs": [
+      50.9
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_test_wells": 52,
+     "n_test": 23828,
+     "gr_cutoffs": [
+      49.4
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_test_wells": 53,
+     "n_test": 23835,
+     "gr_cutoffs": [
+      50.5
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_test_wells": 53,
+     "n_test": 23836,
+     "gr_cutoffs": [
+      50.4
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_test_wells": 53,
+     "n_test": 23836,
+     "gr_cutoffs": [
+      50.8
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    }
+   ],
+   "_n": {
+    "non_shale": 76344,
+    "shale": 42819
+   },
+   "_wells_per_class": {
+    "non_shale": 263,
+    "shale": 172
+   },
+   "_chance": 0.5
+  },
+  "clastic_vs_carbonate": {
+   "majority": {
+    "pooled_bal_acc": 0.5,
+    "pooled_recall": {
+     "carbonate": 1.0,
+     "clastic": 0.0
+    },
+    "mean_well_bal_acc": 0.5,
+    "wells_scored": 228,
+    "fold_bal_acc": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "accuracy": 0.603
+   },
+   "gr_cutoff": {
+    "pooled_bal_acc": 0.772,
+    "pooled_recall": {
+     "carbonate": 0.748,
+     "clastic": 0.796
+    },
+    "mean_well_bal_acc": 0.714,
+    "wells_scored": 228,
+    "fold_bal_acc": [
+     0.779,
+     0.761,
+     0.779,
+     0.772,
+     0.771
+    ],
+    "accuracy": 0.767
+   },
+   "gr_cutoff_wellnorm": {
+    "pooled_bal_acc": 0.777,
+    "pooled_recall": {
+     "carbonate": 0.76,
+     "clastic": 0.793
+    },
+    "mean_well_bal_acc": 0.713,
+    "wells_scored": 228,
+    "fold_bal_acc": [
+     0.788,
+     0.761,
+     0.784,
+     0.776,
+     0.775
+    ],
+    "accuracy": 0.773
+   },
+   "physics_rule": {
+    "pooled_bal_acc": 0.77,
+    "pooled_recall": {
+     "carbonate": 0.733,
+     "clastic": 0.807
+    },
+    "mean_well_bal_acc": 0.725,
+    "wells_scored": 228,
+    "fold_bal_acc": [
+     0.776,
+     0.759,
+     0.778,
+     0.767,
+     0.768
+    ],
+    "accuracy": 0.762
+   },
+   "hgb_all_curves": {
+    "pooled_bal_acc": 0.8,
+    "pooled_recall": {
+     "carbonate": 0.807,
+     "clastic": 0.793
+    },
+    "mean_well_bal_acc": 0.742,
+    "wells_scored": 228,
+    "fold_bal_acc": [
+     0.817,
+     0.795,
+     0.806,
+     0.792,
+     0.79
+    ],
+    "accuracy": 0.802
+   },
+   "hgb_all_curves_wellnorm_gr": {
+    "pooled_bal_acc": 0.802,
+    "pooled_recall": {
+     "carbonate": 0.811,
+     "clastic": 0.793
+    },
+    "mean_well_bal_acc": 0.746,
+    "wells_scored": 228,
+    "fold_bal_acc": [
+     0.828,
+     0.796,
+     0.802,
+     0.795,
+     0.787
+    ],
+    "accuracy": 0.804
+   },
+   "hgb_gr_only": {
+    "pooled_bal_acc": 0.773,
+    "pooled_recall": {
+     "carbonate": 0.748,
+     "clastic": 0.797
+    },
+    "mean_well_bal_acc": 0.714,
+    "wells_scored": 228,
+    "fold_bal_acc": [
+     0.78,
+     0.761,
+     0.779,
+     0.774,
+     0.771
+    ],
+    "accuracy": 0.768
+   },
+   "_folds": [
+    {
+     "fold": 0,
+     "n_test_wells": 52,
+     "n_test": 23828,
+     "gr_cutoffs": [
+      50.9
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_test_wells": 52,
+     "n_test": 23828,
+     "gr_cutoffs": [
+      49.4
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_test_wells": 53,
+     "n_test": 23835,
+     "gr_cutoffs": [
+      50.5
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_test_wells": 53,
+     "n_test": 23836,
+     "gr_cutoffs": [
+      48.8
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_test_wells": 53,
+     "n_test": 23836,
+     "gr_cutoffs": [
+      50.8
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    }
+   ],
+   "_n": {
+    "carbonate": 71829,
+    "clastic": 47334
+   },
+   "_wells_per_class": {
+    "carbonate": 237,
+    "clastic": 254
+   },
+   "_chance": 0.5
+  }
+ },
+ "core_check": {
+  "3class": {
+   "majority": {
+    "pooled_bal_acc": 0.265,
+    "pooled_recall": {
+     "carbonate": 0.476,
+     "sandstone": 0.319,
+     "shale": 0.0
+    },
+    "mean_well_bal_acc": 0.333,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.333,
+     0.333,
+     0.333,
+     0.333,
+     0.333,
+     0.333,
+     0.333,
+     0.333,
+     0.333,
+     0.333,
+     0.333
+    ],
+    "accuracy": 0.368
+   },
+   "gr_cutoff": {
+    "pooled_bal_acc": 0.537,
+    "pooled_recall": {
+     "carbonate": 0.658,
+     "sandstone": 0.771,
+     "shale": 0.182
+    },
+    "mean_well_bal_acc": 0.525,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.526,
+     0.517,
+     0.581,
+     0.391,
+     0.541,
+     0.447,
+     0.56,
+     0.582,
+     0.479,
+     0.561,
+     0.588
+    ],
+    "accuracy": 0.675
+   },
+   "gr_cutoff_wellnorm": {
+    "pooled_bal_acc": 0.54,
+    "pooled_recall": {
+     "carbonate": 0.696,
+     "sandstone": 0.766,
+     "shale": 0.159
+    },
+    "mean_well_bal_acc": 0.539,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.558,
+     0.478,
+     0.573,
+     0.347,
+     0.547,
+     0.486,
+     0.598,
+     0.54,
+     0.584,
+     0.585,
+     0.639
+    ],
+    "accuracy": 0.689
+   },
+   "physics_rule": {
+    "pooled_bal_acc": 0.504,
+    "pooled_recall": {
+     "carbonate": 0.596,
+     "sandstone": 0.001,
+     "shale": 0.913
+    },
+    "mean_well_bal_acc": 0.501,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.52,
+     0.518,
+     0.504,
+     0.432,
+     0.486,
+     0.52,
+     0.535,
+     0.482,
+     0.48,
+     0.519,
+     0.519
+    ],
+    "accuracy": 0.345
+   },
+   "hgb_all_curves": {
+    "pooled_bal_acc": 0.669,
+    "pooled_recall": {
+     "carbonate": 0.836,
+     "sandstone": 0.833,
+     "shale": 0.338
+    },
+    "mean_well_bal_acc": 0.667,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.582,
+     0.66,
+     0.641,
+     0.599,
+     0.57,
+     0.71,
+     0.735,
+     0.676,
+     0.682,
+     0.773,
+     0.711
+    ],
+    "accuracy": 0.798
+   },
+   "hgb_all_curves_wellnorm_gr": {
+    "pooled_bal_acc": 0.687,
+    "pooled_recall": {
+     "carbonate": 0.83,
+     "sandstone": 0.825,
+     "shale": 0.405
+    },
+    "mean_well_bal_acc": 0.681,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.65,
+     0.653,
+     0.621,
+     0.588,
+     0.59,
+     0.697,
+     0.724,
+     0.603,
+     0.716,
+     0.773,
+     0.875
+    ],
+    "accuracy": 0.797
+   },
+   "hgb_gr_only": {
+    "pooled_bal_acc": 0.542,
+    "pooled_recall": {
+     "carbonate": 0.652,
+     "sandstone": 0.619,
+     "shale": 0.355
+    },
+    "mean_well_bal_acc": 0.539,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.527,
+     0.461,
+     0.524,
+     0.461,
+     0.542,
+     0.565,
+     0.547,
+     0.623,
+     0.456,
+     0.656,
+     0.562
+    ],
+    "accuracy": 0.615
+   },
+   "_folds": [
+    {
+     "fold": 0,
+     "n_test_wells": 1,
+     "n_test": 466,
+     "gr_cutoffs": [
+      51.2,
+      61.6
+     ],
+     "gr_order": [
+      "carbonate",
+      "shale",
+      "sandstone"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_test_wells": 1,
+     "n_test": 404,
+     "gr_cutoffs": [
+      54.3,
+      68.7
+     ],
+     "gr_order": [
+      "carbonate",
+      "shale",
+      "sandstone"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_test_wells": 1,
+     "n_test": 338,
+     "gr_cutoffs": [
+      54.2,
+      68.7
+     ],
+     "gr_order": [
+      "carbonate",
+      "shale",
+      "sandstone"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_test_wells": 1,
+     "n_test": 501,
+     "gr_cutoffs": [
+      51.0,
+      62.2
+     ],
+     "gr_order": [
+      "carbonate",
+      "shale",
+      "sandstone"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_test_wells": 1,
+     "n_test": 439,
+     "gr_cutoffs": [
+      54.5,
+      60.8
+     ],
+     "gr_order": [
+      "carbonate",
+      "shale",
+      "sandstone"
+     ]
+    },
+    {
+     "fold": 5,
+     "n_test_wells": 1,
+     "n_test": 461,
+     "gr_cutoffs": [
+      50.9,
+      69.3
+     ],
+     "gr_order": [
+      "carbonate",
+      "shale",
+      "sandstone"
+     ]
+    },
+    {
+     "fold": 6,
+     "n_test_wells": 1,
+     "n_test": 463,
+     "gr_cutoffs": [
+      52.1,
+      62.6
+     ],
+     "gr_order": [
+      "carbonate",
+      "shale",
+      "sandstone"
+     ]
+    },
+    {
+     "fold": 7,
+     "n_test_wells": 1,
+     "n_test": 415,
+     "gr_cutoffs": [
+      54.9,
+      67.7
+     ],
+     "gr_order": [
+      "carbonate",
+      "shale",
+      "sandstone"
+     ]
+    },
+    {
+     "fold": 8,
+     "n_test_wells": 1,
+     "n_test": 449,
+     "gr_cutoffs": [
+      54.4,
+      61.7
+     ],
+     "gr_order": [
+      "carbonate",
+      "shale",
+      "sandstone"
+     ]
+    },
+    {
+     "fold": 9,
+     "n_test_wells": 1,
+     "n_test": 471,
+     "gr_cutoffs": [
+      51.1,
+      61.8
+     ],
+     "gr_order": [
+      "carbonate",
+      "shale",
+      "sandstone"
+     ]
+    },
+    {
+     "fold": 10,
+     "n_test_wells": 1,
+     "n_test": 462,
+     "gr_cutoffs": [
+      54.5,
+      61.6
+     ],
+     "gr_order": [
+      "carbonate",
+      "shale",
+      "sandstone"
+     ]
+    }
+   ],
+   "_n": {
+    "carbonate": 2269,
+    "sandstone": 2242,
+    "shale": 358
+   },
+   "_wells_per_class": {
+    "carbonate": 11,
+    "sandstone": 11,
+    "shale": 11
+   },
+   "_chance": 0.333
+  },
+  "shale_vs_non": {
+   "majority": {
+    "pooled_bal_acc": 0.5,
+    "pooled_recall": {
+     "non_shale": 1.0,
+     "shale": 0.0
+    },
+    "mean_well_bal_acc": 0.5,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "accuracy": 0.926
+   },
+   "gr_cutoff": {
+    "pooled_bal_acc": 0.614,
+    "pooled_recall": {
+     "non_shale": 0.315,
+     "shale": 0.913
+    },
+    "mean_well_bal_acc": 0.622,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.646,
+     0.696,
+     0.679,
+     0.541,
+     0.604,
+     0.627,
+     0.669,
+     0.582,
+     0.529,
+     0.631,
+     0.641
+    ],
+    "accuracy": 0.359
+   },
+   "gr_cutoff_wellnorm": {
+    "pooled_bal_acc": 0.676,
+    "pooled_recall": {
+     "non_shale": 0.438,
+     "shale": 0.913
+    },
+    "mean_well_bal_acc": 0.66,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.701,
+     0.672,
+     0.714,
+     0.671,
+     0.716,
+     0.672,
+     0.704,
+     0.465,
+     0.572,
+     0.636,
+     0.732
+    ],
+    "accuracy": 0.473
+   },
+   "physics_rule": {
+    "pooled_bal_acc": 0.614,
+    "pooled_recall": {
+     "non_shale": 0.315,
+     "shale": 0.913
+    },
+    "mean_well_bal_acc": 0.622,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.646,
+     0.696,
+     0.679,
+     0.541,
+     0.604,
+     0.627,
+     0.669,
+     0.582,
+     0.529,
+     0.631,
+     0.641
+    ],
+    "accuracy": 0.359
+   },
+   "hgb_all_curves": {
+    "pooled_bal_acc": 0.733,
+    "pooled_recall": {
+     "non_shale": 0.904,
+     "shale": 0.561
+    },
+    "mean_well_bal_acc": 0.721,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.837,
+     0.625,
+     0.647,
+     0.653,
+     0.678,
+     0.749,
+     0.693,
+     0.729,
+     0.735,
+     0.731,
+     0.859
+    ],
+    "accuracy": 0.879
+   },
+   "hgb_all_curves_wellnorm_gr": {
+    "pooled_bal_acc": 0.735,
+    "pooled_recall": {
+     "non_shale": 0.898,
+     "shale": 0.573
+    },
+    "mean_well_bal_acc": 0.724,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.719,
+     0.649,
+     0.631,
+     0.646,
+     0.742,
+     0.757,
+     0.729,
+     0.668,
+     0.787,
+     0.733,
+     0.901
+    ],
+    "accuracy": 0.874
+   },
+   "hgb_gr_only": {
+    "pooled_bal_acc": 0.555,
+    "pooled_recall": {
+     "non_shale": 0.564,
+     "shale": 0.547
+    },
+    "mean_well_bal_acc": 0.563,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.583,
+     0.433,
+     0.59,
+     0.495,
+     0.584,
+     0.611,
+     0.584,
+     0.547,
+     0.6,
+     0.648,
+     0.513
+    ],
+    "accuracy": 0.562
+   },
+   "_folds": [
+    {
+     "fold": 0,
+     "n_test_wells": 1,
+     "n_test": 466,
+     "gr_cutoffs": [
+      47.1
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_test_wells": 1,
+     "n_test": 404,
+     "gr_cutoffs": [
+      48.1
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_test_wells": 1,
+     "n_test": 338,
+     "gr_cutoffs": [
+      48.1
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_test_wells": 1,
+     "n_test": 501,
+     "gr_cutoffs": [
+      47.0
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_test_wells": 1,
+     "n_test": 439,
+     "gr_cutoffs": [
+      54.5
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 5,
+     "n_test_wells": 1,
+     "n_test": 461,
+     "gr_cutoffs": [
+      46.9
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 6,
+     "n_test_wells": 1,
+     "n_test": 463,
+     "gr_cutoffs": [
+      47.7
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 7,
+     "n_test_wells": 1,
+     "n_test": 415,
+     "gr_cutoffs": [
+      51.2
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 8,
+     "n_test_wells": 1,
+     "n_test": 449,
+     "gr_cutoffs": [
+      48.3
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 9,
+     "n_test_wells": 1,
+     "n_test": 471,
+     "gr_cutoffs": [
+      47.0
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    },
+    {
+     "fold": 10,
+     "n_test_wells": 1,
+     "n_test": 462,
+     "gr_cutoffs": [
+      54.5
+     ],
+     "gr_order": [
+      "non_shale",
+      "shale"
+     ]
+    }
+   ],
+   "_n": {
+    "non_shale": 4511,
+    "shale": 358
+   },
+   "_wells_per_class": {
+    "non_shale": 11,
+    "shale": 11
+   },
+   "_chance": 0.5
+  },
+  "clastic_vs_carbonate": {
+   "majority": {
+    "pooled_bal_acc": 0.5,
+    "pooled_recall": {
+     "carbonate": 0.0,
+     "clastic": 1.0
+    },
+    "mean_well_bal_acc": 0.5,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "accuracy": 0.534
+   },
+   "gr_cutoff": {
+    "pooled_bal_acc": 0.808,
+    "pooled_recall": {
+     "carbonate": 0.682,
+     "clastic": 0.935
+    },
+    "mean_well_bal_acc": 0.802,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.834,
+     0.822,
+     0.788,
+     0.669,
+     0.781,
+     0.824,
+     0.847,
+     0.789,
+     0.805,
+     0.843,
+     0.821
+    ],
+    "accuracy": 0.817
+   },
+   "gr_cutoff_wellnorm": {
+    "pooled_bal_acc": 0.799,
+    "pooled_recall": {
+     "carbonate": 0.68,
+     "clastic": 0.917
+    },
+    "mean_well_bal_acc": 0.792,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.841,
+     0.735,
+     0.784,
+     0.61,
+     0.826,
+     0.82,
+     0.836,
+     0.789,
+     0.81,
+     0.841,
+     0.823
+    ],
+    "accuracy": 0.807
+   },
+   "physics_rule": {
+    "pooled_bal_acc": 0.78,
+    "pooled_recall": {
+     "carbonate": 0.596,
+     "clastic": 0.964
+    },
+    "mean_well_bal_acc": 0.771,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.774,
+     0.777,
+     0.769,
+     0.646,
+     0.781,
+     0.768,
+     0.802,
+     0.778,
+     0.784,
+     0.776,
+     0.821
+    ],
+    "accuracy": 0.792
+   },
+   "hgb_all_curves": {
+    "pooled_bal_acc": 0.849,
+    "pooled_recall": {
+     "carbonate": 0.853,
+     "clastic": 0.844
+    },
+    "mean_well_bal_acc": 0.848,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.776,
+     0.905,
+     0.791,
+     0.766,
+     0.71,
+     0.891,
+     0.907,
+     0.876,
+     0.936,
+     0.892,
+     0.879
+    ],
+    "accuracy": 0.848
+   },
+   "hgb_all_curves_wellnorm_gr": {
+    "pooled_bal_acc": 0.856,
+    "pooled_recall": {
+     "carbonate": 0.855,
+     "clastic": 0.857
+    },
+    "mean_well_bal_acc": 0.858,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.833,
+     0.854,
+     0.794,
+     0.751,
+     0.849,
+     0.903,
+     0.898,
+     0.877,
+     0.907,
+     0.881,
+     0.889
+    ],
+    "accuracy": 0.856
+   },
+   "hgb_gr_only": {
+    "pooled_bal_acc": 0.807,
+    "pooled_recall": {
+     "carbonate": 0.713,
+     "clastic": 0.901
+    },
+    "mean_well_bal_acc": 0.8,
+    "wells_scored": 11,
+    "fold_bal_acc": [
+     0.794,
+     0.837,
+     0.79,
+     0.657,
+     0.78,
+     0.798,
+     0.852,
+     0.8,
+     0.836,
+     0.834,
+     0.819
+    ],
+    "accuracy": 0.814
+   },
+   "_folds": [
+    {
+     "fold": 0,
+     "n_test_wells": 1,
+     "n_test": 466,
+     "gr_cutoffs": [
+      55.0
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_test_wells": 1,
+     "n_test": 404,
+     "gr_cutoffs": [
+      54.3
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_test_wells": 1,
+     "n_test": 338,
+     "gr_cutoffs": [
+      54.2
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_test_wells": 1,
+     "n_test": 501,
+     "gr_cutoffs": [
+      54.9
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_test_wells": 1,
+     "n_test": 439,
+     "gr_cutoffs": [
+      54.5
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 5,
+     "n_test_wells": 1,
+     "n_test": 461,
+     "gr_cutoffs": [
+      54.9
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 6,
+     "n_test_wells": 1,
+     "n_test": 463,
+     "gr_cutoffs": [
+      54.1
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 7,
+     "n_test_wells": 1,
+     "n_test": 415,
+     "gr_cutoffs": [
+      54.9
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 8,
+     "n_test_wells": 1,
+     "n_test": 449,
+     "gr_cutoffs": [
+      54.4
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 9,
+     "n_test_wells": 1,
+     "n_test": 471,
+     "gr_cutoffs": [
+      55.0
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    },
+    {
+     "fold": 10,
+     "n_test_wells": 1,
+     "n_test": 462,
+     "gr_cutoffs": [
+      54.5
+     ],
+     "gr_order": [
+      "carbonate",
+      "clastic"
+     ]
+    }
+   ],
+   "_n": {
+    "carbonate": 2269,
+    "clastic": 2600
+   },
+   "_wells_per_class": {
+    "carbonate": 11,
+    "clastic": 11
+   },
+   "_chance": 0.5
+  }
+ },
+ "minutes": 4.762
+}

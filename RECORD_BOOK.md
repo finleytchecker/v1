@@ -237,3 +237,28 @@ Labels: formation-tops proxy (263 wells, GroupKFold(5) by well) unless marked 'c
 - **core check: baseline: gamma cutoff [3-class, 11 core wells]** (Dec 09 02:11 UTC): pooled 0.537, mean per-well 0.525
 - **core check: baseline: textbook rule (GR + PE / neutron-density) [3-class, 11 core wells]** (Dec 09 02:11 UTC): pooled 0.504, mean per-well 0.501
 - **core check: v1: HGB all curves [3-class, 11 core wells]** (Dec 09 02:11 UTC): pooled 0.669, mean per-well 0.667
+
+## Fiber: cross-site v2 (vehicle + event type on unseen sites/days)
+
+Settings were fixed in the code (`PREREG`) before any held-out score was computed. Hidden = leave-one-site-out AUC
+(vehicle) or held-out recording days (BJTU) / recordings (campus). Code: modules/leak/das_xsite_v2.py and
+das_campus_lf.py. Notes: modules/leak/DAS_XSITE_NOTES.md.
+
+| | Experiment | What was tried | Hidden (honest) |
+|---|---|---|---|
+| 📍 | diagnosis: v1 inversion | 6/16 v1 features change direction between sites; Nyquist-fraction bands = different physics per site; "not vehicle" differs per site; Xihua car rows = a separate session (level 24.1k vs 29.4k counts, 13-23x swing, non-contiguous rows) | — |
+| ❌ | vehicle track A, selected (nested choice on training sites) | campus rebuilt from raw HDF5 (16 recordings, 250 Hz, 5.1 m); 10 s x 9 ch, 30 Hz, 0.1-1.2 Hz unit-free + moving-source features; Granada / CFOS / campus | AUC 0.51 / 0.46 / 0.50, mean 0.49 |
+| ➖ | vehicle track A, per-site z (not selectable, shown for transparency) | label-blind robust z per site | mean 0.55 (campus 0.64) |
+| ➖ | vehicle 4-site v1 features + CORAL (HGB) | removes the reversal (Xihua 0.07 -> 0.56) but was not picked by the nested rule | mean 0.54; selected 0.37 |
+| ✅ | vehicle few-shot k=20/class (separate arm) | source + 20 labelled windows per class from half the new site's groups, scored on the other half | track A campus 0.89, CFOS 0.68, Granada 0.54 (mean 0.71) |
+| ✅ | BJTU unseen days: v2+v3 features + self-training | 74 richer features, chosen on training days; confident pseudo-labels from the unseen days | acc 0.77 (v1 0.75; chance 0.19) |
+| ❌ | BJTU per-day z (negative control) | each day z-scored on its own windows | acc 0.32 (days hold 1-4 classes) |
+| ✅ | BJTU few-shot k=20/class | shots and scored windows from different recordings of held-out days | acc 0.86 |
+| ➖ | campus event type, long-window + cell features | 10 s x 21 ch at 250 Hz incl. apparent speed (m/s) | macro recall 0.29 vs majority 0.25 (v1 0.23); accuracy 0.36 vs always-car 0.37 |
+| ➖ | exploratory (after results): track A sign-agreement filter | keep features pointing the same way at both training sites | mean AUC 0.54 |
+
+- **Verdict (Dec 09):** 0.80 is NOT reached on any unseen site honestly. Within-site the new features work (campus
+  0.90, CFOS 0.77, Granada 0.65), but the sites differ in what "not vehicle" is, in units and in preprocessing (CFOS
+  is low-passed at ~1 Hz by its publishers). Needed: the same labelling at every site (vehicle vs same-road quiet),
+  raw strain data with known spacing, 5-8 sites with both classes every day, or per-site calibration with ~20
+  labelled windows per class.

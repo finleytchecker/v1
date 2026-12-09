@@ -1,0 +1,2745 @@
+{
+ "question": "fibre event models on sites/days never seen: diagnosis, physically matched re-cut, unsupervised adaptation, few-shot calibration",
+ "prereg": {
+  "written": "2026-12-09, before the first evaluation run",
+  "seed": 0,
+  "track_a": {
+   "fs_hz": 30,
+   "window_s": 10.0,
+   "channels": 9,
+   "target_dx_m": {
+    "granada": 10.0,
+    "campus": 10.2,
+    "cfos": "unknown (as published)"
+   },
+   "recentre": "label-blind: window centre moved to the 1-s 1-15 Hz energy peak of the centre channel within +-2 s of the candidate centre (Granada: of the most energetic channel, whole file)",
+   "cfos_labels": "vehicle if the video mask is on the centre channel within +-3 s of the centre; empty if the mask is off on all 9 channels over the window +-0.5 s; else left out",
+   "campus_candidates": "the labelled cells das_events.py sampled (<= 1200 per recording), <= 150 per recording, label-blind random pick; vehicle = class car",
+   "cap_per_class_per_site": 600,
+   "band": "primary 0.1-1.2 Hz (CFOS is low-passed at ~1 Hz by its publishers: found from a label-blind median spectrum BEFORE any score; the first draft used 1-13.5 Hz and was changed for that reason only); secondary 1-13.5 Hz for campus<->Granada only"
+  },
+  "models": {
+   "logreg": "StandardScaler + LogisticRegression(C=0.3, class_weight=balanced)",
+   "hgb": {
+    "learning_rate": 0.06,
+    "max_iter": 200,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 30,
+    "l2_regularization": 1.0,
+    "class_weight": "balanced",
+    "random_state": 0
+   }
+  },
+  "arms": {
+   "raw": "window-normalised unit-free features, no use of the target site at all (zero-shot)",
+   "sitez": "each site robust-z-scored (median, IQR) on a label-blind random pool of its own windows",
+   "coral": "sitez, then each source site's covariance re-coloured to the target's (eps = 1.0 * I)",
+   "selftrain": "sitez + 3 rounds of self-training: target windows with p >= 0.9 or <= 0.1 (at most 25% of the target per side per round) added as pseudo-labels, source re-fit"
+  },
+  "selection": "per held-out site: (model, arm) with the best mean AUC in leave-one-site-out over the TRAINING sites only; that single pick is the 'selected' score. All arms are also shown, but reading the best of them would be peeking",
+  "few_shot": {
+   "k": [
+    5,
+    10,
+    20
+   ],
+   "draws": 20,
+   "model": "logreg on sitez features, source + shots, the shots re-weighted to carry half the total weight; also 'target only' = logreg on the shots alone",
+   "split": "target groups split in two halves per draw (both halves must hold both classes); shots from half A, AUC on half B; zero-shot sitez model scored on the same half B for reference"
+  },
+  "self_train": {
+   "rounds": 3,
+   "thr": 0.9,
+   "max_frac_per_side": 0.25
+  },
+  "events": {
+   "bjtu": "date-grouped 3-fold (same folds as das_events.py, seed 0); features v2 (das_events, no level) and v3 (richer, this file); v2-vs-v3 chosen by inner date-grouped CV on the training days only; arms raw / self-train / per-day z (expected to HURT: each day holds 1-4 classes, so per-day z removes class information) / few-shot (shots from half of the held-out fold's recordings, scored on the other half)",
+   "campus": "leave-one-recording-out over the 4 classes with >= 2 recordings (car, fence, longboard, walk), 9-class prediction as in das_events.py; features: cell (v1 no-level), long-window (this file: 10 s x 21 channels of 5.1 m at 250 Hz incl. apparent speed in m/s), and both (pre-registered primary = both)"
+  }
+ },
+ "diagnosis": {
+  "same_feature_different_physics": {
+   "campus": {
+    "relpow_octaves_in_Hz": [
+     "312-625",
+     "625-1.25e+03",
+     "1.25e+03-2.5e+03",
+     "2.5e+03-5e+03",
+     "5e+03-1e+04"
+    ],
+    "window_s": 0.2048,
+    "lowest_resolvable_Hz": 4.88
+   },
+   "granada": {
+    "relpow_octaves_in_Hz": [
+     "3.91-7.81",
+     "7.81-15.6",
+     "15.6-31.2",
+     "31.2-62.5",
+     "62.5-125"
+    ],
+    "window_s": 10.0,
+    "lowest_resolvable_Hz": 0.1
+   },
+   "cfos": {
+    "relpow_octaves_in_Hz": [
+     "0.469-0.938",
+     "0.938-1.88",
+     "1.88-3.75",
+     "3.75-7.5",
+     "7.5-15"
+    ],
+    "window_s": 10.0,
+    "lowest_resolvable_Hz": 0.1
+   },
+   "xihua": {
+    "relpow_octaves_in_Hz": [
+     "78.1-156",
+     "156-312",
+     "312-625",
+     "625-1.25e+03",
+     "1.25e+03-2.5e+03"
+    ],
+    "window_s": 0.5,
+    "lowest_resolvable_Hz": 2.0
+   }
+  },
+  "units_and_preprocessing": {
+   "campus": "OptaSense 'Single Pulse' RawData int16 (phase-like, per-channel offsets ~-24,000 counts, no wraps seen), 20 kHz, 1.02 m channels; labels are bitmap cells; v1 used 0.2-s snippets of ONE channel",
+   "granada": "miniDAS float64 nanostrain (scale_factor 10), 250 Hz, gauge 10 m, 10 m channels; every file is one DETECTED event cut by the publisher's detector; negatives are pedestrian events",
+   "cfos": "float64 already processed by the authors (per channel ~zero mean, std ~0.2, |x| < 2): units unknown, 30 Hz, 40 channels of unknown spacing; negatives are EMPTY road (no event at all)",
+   "xihua": "raw phi-OTDR INTENSITY counts (Rayleigh backscatter level ~29,400 with fading), 5 kHz, one channel, 0.5-s rows; negatives are noise / hammering / rain / fan / '0samples'"
+  },
+  "v1_features_that_flip_direction": {
+   "relpow_0.0625-0.125nyq": {
+    "vehicle_HIGHER_at": [
+     "xihua"
+    ],
+    "vehicle_LOWER_at": [
+     "cfos"
+    ],
+    "auc": {
+     "campus": 0.57,
+     "granada": 0.503,
+     "cfos": 0.27,
+     "xihua": 0.647
+    }
+   },
+   "relpow_0.125-0.25nyq": {
+    "vehicle_HIGHER_at": [
+     "granada"
+    ],
+    "vehicle_LOWER_at": [
+     "cfos",
+     "xihua"
+    ],
+    "auc": {
+     "campus": 0.576,
+     "granada": 0.606,
+     "cfos": 0.285,
+     "xihua": 0.014
+    }
+   },
+   "centroid": {
+    "vehicle_HIGHER_at": [
+     "granada"
+    ],
+    "vehicle_LOWER_at": [
+     "cfos",
+     "xihua"
+    ],
+    "auc": {
+     "campus": 0.563,
+     "granada": 0.628,
+     "cfos": 0.266,
+     "xihua": 0.007
+    }
+   },
+   "slope": {
+    "vehicle_HIGHER_at": [
+     "cfos"
+    ],
+    "vehicle_LOWER_at": [
+     "xihua"
+    ],
+    "auc": {
+     "campus": 0.562,
+     "granada": 0.48,
+     "cfos": 0.654,
+     "xihua": 0.011
+    }
+   },
+   "rolloff85": {
+    "vehicle_HIGHER_at": [
+     "granada"
+    ],
+    "vehicle_LOWER_at": [
+     "cfos",
+     "xihua"
+    ],
+    "auc": {
+     "campus": 0.578,
+     "granada": 0.615,
+     "cfos": 0.375,
+     "xihua": 0.01
+    }
+   },
+   "env_std": {
+    "vehicle_HIGHER_at": [
+     "cfos",
+     "xihua"
+    ],
+    "vehicle_LOWER_at": [
+     "granada"
+    ],
+    "auc": {
+     "campus": 0.439,
+     "granada": 0.323,
+     "cfos": 0.604,
+     "xihua": 0.796
+    }
+   }
+  },
+  "v1_flip_count": "6 of 16 generic features point opposite ways at different sites",
+  "xihua_by_class": {
+   "rain": {
+    "files": 1,
+    "mean_level_counts": 29272,
+    "median_row_std_counts": 220.8,
+    "row_boundary_jump_over_within_step": 6.06,
+    "share_samples_at_ceiling_29990": 0.0,
+    "share_rows_dipping_below_20000": 0.0
+   },
+   "car": {
+    "files": 2,
+    "mean_level_counts": 24115,
+    "median_row_std_counts": 858.6,
+    "row_boundary_jump_over_within_step": 9.93,
+    "share_samples_at_ceiling_29990": 0.0,
+    "share_rows_dipping_below_20000": 0.402
+   },
+   "fan": {
+    "files": 1,
+    "mean_level_counts": 28181,
+    "median_row_std_counts": 528.7,
+    "row_boundary_jump_over_within_step": 8.94,
+    "share_samples_at_ceiling_29990": 0.0,
+    "share_rows_dipping_below_20000": 0.0
+   },
+   "label0": {
+    "files": 1,
+    "mean_level_counts": 17416,
+    "median_row_std_counts": 700.3,
+    "row_boundary_jump_over_within_step": 0.65,
+    "share_samples_at_ceiling_29990": 0.0,
+    "share_rows_dipping_below_20000": 0.811
+   },
+   "noise": {
+    "files": 16,
+    "mean_level_counts": 29416,
+    "median_row_std_counts": 37.7,
+    "row_boundary_jump_over_within_step": 0.79,
+    "share_samples_at_ceiling_29990": 0.0,
+    "share_rows_dipping_below_20000": 0.0
+   },
+   "hammer": {
+    "files": 22,
+    "mean_level_counts": 29362,
+    "median_row_std_counts": 64.1,
+    "row_boundary_jump_over_within_step": 0.75,
+    "share_samples_at_ceiling_29990": 0.0,
+    "share_rows_dipping_below_20000": 0.0
+   }
+  },
+  "xihua_reading": "Car rows sit 4,500-6,000 counts BELOW every other class's backscatter level, swing 13-23x more (40% of car rows dip below 20,000 counts; no other class except label0 does), and are NOT consecutive cuts of one record (jump between rows ~10x a normal sample step, vs ~0.8 for the continuous noise/hammer files). They come from a separate acquisition (other date, other operating point) and an intensity (not phase) phi-OTDR, whose response to strain is non-linear (fading). Inside Xihua the label is therefore 'which recording session', and the level alone separates it (v1 level-only AUC 0.97). Nothing learnt from strain/phase DAS at Brno, Granada or Tel Aviv can be expected to map onto it.",
+  "why_the_scores_inverted": [
+   "1. The v1 'generic' frequency axis is a fraction of Nyquist, so one feature is a different physical band at each site: the lowest octave is 312-625 Hz at campus, 78-156 Hz at Xihua, 3.9-7.8 Hz at Granada and 0.47-0.94 Hz at CFOS. 'Vehicle = more low-band share' is a statement about different physics at each site.",
+   "2. 'Not vehicle' means different things: other ACTIVE events at campus (walking, fence, longboard...), pedestrian EVENTS at Granada, an EMPTY road at CFOS, and noise/hammer/rain/fan at Xihua. Against hammering (impulsive, broadband) a car is the smoother, lower-frequency class; against an empty road it is the peakier, higher-energy class; against pedestrians it is the less impulsive one. Shape features therefore flip sign with the negative class.",
+   "3. Window cuts: 0.2 s (campus) and 0.5 s (Xihua) cannot contain a vehicle pass in the 1-20 Hz band (lowest resolvable frequency 5 Hz and 2 Hz); Granada windows are detector-triggered and centred on the event peak; CFOS windows were random. Envelope features (peak, active fraction) mean different things per cut.",
+   "4. Units / sensing: strain (Granada), phase-like raw counts (campus), author-normalised (CFOS), intensity with fading (Xihua). Strain vs strain-rate alone tilts every spectrum by f^2; intensity phi-OTDR is not even linear in strain. Per-site z-scoring removes offsets but not these shape changes.",
+   "5. Xihua's vehicle label is a session fingerprint (see xihua_by_class): leaving Xihua out, the model trained on the other three learns 'vehicle = relatively higher-frequency/flatter' (true-ish vs pedestrians and empty road), while Xihua's car session is the low-level, large-swing, low-frequency one -> AUC 0.07 (a consistent flip)."
+  ]
+ },
+ "four_site_generic": {
+  "loso": {
+   "logreg/raw": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.41551944444444444,
+     "balanced_accuracy": 0.4375,
+     "catch_rate": 0.03333333333333333,
+     "false_alarm_rate": 0.15833333333333333,
+     "called_vehicle_by_class": {
+      "car": 0.033,
+      "construction": 0.1,
+      "fence": 0.013,
+      "longboard": 0.204,
+      "manipulation": 0.776,
+      "openclose": 0.155,
+      "regular": 0.0,
+      "running": 0.25,
+      "walk": 0.022
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.5007430555555555,
+     "balanced_accuracy": 0.5,
+     "catch_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "called_vehicle_by_class": {
+      "Bus": 0.0,
+      "Car": 0.0,
+      "Pedestrian": 0.0
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.3811833333333333,
+     "balanced_accuracy": 0.49916666666666665,
+     "catch_rate": 0.9983333333333333,
+     "false_alarm_rate": 1.0,
+     "called_vehicle_by_class": {
+      "empty": 1.0,
+      "vehicle": 0.998
+     }
+    },
+    "xihua": {
+     "n": 1200,
+     "roc_auc": 0.04784444444444445,
+     "balanced_accuracy": 0.3725,
+     "catch_rate": 0.0,
+     "false_alarm_rate": 0.255,
+     "called_vehicle_by_class": {
+      "car": 0.0,
+      "fan": 0.0,
+      "hammer": 0.006,
+      "label0": 1.0,
+      "noise": 0.533,
+      "rain": 0.0
+     }
+    },
+    "mean_auc": 0.3363225694444444
+   },
+   "logreg/sitez": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.4585416666666667,
+     "balanced_accuracy": 0.4425,
+     "catch_rate": 0.255,
+     "false_alarm_rate": 0.37,
+     "called_vehicle_by_class": {
+      "car": 0.255,
+      "construction": 0.48,
+      "fence": 0.077,
+      "longboard": 0.51,
+      "manipulation": 0.897,
+      "openclose": 0.517,
+      "regular": 0.0,
+      "running": 0.562,
+      "walk": 0.303
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.4369597222222221,
+     "balanced_accuracy": 0.4766666666666667,
+     "catch_rate": 0.38166666666666665,
+     "false_alarm_rate": 0.42833333333333334,
+     "called_vehicle_by_class": {
+      "Bus": 0.562,
+      "Car": 0.315,
+      "Pedestrian": 0.428
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.40463611111111114,
+     "balanced_accuracy": 0.44416666666666665,
+     "catch_rate": 0.2783333333333333,
+     "false_alarm_rate": 0.39,
+     "called_vehicle_by_class": {
+      "empty": 0.39,
+      "vehicle": 0.278
+     }
+    },
+    "xihua": {
+     "n": 1200,
+     "roc_auc": 0.18981666666666666,
+     "balanced_accuracy": 0.27166666666666667,
+     "catch_rate": 0.09666666666666666,
+     "false_alarm_rate": 0.5533333333333333,
+     "called_vehicle_by_class": {
+      "car": 0.097,
+      "fan": 0.333,
+      "hammer": 0.432,
+      "label0": 0.05,
+      "noise": 0.764,
+      "rain": 0.0
+     }
+    },
+    "mean_auc": 0.3724885416666667
+   },
+   "logreg/coral": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.4336916666666667,
+     "balanced_accuracy": 0.4458333333333333,
+     "catch_rate": 0.22333333333333333,
+     "false_alarm_rate": 0.33166666666666667,
+     "called_vehicle_by_class": {
+      "car": 0.223,
+      "construction": 0.4,
+      "fence": 0.077,
+      "longboard": 0.469,
+      "manipulation": 0.862,
+      "openclose": 0.517,
+      "regular": 0.045,
+      "running": 0.375,
+      "walk": 0.236
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.42972638888888887,
+     "balanced_accuracy": 0.4558333333333333,
+     "catch_rate": 0.45666666666666667,
+     "false_alarm_rate": 0.545,
+     "called_vehicle_by_class": {
+      "Bus": 0.685,
+      "Car": 0.372,
+      "Pedestrian": 0.545
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.4241305555555555,
+     "balanced_accuracy": 0.4383333333333333,
+     "catch_rate": 0.5266666666666666,
+     "false_alarm_rate": 0.65,
+     "called_vehicle_by_class": {
+      "empty": 0.65,
+      "vehicle": 0.527
+     }
+    },
+    "xihua": {
+     "n": 1200,
+     "roc_auc": 0.24368055555555557,
+     "balanced_accuracy": 0.30333333333333334,
+     "catch_rate": 0.25166666666666665,
+     "false_alarm_rate": 0.645,
+     "called_vehicle_by_class": {
+      "car": 0.252,
+      "fan": 0.667,
+      "hammer": 0.535,
+      "label0": 0.1,
+      "noise": 0.841,
+      "rain": 0.0
+     }
+    },
+    "mean_auc": 0.3828072916666666
+   },
+   "logreg/selftrain": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.4566611111111111,
+     "balanced_accuracy": 0.4491666666666667,
+     "catch_rate": 0.25333333333333335,
+     "false_alarm_rate": 0.355,
+     "called_vehicle_by_class": {
+      "car": 0.253,
+      "construction": 0.4,
+      "fence": 0.077,
+      "longboard": 0.5,
+      "manipulation": 0.897,
+      "openclose": 0.517,
+      "regular": 0.0,
+      "running": 0.562,
+      "walk": 0.258
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.4373347222222222,
+     "balanced_accuracy": 0.4775,
+     "catch_rate": 0.37,
+     "false_alarm_rate": 0.415,
+     "called_vehicle_by_class": {
+      "Bus": 0.525,
+      "Car": 0.313,
+      "Pedestrian": 0.415
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.40350833333333336,
+     "balanced_accuracy": 0.44833333333333336,
+     "catch_rate": 0.315,
+     "false_alarm_rate": 0.41833333333333333,
+     "called_vehicle_by_class": {
+      "empty": 0.418,
+      "vehicle": 0.315
+     }
+    },
+    "xihua": {
+     "n": 1200,
+     "roc_auc": 0.18981666666666666,
+     "balanced_accuracy": 0.27166666666666667,
+     "catch_rate": 0.09666666666666666,
+     "false_alarm_rate": 0.5533333333333333,
+     "called_vehicle_by_class": {
+      "car": 0.097,
+      "fan": 0.333,
+      "hammer": 0.432,
+      "label0": 0.05,
+      "noise": 0.764,
+      "rain": 0.0
+     }
+    },
+    "mean_auc": 0.37183020833333336
+   },
+   "hgb/raw": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.41010833333333335,
+     "balanced_accuracy": 0.4716666666666667,
+     "catch_rate": 0.006666666666666667,
+     "false_alarm_rate": 0.06333333333333334,
+     "called_vehicle_by_class": {
+      "car": 0.007,
+      "construction": 0.0,
+      "fence": 0.0,
+      "longboard": 0.061,
+      "manipulation": 0.466,
+      "openclose": 0.069,
+      "regular": 0.0,
+      "running": 0.021,
+      "walk": 0.0
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.4665958333333333,
+     "balanced_accuracy": 0.4308333333333333,
+     "catch_rate": 0.13166666666666665,
+     "false_alarm_rate": 0.27,
+     "called_vehicle_by_class": {
+      "Bus": 0.167,
+      "Car": 0.119,
+      "Pedestrian": 0.27
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.5444805555555556,
+     "balanced_accuracy": 0.5,
+     "catch_rate": 1.0,
+     "false_alarm_rate": 1.0,
+     "called_vehicle_by_class": {
+      "empty": 1.0,
+      "vehicle": 1.0
+     }
+    },
+    "xihua": {
+     "n": 1200,
+     "roc_auc": 0.026280555555555557,
+     "balanced_accuracy": 0.14083333333333334,
+     "catch_rate": 0.021666666666666667,
+     "false_alarm_rate": 0.74,
+     "called_vehicle_by_class": {
+      "car": 0.022,
+      "fan": 0.0,
+      "hammer": 0.787,
+      "label0": 0.0,
+      "noise": 0.752,
+      "rain": 0.0
+     }
+    },
+    "mean_auc": 0.3618663194444445
+   },
+   "hgb/sitez": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.4270805555555556,
+     "balanced_accuracy": 0.4525,
+     "catch_rate": 0.4216666666666667,
+     "false_alarm_rate": 0.5166666666666667,
+     "called_vehicle_by_class": {
+      "car": 0.422,
+      "construction": 0.4,
+      "fence": 0.432,
+      "longboard": 0.459,
+      "manipulation": 0.914,
+      "openclose": 0.466,
+      "regular": 0.386,
+      "running": 0.667,
+      "walk": 0.551
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.39017083333333336,
+     "balanced_accuracy": 0.44499999999999995,
+     "catch_rate": 0.11833333333333333,
+     "false_alarm_rate": 0.22833333333333333,
+     "called_vehicle_by_class": {
+      "Bus": 0.08,
+      "Car": 0.132,
+      "Pedestrian": 0.228
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.5962111111111111,
+     "balanced_accuracy": 0.5066666666666667,
+     "catch_rate": 0.215,
+     "false_alarm_rate": 0.20166666666666666,
+     "called_vehicle_by_class": {
+      "empty": 0.202,
+      "vehicle": 0.215
+     }
+    },
+    "xihua": {
+     "n": 1200,
+     "roc_auc": 0.06633055555555556,
+     "balanced_accuracy": 0.2733333333333333,
+     "catch_rate": 0.02,
+     "false_alarm_rate": 0.47333333333333333,
+     "called_vehicle_by_class": {
+      "car": 0.02,
+      "fan": 0.0,
+      "hammer": 0.322,
+      "label0": 0.9,
+      "noise": 0.646,
+      "rain": 0.5
+     }
+    },
+    "mean_auc": 0.3699482638888889
+   },
+   "hgb/coral": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.5622791666666667,
+     "balanced_accuracy": 0.5241666666666667,
+     "catch_rate": 0.24,
+     "false_alarm_rate": 0.19166666666666668,
+     "called_vehicle_by_class": {
+      "car": 0.24,
+      "construction": 0.32,
+      "fence": 0.129,
+      "longboard": 0.184,
+      "manipulation": 0.086,
+      "openclose": 0.293,
+      "regular": 0.068,
+      "running": 0.188,
+      "walk": 0.303
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.49953611111111107,
+     "balanced_accuracy": 0.5075000000000001,
+     "catch_rate": 0.365,
+     "false_alarm_rate": 0.35,
+     "called_vehicle_by_class": {
+      "Bus": 0.5,
+      "Car": 0.315,
+      "Pedestrian": 0.35
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.5253722222222222,
+     "balanced_accuracy": 0.5141666666666667,
+     "catch_rate": 0.6283333333333333,
+     "false_alarm_rate": 0.6,
+     "called_vehicle_by_class": {
+      "empty": 0.6,
+      "vehicle": 0.628
+     }
+    },
+    "xihua": {
+     "n": 1200,
+     "roc_auc": 0.5587861111111111,
+     "balanced_accuracy": 0.5708333333333333,
+     "catch_rate": 0.6266666666666667,
+     "false_alarm_rate": 0.485,
+     "called_vehicle_by_class": {
+      "car": 0.627,
+      "fan": 0.0,
+      "hammer": 0.204,
+      "label0": 1.0,
+      "noise": 0.825,
+      "rain": 0.5
+     }
+    },
+    "mean_auc": 0.5364934027777778
+   },
+   "hgb/selftrain": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.42670833333333336,
+     "balanced_accuracy": 0.44,
+     "catch_rate": 0.36,
+     "false_alarm_rate": 0.48,
+     "called_vehicle_by_class": {
+      "car": 0.36,
+      "construction": 0.46,
+      "fence": 0.31,
+      "longboard": 0.469,
+      "manipulation": 0.931,
+      "openclose": 0.552,
+      "regular": 0.25,
+      "running": 0.688,
+      "walk": 0.461
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.39840416666666667,
+     "balanced_accuracy": 0.4433333333333333,
+     "catch_rate": 0.15333333333333332,
+     "false_alarm_rate": 0.26666666666666666,
+     "called_vehicle_by_class": {
+      "Bus": 0.13,
+      "Car": 0.162,
+      "Pedestrian": 0.267
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.6204472222222222,
+     "balanced_accuracy": 0.5141666666666667,
+     "catch_rate": 0.28,
+     "false_alarm_rate": 0.25166666666666665,
+     "called_vehicle_by_class": {
+      "empty": 0.252,
+      "vehicle": 0.28
+     }
+    },
+    "xihua": {
+     "n": 1200,
+     "roc_auc": 0.023058333333333354,
+     "balanced_accuracy": 0.2633333333333333,
+     "catch_rate": 0.008333333333333333,
+     "false_alarm_rate": 0.4816666666666667,
+     "called_vehicle_by_class": {
+      "car": 0.008,
+      "fan": 0.0,
+      "hammer": 0.301,
+      "label0": 1.0,
+      "noise": 0.691,
+      "rain": 0.0
+     }
+    },
+    "mean_auc": 0.3671545138888889
+   }
+  },
+  "loso_auc": {
+   "logreg/raw": {
+    "campus": 0.416,
+    "granada": 0.501,
+    "cfos": 0.381,
+    "xihua": 0.048,
+    "mean": 0.336
+   },
+   "logreg/sitez": {
+    "campus": 0.459,
+    "granada": 0.437,
+    "cfos": 0.405,
+    "xihua": 0.19,
+    "mean": 0.372
+   },
+   "logreg/coral": {
+    "campus": 0.434,
+    "granada": 0.43,
+    "cfos": 0.424,
+    "xihua": 0.244,
+    "mean": 0.383
+   },
+   "logreg/selftrain": {
+    "campus": 0.457,
+    "granada": 0.437,
+    "cfos": 0.404,
+    "xihua": 0.19,
+    "mean": 0.372
+   },
+   "hgb/raw": {
+    "campus": 0.41,
+    "granada": 0.467,
+    "cfos": 0.544,
+    "xihua": 0.026,
+    "mean": 0.362
+   },
+   "hgb/sitez": {
+    "campus": 0.427,
+    "granada": 0.39,
+    "cfos": 0.596,
+    "xihua": 0.066,
+    "mean": 0.37
+   },
+   "hgb/coral": {
+    "campus": 0.562,
+    "granada": 0.5,
+    "cfos": 0.525,
+    "xihua": 0.559,
+    "mean": 0.536
+   },
+   "hgb/selftrain": {
+    "campus": 0.427,
+    "granada": 0.398,
+    "cfos": 0.62,
+    "xihua": 0.023,
+    "mean": 0.367
+   }
+  },
+  "selected": {
+   "campus": {
+    "pick": "logreg/raw",
+    "inner_auc": {
+     "logreg/raw": 0.6255828703703704,
+     "logreg/sitez": 0.3766189814814815,
+     "logreg/coral": 0.4186449074074074,
+     "logreg/selftrain": 0.3719587962962963,
+     "hgb/raw": 0.2718532407407407,
+     "hgb/sitez": 0.3928097222222222,
+     "hgb/coral": 0.5081291666666666,
+     "hgb/selftrain": 0.33908888888888894
+    },
+    "held_out": {
+     "n": 1200,
+     "roc_auc": 0.41551944444444444,
+     "balanced_accuracy": 0.4375,
+     "catch_rate": 0.03333333333333333,
+     "false_alarm_rate": 0.15833333333333333
+    }
+   },
+   "granada": {
+    "pick": "hgb/coral",
+    "inner_auc": {
+     "logreg/raw": 0.3133898148148148,
+     "logreg/sitez": 0.31408055555555553,
+     "logreg/coral": 0.3761018518518518,
+     "logreg/selftrain": 0.29362222222222223,
+     "hgb/raw": 0.29700000000000004,
+     "hgb/sitez": 0.3562981481481482,
+     "hgb/coral": 0.5761259259259258,
+     "hgb/selftrain": 0.3193027777777778
+    },
+    "held_out": {
+     "n": 1200,
+     "roc_auc": 0.49953611111111107,
+     "balanced_accuracy": 0.5075000000000001,
+     "catch_rate": 0.365,
+     "false_alarm_rate": 0.35
+    }
+   },
+   "cfos": {
+    "pick": "hgb/coral",
+    "inner_auc": {
+     "logreg/raw": 0.3427736111111111,
+     "logreg/sitez": 0.39706712962962953,
+     "logreg/coral": 0.36738194444444444,
+     "logreg/selftrain": 0.42563379629629633,
+     "hgb/raw": 0.3252662037037037,
+     "hgb/sitez": 0.31638379629629626,
+     "hgb/coral": 0.5070282407407407,
+     "hgb/selftrain": 0.3055995370370371
+    },
+    "held_out": {
+     "n": 1200,
+     "roc_auc": 0.5253722222222222,
+     "balanced_accuracy": 0.5141666666666667,
+     "catch_rate": 0.6283333333333333,
+     "false_alarm_rate": 0.6
+    }
+   },
+   "xihua": {
+    "pick": "hgb/selftrain",
+    "inner_auc": {
+     "logreg/raw": 0.44957453703703704,
+     "logreg/sitez": 0.5258773148148148,
+     "logreg/coral": 0.4822152777777778,
+     "logreg/selftrain": 0.5296375,
+     "hgb/raw": 0.49140416666666664,
+     "hgb/sitez": 0.506049537037037,
+     "hgb/coral": 0.47773611111111114,
+     "hgb/selftrain": 0.5337356481481481
+    },
+    "held_out": {
+     "n": 1200,
+     "roc_auc": 0.023058333333333354,
+     "balanced_accuracy": 0.2633333333333333,
+     "catch_rate": 0.008333333333333333,
+     "false_alarm_rate": 0.4816666666666667
+    }
+   },
+   "mean_auc": 0.3658715277777778
+  },
+  "few_shot": {
+   "campus": {
+    "k=5": {
+     "source_plus_shots": {
+      "mean": 0.42441327456746175,
+      "sd": 0.0804478142304187,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.417039995722294,
+      "sd": 0.10350486265028179,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.3968997611661125,
+      "sd": 0.1063963153515439,
+      "draws": 20
+     }
+    },
+    "k=10": {
+     "source_plus_shots": {
+      "mean": 0.4540471309841271,
+      "sd": 0.09723105653813413,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.4828155557456535,
+      "sd": 0.12829285207307567,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.3968997611661125,
+      "sd": 0.1063963153515439,
+      "draws": 20
+     }
+    },
+    "k=20": {
+     "source_plus_shots": {
+      "mean": 0.44416589543335927,
+      "sd": 0.09713390558449148,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.45452895065917504,
+      "sd": 0.11320908610382185,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.3968997611661125,
+      "sd": 0.1063963153515439,
+      "draws": 20
+     }
+    }
+   },
+   "granada": {
+    "k=5": {
+     "source_plus_shots": {
+      "mean": 0.5840542251040735,
+      "sd": 0.07172578179385555,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.6246099866907144,
+      "sd": 0.0679603629421629,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.4429312132385023,
+      "sd": 0.04941065134589993,
+      "draws": 20
+     }
+    },
+    "k=10": {
+     "source_plus_shots": {
+      "mean": 0.5894369567080817,
+      "sd": 0.0780235816539321,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.6090905773669982,
+      "sd": 0.0783204689242375,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.4429312132385023,
+      "sd": 0.04941065134589993,
+      "draws": 20
+     }
+    },
+    "k=20": {
+     "source_plus_shots": {
+      "mean": 0.6249524916000603,
+      "sd": 0.06571051700053793,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.6499959335891274,
+      "sd": 0.04277204360193081,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.4429312132385023,
+      "sd": 0.04941065134589993,
+      "draws": 20
+     }
+    }
+   },
+   "cfos": {
+    "k=5": {
+     "source_plus_shots": {
+      "mean": 0.6312633396184478,
+      "sd": 0.09479571313133117,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.6551146444514505,
+      "sd": 0.09047696471819952,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.40691299951070486,
+      "sd": 0.02414402623412717,
+      "draws": 20
+     }
+    },
+    "k=10": {
+     "source_plus_shots": {
+      "mean": 0.6412502463167911,
+      "sd": 0.06255130916400886,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.6691783105941729,
+      "sd": 0.06201846485048984,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.40691299951070486,
+      "sd": 0.02414402623412717,
+      "draws": 20
+     }
+    },
+    "k=20": {
+     "source_plus_shots": {
+      "mean": 0.643217344576722,
+      "sd": 0.08137880568655637,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.6632383883772026,
+      "sd": 0.07138941177423366,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.40691299951070486,
+      "sd": 0.02414402623412717,
+      "draws": 20
+     }
+    }
+   },
+   "xihua": {
+    "k=5": {
+     "source_plus_shots": {
+      "mean": 0.9814796492776022,
+      "sd": 0.012422669392765649,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.9916254509942508,
+      "sd": 0.013538123878467463,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.19349109154885238,
+      "sd": 0.025574056532463887,
+      "draws": 20
+     }
+    },
+    "k=10": {
+     "source_plus_shots": {
+      "mean": 0.9868741104239621,
+      "sd": 0.01183593074450001,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.9947170932043022,
+      "sd": 0.002923184277227127,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.19349109154885238,
+      "sd": 0.025574056532463887,
+      "draws": 20
+     }
+    },
+    "k=20": {
+     "source_plus_shots": {
+      "mean": 0.9921301628135211,
+      "sd": 0.008444103962226565,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.9958513610227895,
+      "sd": 0.0024279537448272962,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.19349109154885238,
+      "sd": 0.025574056532463887,
+      "draws": 20
+     }
+    }
+   },
+   "mean_k=5": {
+    "source_plus_shots": 0.6553026221418963,
+    "target_only": 0.6720975194646774,
+    "zero_shot_same_half": 0.360058766366043
+   },
+   "mean_k=10": {
+    "source_plus_shots": 0.6679021111082405,
+    "target_only": 0.6889503842277818,
+    "zero_shot_same_half": 0.360058766366043
+   },
+   "mean_k=20": {
+    "source_plus_shots": 0.6761164736059156,
+    "target_only": 0.6909036584120736,
+    "zero_shot_same_half": 0.360058766366043
+   }
+  },
+  "counts": {
+   "campus": {
+    "vehicle": 600,
+    "not": 600,
+    "groups": 16
+   },
+   "granada": {
+    "vehicle": 600,
+    "not": 600,
+    "groups": 14
+   },
+   "cfos": {
+    "vehicle": 600,
+    "not": 600,
+    "groups": 56
+   },
+   "xihua": {
+    "vehicle": 600,
+    "not": 600,
+    "groups": 43
+   }
+  }
+ },
+ "hf_snippet_pair": {
+  "loso_auc": {
+   "logreg/raw": {
+    "campus": 0.513,
+    "xihua": 0.051,
+    "mean": 0.282
+   },
+   "logreg/sitez": {
+    "campus": 0.474,
+    "xihua": 0.092,
+    "mean": 0.283
+   },
+   "logreg/coral": {
+    "campus": 0.416,
+    "xihua": 0.263,
+    "mean": 0.34
+   },
+   "logreg/selftrain": {
+    "campus": 0.486,
+    "xihua": 0.097,
+    "mean": 0.292
+   },
+   "hgb/raw": {
+    "campus": 0.391,
+    "xihua": 0.032,
+    "mean": 0.211
+   },
+   "hgb/sitez": {
+    "campus": 0.424,
+    "xihua": 0.016,
+    "mean": 0.22
+   },
+   "hgb/coral": {
+    "campus": 0.418,
+    "xihua": 0.544,
+    "mean": 0.481
+   },
+   "hgb/selftrain": {
+    "campus": 0.439,
+    "xihua": 0.011,
+    "mean": 0.225
+   }
+  },
+  "few_shot": {
+   "campus": {
+    "k=5": {
+     "source_plus_shots": {
+      "mean": 0.42779898402787636,
+      "sd": 0.08438305674070526,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.4371311519357232,
+      "sd": 0.11373447609425516,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.4008607367363731,
+      "sd": 0.11000506345555133,
+      "draws": 20
+     }
+    },
+    "k=10": {
+     "source_plus_shots": {
+      "mean": 0.4213912766796918,
+      "sd": 0.09543365697663744,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.4614290198997459,
+      "sd": 0.14967196077195788,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.4008607367363731,
+      "sd": 0.11000506345555133,
+      "draws": 20
+     }
+    },
+    "k=20": {
+     "source_plus_shots": {
+      "mean": 0.41233945248294307,
+      "sd": 0.09086995367528468,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.45715109134183407,
+      "sd": 0.12089683900996362,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.4008607367363731,
+      "sd": 0.11000506345555133,
+      "draws": 20
+     }
+    }
+   },
+   "xihua": {
+    "k=5": {
+     "source_plus_shots": {
+      "mean": 0.8398933506360958,
+      "sd": 0.09474401349926237,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.9975415165657784,
+      "sd": 0.001617640750469593,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.09176664820230027,
+      "sd": 0.00985532478431573,
+      "draws": 20
+     }
+    },
+    "k=10": {
+     "source_plus_shots": {
+      "mean": 0.9094038583539765,
+      "sd": 0.04753098182647567,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.9977281895715079,
+      "sd": 0.001398076410743925,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.09176664820230027,
+      "sd": 0.00985532478431573,
+      "draws": 20
+     }
+    },
+    "k=20": {
+     "source_plus_shots": {
+      "mean": 0.9587582227632321,
+      "sd": 0.029756867190385766,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.9976593817266715,
+      "sd": 0.0014123647739610358,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.09176664820230027,
+      "sd": 0.00985532478431573,
+      "draws": 20
+     }
+    }
+   },
+   "mean_k=5": {
+    "source_plus_shots": 0.6338461673319861,
+    "target_only": 0.7173363342507508,
+    "zero_shot_same_half": 0.2463136924693367
+   },
+   "mean_k=10": {
+    "source_plus_shots": 0.6653975675168342,
+    "target_only": 0.7295786047356269,
+    "zero_shot_same_half": 0.2463136924693367
+   },
+   "mean_k=20": {
+    "source_plus_shots": 0.6855488376230876,
+    "target_only": 0.7274052365342527,
+    "zero_shot_same_half": 0.2463136924693367
+   }
+  }
+ },
+ "track_a": {
+  "features": [
+   "relpow_0.1-0.3Hz",
+   "relpow_0.3-0.6Hz",
+   "relpow_0.6-1.2Hz",
+   "spec_slope",
+   "env_peak_over_median",
+   "env_active_frac",
+   "env_kurtosis",
+   "onset_rise",
+   "wave_kurtosis",
+   "spatial_extent",
+   "spatial_contrast",
+   "moveout_r2",
+   "moveout_spearman",
+   "slant_stack_gain",
+   "lag_sign_consistency",
+   "adjacent_env_xcorr",
+   "adjacent_wave_corr0",
+   "fk_offzero_share",
+   "centre_vs_patch_energy"
+  ],
+  "counts": {
+   "campus": {
+    "vehicle": 600,
+    "not": 600,
+    "groups": 16
+   },
+   "granada": {
+    "vehicle": 600,
+    "not": 600,
+    "groups": 14
+   },
+   "cfos": {
+    "vehicle": 600,
+    "not": 600,
+    "groups": 56
+   }
+  },
+  "campus_recordings_missing": [],
+  "loso": {
+   "logreg/raw": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.5113916666666666,
+     "balanced_accuracy": 0.5516666666666666,
+     "catch_rate": 0.6483333333333333,
+     "false_alarm_rate": 0.545,
+     "called_vehicle_by_class": {
+      "car": 0.648,
+      "construction": 0.039,
+      "fence": 0.883,
+      "longboard": 0.132,
+      "manipulation": 0.946,
+      "openclose": 0.904,
+      "regular": 0.674,
+      "running": 0.019,
+      "walk": 0.558
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.4638222222222222,
+     "balanced_accuracy": 0.5,
+     "catch_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "called_vehicle_by_class": {
+      "Bus": 0.0,
+      "Car": 0.0,
+      "Pedestrian": 0.0
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.34519444444444447,
+     "balanced_accuracy": 0.4691666666666666,
+     "catch_rate": 0.07,
+     "false_alarm_rate": 0.13166666666666665,
+     "called_vehicle_by_class": {
+      "empty": 0.132,
+      "vehicle": 0.07
+     }
+    },
+    "mean_auc": 0.4401361111111111
+   },
+   "logreg/sitez": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.6391499999999999,
+     "balanced_accuracy": 0.6508333333333334,
+     "catch_rate": 0.8966666666666666,
+     "false_alarm_rate": 0.595,
+     "called_vehicle_by_class": {
+      "car": 0.897,
+      "construction": 0.098,
+      "fence": 0.855,
+      "longboard": 0.236,
+      "manipulation": 0.946,
+      "openclose": 0.788,
+      "regular": 0.767,
+      "running": 0.673,
+      "walk": 0.432
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.48704166666666665,
+     "balanced_accuracy": 0.48916666666666664,
+     "catch_rate": 0.49,
+     "false_alarm_rate": 0.5116666666666667,
+     "called_vehicle_by_class": {
+      "Bus": 0.448,
+      "Car": 0.504,
+      "Pedestrian": 0.512
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.5126833333333334,
+     "balanced_accuracy": 0.4975,
+     "catch_rate": 0.2633333333333333,
+     "false_alarm_rate": 0.2683333333333333,
+     "called_vehicle_by_class": {
+      "empty": 0.268,
+      "vehicle": 0.263
+     }
+    },
+    "mean_auc": 0.5462916666666666
+   },
+   "logreg/coral": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.5630138888888889,
+     "balanced_accuracy": 0.5766666666666667,
+     "catch_rate": 0.6466666666666666,
+     "false_alarm_rate": 0.49333333333333335,
+     "called_vehicle_by_class": {
+      "car": 0.647,
+      "construction": 0.0,
+      "fence": 0.69,
+      "longboard": 0.283,
+      "manipulation": 0.929,
+      "openclose": 0.692,
+      "regular": 0.628,
+      "running": 0.346,
+      "walk": 0.347
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.49329166666666674,
+     "balanced_accuracy": 0.4925,
+     "catch_rate": 0.475,
+     "false_alarm_rate": 0.49,
+     "called_vehicle_by_class": {
+      "Bus": 0.448,
+      "Car": 0.484,
+      "Pedestrian": 0.49
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.4997916666666667,
+     "balanced_accuracy": 0.48083333333333333,
+     "catch_rate": 0.465,
+     "false_alarm_rate": 0.5033333333333333,
+     "called_vehicle_by_class": {
+      "empty": 0.503,
+      "vehicle": 0.465
+     }
+    },
+    "mean_auc": 0.5186990740740741
+   },
+   "logreg/selftrain": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.6391499999999999,
+     "balanced_accuracy": 0.6508333333333334,
+     "catch_rate": 0.8966666666666666,
+     "false_alarm_rate": 0.595,
+     "called_vehicle_by_class": {
+      "car": 0.897,
+      "construction": 0.098,
+      "fence": 0.855,
+      "longboard": 0.236,
+      "manipulation": 0.946,
+      "openclose": 0.788,
+      "regular": 0.767,
+      "running": 0.673,
+      "walk": 0.432
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.4929972222222222,
+     "balanced_accuracy": 0.49416666666666664,
+     "catch_rate": 0.5033333333333333,
+     "false_alarm_rate": 0.515,
+     "called_vehicle_by_class": {
+      "Bus": 0.468,
+      "Car": 0.516,
+      "Pedestrian": 0.515
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.5121555555555555,
+     "balanced_accuracy": 0.4991666666666667,
+     "catch_rate": 0.27,
+     "false_alarm_rate": 0.27166666666666667,
+     "called_vehicle_by_class": {
+      "empty": 0.272,
+      "vehicle": 0.27
+     }
+    },
+    "mean_auc": 0.5481009259259259
+   },
+   "hgb/raw": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.44074444444444444,
+     "balanced_accuracy": 0.4816666666666667,
+     "catch_rate": 0.20666666666666667,
+     "false_alarm_rate": 0.24333333333333335,
+     "called_vehicle_by_class": {
+      "car": 0.207,
+      "construction": 0.059,
+      "fence": 0.303,
+      "longboard": 0.142,
+      "manipulation": 0.036,
+      "openclose": 0.673,
+      "regular": 0.279,
+      "running": 0.019,
+      "walk": 0.358
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.4866902777777778,
+     "balanced_accuracy": 0.49833333333333335,
+     "catch_rate": 0.006666666666666667,
+     "false_alarm_rate": 0.01,
+     "called_vehicle_by_class": {
+      "Bus": 0.006,
+      "Car": 0.007,
+      "Pedestrian": 0.01
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.4241861111111111,
+     "balanced_accuracy": 0.455,
+     "catch_rate": 0.36,
+     "false_alarm_rate": 0.45,
+     "called_vehicle_by_class": {
+      "empty": 0.45,
+      "vehicle": 0.36
+     }
+    },
+    "mean_auc": 0.4505402777777778
+   },
+   "hgb/sitez": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.4910833333333333,
+     "balanced_accuracy": 0.5183333333333333,
+     "catch_rate": 0.5216666666666666,
+     "false_alarm_rate": 0.485,
+     "called_vehicle_by_class": {
+      "car": 0.522,
+      "construction": 0.373,
+      "fence": 0.634,
+      "longboard": 0.425,
+      "manipulation": 0.804,
+      "openclose": 0.712,
+      "regular": 0.326,
+      "running": 0.288,
+      "walk": 0.253
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.4972375,
+     "balanced_accuracy": 0.5083333333333333,
+     "catch_rate": 0.38333333333333336,
+     "false_alarm_rate": 0.36666666666666664,
+     "called_vehicle_by_class": {
+      "Bus": 0.299,
+      "Car": 0.413,
+      "Pedestrian": 0.367
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.5093027777777778,
+     "balanced_accuracy": 0.49083333333333334,
+     "catch_rate": 0.42,
+     "false_alarm_rate": 0.43833333333333335,
+     "called_vehicle_by_class": {
+      "empty": 0.438,
+      "vehicle": 0.42
+     }
+    },
+    "mean_auc": 0.49920787037037034
+   },
+   "hgb/coral": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.5390222222222223,
+     "balanced_accuracy": 0.54,
+     "catch_rate": 0.37166666666666665,
+     "false_alarm_rate": 0.2916666666666667,
+     "called_vehicle_by_class": {
+      "car": 0.372,
+      "construction": 0.078,
+      "fence": 0.49,
+      "longboard": 0.16,
+      "manipulation": 0.554,
+      "openclose": 0.423,
+      "regular": 0.233,
+      "running": 0.154,
+      "walk": 0.126
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.5623458333333333,
+     "balanced_accuracy": 0.525,
+     "catch_rate": 0.43,
+     "false_alarm_rate": 0.38,
+     "called_vehicle_by_class": {
+      "Bus": 0.409,
+      "Car": 0.437,
+      "Pedestrian": 0.38
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.5006638888888889,
+     "balanced_accuracy": 0.5041666666666667,
+     "catch_rate": 0.405,
+     "false_alarm_rate": 0.39666666666666667,
+     "called_vehicle_by_class": {
+      "empty": 0.397,
+      "vehicle": 0.405
+     }
+    },
+    "mean_auc": 0.5340106481481482
+   },
+   "hgb/selftrain": {
+    "campus": {
+     "n": 1200,
+     "roc_auc": 0.4921555555555555,
+     "balanced_accuracy": 0.5266666666666666,
+     "catch_rate": 0.5766666666666667,
+     "false_alarm_rate": 0.5233333333333333,
+     "called_vehicle_by_class": {
+      "car": 0.577,
+      "construction": 0.333,
+      "fence": 0.759,
+      "longboard": 0.509,
+      "manipulation": 1.0,
+      "openclose": 0.635,
+      "regular": 0.349,
+      "running": 0.077,
+      "walk": 0.263
+     }
+    },
+    "granada": {
+     "n": 1200,
+     "roc_auc": 0.5177069444444444,
+     "balanced_accuracy": 0.5091666666666667,
+     "catch_rate": 0.4666666666666667,
+     "false_alarm_rate": 0.4483333333333333,
+     "called_vehicle_by_class": {
+      "Bus": 0.377,
+      "Car": 0.498,
+      "Pedestrian": 0.448
+     }
+    },
+    "cfos": {
+     "n": 1200,
+     "roc_auc": 0.5419666666666667,
+     "balanced_accuracy": 0.505,
+     "catch_rate": 0.25333333333333335,
+     "false_alarm_rate": 0.24333333333333335,
+     "called_vehicle_by_class": {
+      "empty": 0.243,
+      "vehicle": 0.253
+     }
+    },
+    "mean_auc": 0.5172763888888888
+   }
+  },
+  "loso_auc": {
+   "logreg/raw": {
+    "campus": 0.511,
+    "granada": 0.464,
+    "cfos": 0.345,
+    "mean": 0.44
+   },
+   "logreg/sitez": {
+    "campus": 0.639,
+    "granada": 0.487,
+    "cfos": 0.513,
+    "mean": 0.546
+   },
+   "logreg/coral": {
+    "campus": 0.563,
+    "granada": 0.493,
+    "cfos": 0.5,
+    "mean": 0.519
+   },
+   "logreg/selftrain": {
+    "campus": 0.639,
+    "granada": 0.493,
+    "cfos": 0.512,
+    "mean": 0.548
+   },
+   "hgb/raw": {
+    "campus": 0.441,
+    "granada": 0.487,
+    "cfos": 0.424,
+    "mean": 0.451
+   },
+   "hgb/sitez": {
+    "campus": 0.491,
+    "granada": 0.497,
+    "cfos": 0.509,
+    "mean": 0.499
+   },
+   "hgb/coral": {
+    "campus": 0.539,
+    "granada": 0.562,
+    "cfos": 0.501,
+    "mean": 0.534
+   },
+   "hgb/selftrain": {
+    "campus": 0.492,
+    "granada": 0.518,
+    "cfos": 0.542,
+    "mean": 0.517
+   }
+  },
+  "selected": {
+   "campus": {
+    "pick": "logreg/raw",
+    "inner_auc": {
+     "logreg/raw": 0.6199375,
+     "logreg/sitez": 0.4628013888888889,
+     "logreg/coral": 0.4691222222222222,
+     "logreg/selftrain": 0.46610694444444445,
+     "hgb/raw": 0.43816874999999994,
+     "hgb/sitez": 0.5181090277777778,
+     "hgb/coral": 0.5134951388888889,
+     "hgb/selftrain": 0.5182131944444444
+    },
+    "held_out": {
+     "n": 1200,
+     "roc_auc": 0.5113916666666666,
+     "balanced_accuracy": 0.5516666666666666,
+     "catch_rate": 0.6483333333333333,
+     "false_alarm_rate": 0.545
+    }
+   },
+   "granada": {
+    "pick": "logreg/raw",
+    "inner_auc": {
+     "logreg/raw": 0.6371791666666666,
+     "logreg/sitez": 0.579875,
+     "logreg/coral": 0.5405819444444444,
+     "logreg/selftrain": 0.5706430555555556,
+     "hgb/raw": 0.5695902777777777,
+     "hgb/sitez": 0.5374277777777778,
+     "hgb/coral": 0.48778888888888894,
+     "hgb/selftrain": 0.4355944444444444
+    },
+    "held_out": {
+     "n": 1200,
+     "roc_auc": 0.4638222222222222,
+     "balanced_accuracy": 0.5,
+     "catch_rate": 0.0,
+     "false_alarm_rate": 0.0
+    }
+   },
+   "cfos": {
+    "pick": "hgb/coral",
+    "inner_auc": {
+     "logreg/raw": 0.43295277777777774,
+     "logreg/sitez": 0.4991486111111111,
+     "logreg/coral": 0.527986111111111,
+     "logreg/selftrain": 0.5010625,
+     "hgb/raw": 0.43368125,
+     "hgb/sitez": 0.45317986111111114,
+     "hgb/coral": 0.5841159722222222,
+     "hgb/selftrain": 0.48216180555555554
+    },
+    "held_out": {
+     "n": 1200,
+     "roc_auc": 0.5006638888888889,
+     "balanced_accuracy": 0.5041666666666667,
+     "catch_rate": 0.405,
+     "false_alarm_rate": 0.39666666666666667
+    }
+   },
+   "mean_auc": 0.49195925925925926
+  },
+  "few_shot": {
+   "campus": {
+    "k=5": {
+     "source_plus_shots": {
+      "mean": 0.8781724412797598,
+      "sd": 0.07843188714193292,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.760312144269119,
+      "sd": 0.12419211365100719,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.6694488350443628,
+      "sd": 0.06977248154510515,
+      "draws": 20
+     }
+    },
+    "k=10": {
+     "source_plus_shots": {
+      "mean": 0.8840760040532578,
+      "sd": 0.06748700331600638,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.8232317465927812,
+      "sd": 0.1056284279111142,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.6694488350443628,
+      "sd": 0.06977248154510515,
+      "draws": 20
+     }
+    },
+    "k=20": {
+     "source_plus_shots": {
+      "mean": 0.8908242047025947,
+      "sd": 0.05311613403731786,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.8688884011794356,
+      "sd": 0.07887712190712436,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.6694488350443628,
+      "sd": 0.06977248154510515,
+      "draws": 20
+     }
+    }
+   },
+   "granada": {
+    "k=5": {
+     "source_plus_shots": {
+      "mean": 0.5155935852775709,
+      "sd": 0.05796053529713293,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.5420640163165504,
+      "sd": 0.05978556310024442,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.48602678465490373,
+      "sd": 0.010141996856051128,
+      "draws": 20
+     }
+    },
+    "k=10": {
+     "source_plus_shots": {
+      "mean": 0.5265066515135417,
+      "sd": 0.06099358033236349,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.5727962559904808,
+      "sd": 0.0724900308016923,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.48602678465490373,
+      "sd": 0.010141996856051128,
+      "draws": 20
+     }
+    },
+    "k=20": {
+     "source_plus_shots": {
+      "mean": 0.5422433921737521,
+      "sd": 0.042147552224756996,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.57324717397174,
+      "sd": 0.0450874742784186,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.48602678465490373,
+      "sd": 0.010141996856051128,
+      "draws": 20
+     }
+    }
+   },
+   "cfos": {
+    "k=5": {
+     "source_plus_shots": {
+      "mean": 0.5934619121914503,
+      "sd": 0.07477621194431211,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.6475343157234872,
+      "sd": 0.09372231352022871,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.5113634335547563,
+      "sd": 0.014194910196699101,
+      "draws": 20
+     }
+    },
+    "k=10": {
+     "source_plus_shots": {
+      "mean": 0.6280490795994497,
+      "sd": 0.05056601203832628,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.6780571296922339,
+      "sd": 0.05271167570330588,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.5113634335547563,
+      "sd": 0.014194910196699101,
+      "draws": 20
+     }
+    },
+    "k=20": {
+     "source_plus_shots": {
+      "mean": 0.6835701412217048,
+      "sd": 0.046902084603951635,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.7152514719295011,
+      "sd": 0.04191503274843797,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.5113634335547563,
+      "sd": 0.014194910196699101,
+      "draws": 20
+     }
+    }
+   },
+   "mean_k=5": {
+    "source_plus_shots": 0.6624093129162604,
+    "target_only": 0.6499701587697189,
+    "zero_shot_same_half": 0.555613017751341
+   },
+   "mean_k=10": {
+    "source_plus_shots": 0.6795439117220831,
+    "target_only": 0.6913617107584985,
+    "zero_shot_same_half": 0.555613017751341
+   },
+   "mean_k=20": {
+    "source_plus_shots": 0.7055459126993506,
+    "target_only": 0.7191290156935589,
+    "zero_shot_same_half": 0.555613017751341
+   }
+  },
+  "within_site_grouped_cv_auc_logreg": {
+   "campus": 0.8973472222222223,
+   "granada": 0.6533222222222221,
+   "cfos": 0.7740027777777778
+  },
+  "univariate_auc_sitez": {
+   "relpow_0.1-0.3Hz": {
+    "campus": 0.218,
+    "granada": 0.426,
+    "cfos": 0.642
+   },
+   "relpow_0.3-0.6Hz": {
+    "campus": 0.864,
+    "granada": 0.5,
+    "cfos": 0.573
+   },
+   "relpow_0.6-1.2Hz": {
+    "campus": 0.607,
+    "granada": 0.518,
+    "cfos": 0.275
+   },
+   "spec_slope": {
+    "campus": 0.629,
+    "granada": 0.571,
+    "cfos": 0.288
+   },
+   "env_peak_over_median": {
+    "campus": 0.682,
+    "granada": 0.5,
+    "cfos": 0.615
+   },
+   "env_active_frac": {
+    "campus": 0.447,
+    "granada": 0.536,
+    "cfos": 0.458
+   },
+   "env_kurtosis": {
+    "campus": 0.577,
+    "granada": 0.473,
+    "cfos": 0.53
+   },
+   "onset_rise": {
+    "campus": 0.728,
+    "granada": 0.562,
+    "cfos": 0.523
+   },
+   "wave_kurtosis": {
+    "campus": 0.658,
+    "granada": 0.5,
+    "cfos": 0.554
+   },
+   "spatial_extent": {
+    "campus": 0.393,
+    "granada": 0.497,
+    "cfos": 0.629
+   },
+   "spatial_contrast": {
+    "campus": 0.304,
+    "granada": 0.448,
+    "cfos": 0.33
+   },
+   "moveout_r2": {
+    "campus": 0.614,
+    "granada": 0.537,
+    "cfos": 0.584
+   },
+   "moveout_spearman": {
+    "campus": 0.613,
+    "granada": 0.534,
+    "cfos": 0.585
+   },
+   "slant_stack_gain": {
+    "campus": 0.875,
+    "granada": 0.529,
+    "cfos": 0.58
+   },
+   "lag_sign_consistency": {
+    "campus": 0.776,
+    "granada": 0.514,
+    "cfos": 0.387
+   },
+   "adjacent_env_xcorr": {
+    "campus": 0.793,
+    "granada": 0.471,
+    "cfos": 0.709
+   },
+   "adjacent_wave_corr0": {
+    "campus": 0.251,
+    "granada": 0.488,
+    "cfos": 0.712
+   },
+   "fk_offzero_share": {
+    "campus": 0.584,
+    "granada": 0.552,
+    "cfos": 0.241
+   },
+   "centre_vs_patch_energy": {
+    "campus": 0.462,
+    "granada": 0.637,
+    "cfos": 0.558
+   }
+  },
+  "features_consistent_direction": [
+   "spatial_contrast"
+  ],
+  "features_flipping": [
+   "relpow_0.1-0.3Hz",
+   "relpow_0.6-1.2Hz",
+   "spec_slope",
+   "spatial_extent",
+   "lag_sign_consistency",
+   "adjacent_wave_corr0"
+  ]
+ },
+ "track_a_hf_pair": {
+  "features": [
+   "relpow_1-3Hz",
+   "relpow_3-7Hz",
+   "relpow_7-13.5Hz",
+   "spec_slope",
+   "env_peak_over_median",
+   "env_active_frac",
+   "env_kurtosis",
+   "onset_rise",
+   "wave_kurtosis",
+   "spatial_extent",
+   "spatial_contrast",
+   "moveout_r2",
+   "moveout_spearman",
+   "slant_stack_gain",
+   "lag_sign_consistency",
+   "adjacent_env_xcorr",
+   "adjacent_wave_corr0",
+   "fk_offzero_share",
+   "centre_vs_patch_energy"
+  ],
+  "loso_auc": {
+   "logreg/raw": {
+    "campus": 0.462,
+    "granada": 0.498,
+    "mean": 0.48
+   },
+   "logreg/sitez": {
+    "campus": 0.454,
+    "granada": 0.547,
+    "mean": 0.501
+   },
+   "logreg/coral": {
+    "campus": 0.484,
+    "granada": 0.527,
+    "mean": 0.505
+   },
+   "logreg/selftrain": {
+    "campus": 0.442,
+    "granada": 0.546,
+    "mean": 0.494
+   },
+   "hgb/raw": {
+    "campus": 0.507,
+    "granada": 0.475,
+    "mean": 0.491
+   },
+   "hgb/sitez": {
+    "campus": 0.434,
+    "granada": 0.504,
+    "mean": 0.469
+   },
+   "hgb/coral": {
+    "campus": 0.474,
+    "granada": 0.485,
+    "mean": 0.479
+   },
+   "hgb/selftrain": {
+    "campus": 0.428,
+    "granada": 0.545,
+    "mean": 0.487
+   }
+  },
+  "few_shot": {
+   "campus": {
+    "k=5": {
+     "source_plus_shots": {
+      "mean": 0.5326430025349614,
+      "sd": 0.1603592445617488,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.45675504219779894,
+      "sd": 0.17218031271662365,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.4270143471344112,
+      "sd": 0.0640600950828273,
+      "draws": 20
+     }
+    },
+    "k=10": {
+     "source_plus_shots": {
+      "mean": 0.5536158714108848,
+      "sd": 0.14106731803058167,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.42675225879375844,
+      "sd": 0.14479153248925528,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.4270143471344112,
+      "sd": 0.0640600950828273,
+      "draws": 20
+     }
+    },
+    "k=20": {
+     "source_plus_shots": {
+      "mean": 0.590104284234422,
+      "sd": 0.15478984116964142,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.4874677700348933,
+      "sd": 0.16900360845050375,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.4270143471344112,
+      "sd": 0.0640600950828273,
+      "draws": 20
+     }
+    }
+   },
+   "granada": {
+    "k=5": {
+     "source_plus_shots": {
+      "mean": 0.5668598600570396,
+      "sd": 0.03763342528406552,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.6069454099766507,
+      "sd": 0.07398801504098004,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.5543482414846012,
+      "sd": 0.012228504609115528,
+      "draws": 20
+     }
+    },
+    "k=10": {
+     "source_plus_shots": {
+      "mean": 0.5941303007243901,
+      "sd": 0.054234549325963756,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.6325722278029463,
+      "sd": 0.08051928523825336,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.5543482414846012,
+      "sd": 0.012228504609115528,
+      "draws": 20
+     }
+    },
+    "k=20": {
+     "source_plus_shots": {
+      "mean": 0.6346873313334587,
+      "sd": 0.04298650390700592,
+      "draws": 20
+     },
+     "target_only": {
+      "mean": 0.7027096250839591,
+      "sd": 0.04739437549485649,
+      "draws": 20
+     },
+     "zero_shot_same_half": {
+      "mean": 0.5543482414846012,
+      "sd": 0.012228504609115528,
+      "draws": 20
+     }
+    }
+   },
+   "mean_k=5": {
+    "source_plus_shots": 0.5497514312960006,
+    "target_only": 0.5318502260872249,
+    "zero_shot_same_half": 0.4906812943095062
+   },
+   "mean_k=10": {
+    "source_plus_shots": 0.5738730860676374,
+    "target_only": 0.5296622432983524,
+    "zero_shot_same_half": 0.4906812943095062
+   },
+   "mean_k=20": {
+    "source_plus_shots": 0.6123958077839403,
+    "target_only": 0.5950886975594262,
+    "zero_shot_same_half": 0.4906812943095062
+   }
+  },
+  "univariate_auc_sitez": {
+   "relpow_1-3Hz": {
+    "campus": 0.598,
+    "granada": 0.525
+   },
+   "relpow_3-7Hz": {
+    "campus": 0.397,
+    "granada": 0.535
+   },
+   "relpow_7-13.5Hz": {
+    "campus": 0.464,
+    "granada": 0.465
+   },
+   "spec_slope": {
+    "campus": 0.455,
+    "granada": 0.469
+   },
+   "env_peak_over_median": {
+    "campus": 0.518,
+    "granada": 0.465
+   },
+   "env_active_frac": {
+    "campus": 0.384,
+    "granada": 0.548
+   },
+   "env_kurtosis": {
+    "campus": 0.598,
+    "granada": 0.446
+   },
+   "onset_rise": {
+    "campus": 0.437,
+    "granada": 0.52
+   },
+   "wave_kurtosis": {
+    "campus": 0.526,
+    "granada": 0.481
+   },
+   "spatial_extent": {
+    "campus": 0.391,
+    "granada": 0.59
+   },
+   "spatial_contrast": {
+    "campus": 0.384,
+    "granada": 0.343
+   },
+   "moveout_r2": {
+    "campus": 0.585,
+    "granada": 0.592
+   },
+   "moveout_spearman": {
+    "campus": 0.588,
+    "granada": 0.594
+   },
+   "slant_stack_gain": {
+    "campus": 0.606,
+    "granada": 0.518
+   },
+   "lag_sign_consistency": {
+    "campus": 0.446,
+    "granada": 0.552
+   },
+   "adjacent_env_xcorr": {
+    "campus": 0.625,
+    "granada": 0.401
+   },
+   "adjacent_wave_corr0": {
+    "campus": 0.368,
+    "granada": 0.379
+   },
+   "fk_offzero_share": {
+    "campus": 0.533,
+    "granada": 0.45
+   },
+   "centre_vs_patch_energy": {
+    "campus": 0.384,
+    "granada": 0.706
+   }
+  }
+ },
+ "events_campus": {
+  "patches": 2390,
+  "per_class": {
+   "car": 600,
+   "fence": 450,
+   "longboard": 300,
+   "manipulation": 150,
+   "openclose": 150,
+   "construction": 150,
+   "regular": 150,
+   "running": 150,
+   "walk": 290
+  },
+  "tested_classes": [
+   "car",
+   "fence",
+   "longboard",
+   "walk"
+  ],
+  "recordings_missing_long_data": [],
+  "feature_names_long": [
+   "e_relpow_1-3",
+   "e_relpow_3-8",
+   "e_relpow_8-20",
+   "e_relpow_20-50",
+   "e_relpow_50-100",
+   "e_spec_slope",
+   "e_env_peak_med",
+   "e_env_active",
+   "e_env_kurt",
+   "e_cadence_strength",
+   "e_cadence_period_s",
+   "e_speed_mps",
+   "e_moveout_r2",
+   "e_extent_m",
+   "e_spatial_contrast",
+   "e_adj_corr",
+   "e_wave_kurt",
+   "e_quasistatic_ratio"
+  ],
+  "cell_v1_no_level": {
+   "n": 1640,
+   "accuracy": 0.1926829268292683,
+   "macro_recall": 0.1636829501915709,
+   "per_class_recall": {
+    "car": 0.2916666666666667,
+    "fence": 0.21777777777777776,
+    "longboard": 0.08666666666666667,
+    "walk": 0.05862068965517241
+   }
+  },
+  "majority_class": {
+   "n": 1640,
+   "accuracy": 0.36585365853658536,
+   "macro_recall": 0.25,
+   "per_class_recall": {
+    "car": 1.0,
+    "fence": 0.0,
+    "longboard": 0.0,
+    "walk": 0.0
+   }
+  },
+  "long_window": {
+   "n": 1640,
+   "accuracy": 0.34512195121951217,
+   "macro_recall": 0.27527777777777773,
+   "per_class_recall": {
+    "car": 0.47,
+    "fence": 0.6311111111111111,
+    "longboard": 0.0,
+    "walk": 0.0
+   }
+  },
+  "both (pre-registered primary)": {
+   "n": 1640,
+   "accuracy": 0.35609756097560974,
+   "macro_recall": 0.2872222222222222,
+   "per_class_recall": {
+    "car": 0.48,
+    "fence": 0.6355555555555555,
+    "longboard": 0.03333333333333333,
+    "walk": 0.0
+   }
+  },
+  "median_apparent_speed_mps_by_class": {
+   "car": 17.7,
+   "construction": 0.0,
+   "fence": 13.74,
+   "longboard": 0.0,
+   "manipulation": 18.07,
+   "openclose": 23.91,
+   "regular": 0.0,
+   "running": 3.59,
+   "walk": 0.0
+  }
+ },
+ "events_bjtu": {
+  "classes_per_day": {
+   "220104": [
+    "dig"
+   ],
+   "220110": [
+    "dig"
+   ],
+   "220111": [
+    "knock"
+   ],
+   "220112": [
+    "background",
+    "knock"
+   ],
+   "220113": [
+    "dig",
+    "water"
+   ],
+   "220115": [
+    "water"
+   ],
+   "220116": [
+    "background",
+    "dig",
+    "shake"
+   ],
+   "220117": [
+    "background",
+    "dig",
+    "knock",
+    "walk",
+    "water"
+   ],
+   "220118": [
+    "walk"
+   ],
+   "220121": [
+    "background",
+    "dig"
+   ],
+   "220122": [
+    "knock",
+    "shake",
+    "walk",
+    "water"
+   ],
+   "220402": [
+    "water"
+   ],
+   "220414": [
+    "water"
+   ],
+   "220415": [
+    "water"
+   ],
+   "220418": [
+    "dig",
+    "water"
+   ],
+   "220428": [
+    "dig"
+   ],
+   "220429": [
+    "water"
+   ],
+   "220509": [
+    "background",
+    "water"
+   ],
+   "220517": [
+    "background",
+    "dig",
+    "knock",
+    "shake"
+   ],
+   "220518": [
+    "knock",
+    "water"
+   ],
+   "220519": [
+    "walk"
+   ]
+  },
+  "folds": [
+   {
+    "test_days": [
+     "220111",
+     "220113",
+     "220116",
+     "220121",
+     "220429",
+     "220518",
+     "220519"
+    ],
+    "n_test": 5561
+   },
+   {
+    "test_days": [
+     "220104",
+     "220112",
+     "220115",
+     "220118",
+     "220415",
+     "220428",
+     "220517"
+    ],
+    "n_test": 5097
+   },
+   {
+    "test_days": [
+     "220110",
+     "220117",
+     "220122",
+     "220402",
+     "220414",
+     "220418",
+     "220509"
+    ],
+    "n_test": 4760
+   }
+  ],
+  "feature_choice_per_fold": [
+   {
+    "inner_accuracy": {
+     "v2": 0.6894888451150005,
+     "v3": 0.6734090177311689,
+     "v2+v3": 0.6899601619238575
+    },
+    "pick": "v2+v3"
+   },
+   {
+    "inner_accuracy": {
+     "v2": 0.7391761867787568,
+     "v3": 0.7963066229236165,
+     "v2+v3": 0.8091541176358978
+    },
+    "pick": "v2+v3"
+   },
+   {
+    "inner_accuracy": {
+     "v2": 0.6036633005100042,
+     "v3": 0.6172485736788932,
+     "v2+v3": 0.6133944053729459
+    },
+    "pick": "v3"
+   }
+  ],
+  "held_out_days": {
+   "v2": {
+    "n": 15418,
+    "accuracy": 0.7521727850564276,
+    "macro_recall": 0.7443156003662889,
+    "per_class_recall": {
+     "background": 0.9796264855687606,
+     "dig": 0.6134554140127388,
+     "knock": 0.7272727272727273,
+     "shake": 0.7914222873900293,
+     "walk": 0.6151020408163266,
+     "water": 0.7390146471371505
+    }
+   },
+   "v3": {
+    "n": 15418,
+    "accuracy": 0.7603450512388118,
+    "macro_recall": 0.7543921786495124,
+    "per_class_recall": {
+     "background": 0.9921901528013582,
+     "dig": 0.6409235668789809,
+     "knock": 0.7972332015810276,
+     "shake": 0.6858504398826979,
+     "walk": 0.6391836734693878,
+     "water": 0.7709720372836218
+    }
+   },
+   "v2+v3": {
+    "n": 15418,
+    "accuracy": 0.7619016733687898,
+    "macro_recall": 0.7567033385862074,
+    "per_class_recall": {
+     "background": 0.9921901528013582,
+     "dig": 0.6253980891719745,
+     "knock": 0.7936758893280632,
+     "shake": 0.6774193548387096,
+     "walk": 0.6481632653061224,
+     "water": 0.8033732800710164
+    }
+   },
+   "selected": {
+    "n": 15418,
+    "accuracy": 0.7578155402775976,
+    "macro_recall": 0.7522818948758991,
+    "per_class_recall": {
+     "background": 0.9925297113752122,
+     "dig": 0.6118630573248408,
+     "knock": 0.7960474308300395,
+     "shake": 0.6803519061583577,
+     "walk": 0.6379591836734694,
+     "water": 0.7949400798934754
+    }
+   },
+   "selftrain_selected": {
+    "n": 15418,
+    "accuracy": 0.7663769619924763,
+    "macro_recall": 0.7617592509150105,
+    "per_class_recall": {
+     "background": 0.9925297113752122,
+     "dig": 0.6174363057324841,
+     "knock": 0.8075098814229249,
+     "shake": 0.6667888563049853,
+     "walk": 0.6669387755102041,
+     "water": 0.8193519751442521
+    }
+   },
+   "per_day_z_selected": {
+    "n": 15418,
+    "accuracy": 0.32092359579712026,
+    "macro_recall": 0.3197656189301332,
+    "per_class_recall": {
+     "background": 0.47809847198641764,
+     "dig": 0.29259554140127386,
+     "knock": 0.28300395256916994,
+     "shake": 0.16165689149560117,
+     "walk": 0.32285714285714284,
+     "water": 0.38038171327119397
+    }
+   }
+  },
+  "chance_majority": 0.19101050719937734,
+  "few_shot": {
+   "k=5": {
+    "accuracy_mean": 0.8257756780793906,
+    "sd": 0.024235189778113994,
+    "zero_shot_same_half": 0.7580052749177464,
+    "draws": 30
+   },
+   "k=10": {
+    "accuracy_mean": 0.8405239117894973,
+    "sd": 0.026016339218885638,
+    "zero_shot_same_half": 0.7580179077654471,
+    "draws": 30
+   },
+   "k=20": {
+    "accuracy_mean": 0.8628607317668635,
+    "sd": 0.024579416008930415,
+    "zero_shot_same_half": 0.7559442021341162,
+    "draws": 30
+   }
+  },
+  "few_shot_note": "shots weighted so they carry ~20% of the training weight; shots and scored windows come from different recordings of the held-out days"
+ },
+ "minutes_total": 46.24,
+ "post_hoc_exploratory": {
+  "note": "NOT pre-registered (added after the pre-registered results were seen): per held-out site keep only the track-A ... exploratory only",
+  "track_a_sign_agreement_filter": {
+   "campus": {
+    "kept": [
+     "spatial_contrast",
+     "centre_vs_patch_energy"
+    ],
+    "auc": 0.649
+   },
+   "granada": {
+    "kept": [
+     "relpow_0.3-0.6Hz",
+     "env_peak_over_median",
+     "wave_kurtosis",
+     "spatial_contrast",
+     "moveout_r2",
+     "moveout_spearman",
+     "slant_stack_gain",
+     "adjacent_env_xcorr"
+    ],
+    "auc": 0.507
+   },
+   "cfos": {
+    "kept": [
+     "relpow_0.1-0.3Hz",
+     "spec_slope",
+     "onset_rise",
+     "spatial_contrast",
+     "fk_offzero_share"
+    ],
+    "auc": 0.473
+   }
+  },
+  "mean_auc": 0.543
+ }
+}

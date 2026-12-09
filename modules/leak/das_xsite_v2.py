@@ -33,6 +33,7 @@ Also re-run: the v1 four-site generic features with the adaptation and few-shot 
 Untrusted downloads are only parsed (h5py / numpy allow_pickle=False / PIL / pandas / scipy.io); run with python -I.
 
     python -I modules/leak/das_xsite_v2.py            # everything (needs das_campus_lf.py output for track A)
+    python -I modules/leak/das_xsite_v2.py --post-hoc # exploratory extra (NOT pre-registered), appended to JSON
 """
 from __future__ import annotations
 
@@ -423,11 +424,11 @@ def coral(Xs, Xt, eps=1.0):
     return (Xs - Xs.mean(0)) @ _sqrtm(Cs, inv=True) @ _sqrtm(Ct) + Xt.mean(0)
 
 
-def self_train(kind, Xs, ys, Xt, rounds=3, thr=0.9, max_frac=0.25):
+def self_train(kind, Xs, ys, Xt, rounds=3, thr=0.9, max_frac_per_side=0.25):
     m = fit(kind, Xs, ys)
     for _ in range(rounds):
         p = m.predict_proba(Xt)[:, 1]
-        cap = int(max_frac * len(Xt))
+        cap = int(max_frac_per_side * len(Xt))
         pos = np.argsort(-p)[:cap]; pos = pos[p[pos] >= thr]
         neg = np.argsort(p)[:cap]; neg = neg[p[neg] <= 1 - thr]
         if not len(pos) and not len(neg):
@@ -623,7 +624,7 @@ def diagnose_v1():
                                  "share_rows_dipping_below_20000": round(float(np.mean([r[4] for r in v])), 3)}
                              for c, v in per.items()}
     out["xihua_reading"] = (
-        "Car rows sit 4,500-6,000 counts BELOW every other class's backscatter level, swing 12-25x more, and are "
+        "Car rows sit 4,500-6,000 counts BELOW every other class's backscatter level, swing 13-23x more (40% of car rows dip below 20,000 counts; no other class except label0 does), and are "
         "NOT consecutive cuts of one record (jump between rows ~10x a normal sample step, vs ~0.8 for the "
         "continuous noise/hammer files). They come from a separate acquisition (other date, other operating point) "
         "and an intensity (not phase) phi-OTDR, whose response to strain is non-linear (fading). Inside Xihua the "
@@ -646,7 +647,7 @@ def diagnose_v1():
         "linear in strain. Per-site z-scoring removes offsets but not these shape changes.",
         "5. Xihua's vehicle label is a session fingerprint (see xihua_by_class): leaving Xihua out, the model trained "
         "on the other three learns 'vehicle = relatively higher-frequency/flatter' (true-ish vs pedestrians and "
-        "empty road), while Xihua's car session is the low-frequency, saturated one -> AUC 0.07 (a consistent flip)."]
+        "empty road), while Xihua's car session is the low-level, large-swing, low-frequency one -> AUC 0.07 (a consistent flip)."]
     return out
 
 
@@ -977,11 +978,38 @@ def run():
     return res
 
 
+def post_hoc():
+    """NOT pre-registered (added after the pre-registered results were seen): per held-out site keep only the track-A
+    features whose single-feature AUC points the same way at BOTH training sites; logreg on sitez features.
+    Uses no held-out labels, but is a second look - reported as exploratory and appended to the results JSON."""
+    A = build_track_a()
+    S = Sites({s: A[s] for s in ("campus", "granada", "cfos")})
+    out = {}
+    for t in S.names:
+        tr = [s for s in S.names if s != t]
+        u = {s: np.array([roc_auc_score(S.S[s]["y"], S.S[s]["z"][:, j]) for j in range(S.S[s]["z"].shape[1])])
+             for s in tr}
+        keep = np.flatnonzero(np.all([u[s] >= 0.55 for s in tr], 0) | np.all([u[s] <= 0.45 for s in tr], 0))
+        Xs = np.vstack([S.S[s]["z"][:, keep] for s in tr]); ys = np.concatenate([S.S[s]["y"] for s in tr])
+        p = fit("logreg", Xs, ys).predict_proba(S.S[t]["z"][:, keep])[:, 1]
+        out[t] = {"kept": [A_NAMES[j] for j in keep], "auc": round(auc(S.S[t]["y"], p), 3)}
+    r = json.loads(RESULTS.read_text())
+    r["post_hoc_exploratory"] = {"note": post_hoc.__doc__.split("\n")[0] + " ... exploratory only",
+                                 "track_a_sign_agreement_filter": out,
+                                 "mean_auc": float(np.mean([v["auc"] for v in out.values()]))}
+    RESULTS.write_text(json.dumps(r, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+    print(json.dumps(r["post_hoc_exploratory"], indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rebuild", action="store_true")
     ap.add_argument("--build-only", action="store_true")
+    ap.add_argument("--post-hoc", action="store_true")
     a = ap.parse_args()
+    if a.post_hoc:
+        post_hoc()
+        return
     if a.build_only:
         build_track_a(a.rebuild)
         build_bjtu_v3(a.rebuild)

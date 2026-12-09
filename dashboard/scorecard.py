@@ -22,12 +22,14 @@ ROWS = [  # (label, V1 score, simple-guess score, metric, verdict, source)
     ("Rock type, 10 hidden North Sea wells\n(2020 winner 80.5%; re-run with new seeds 81.4%)", _v7(), 0.62, "accuracy", "green", "result_v7.json"),
     ("Fibre: is fluid flowing? unseen stages", 1.00, 0.84, "AUC", "green", "results_hfts2_flow.json (v1 hidden)"),
     ("Fibre: is fluid flowing? other well", 0.97, 0.50, "AUC", "green", "results_hfts2_flow.json (cross-well)"),
-    ("Fibre: where is it flowing (±10 ft)", 0.70, 0.39, "share of spots found", "amber", "results_hfts2_flow.json"),
+    ("Fibre: where is it flowing (±10 ft), 11 hidden stages\n(Dec 9: fixed a 26 ft depth mix-up; guess = evenly spaced picks, no fibre)", 0.98, 0.78, "share of spots found", "green", "results_hfts2_flow_v2.json (hidden recall; precision 0.98)"),
     ("Pipe leak, same city, new recordings", 0.98, 0.50, "AUC", "amber", "results_pipe_acoustic.json (Dongguan CV)"),
-    ("Pipe leak, a city it never heard\n(re-tested Dec 7 with 5 sources: still ~0.5)", 0.50, 0.50, "AUC", "red", "results_pipe_acoustic.json (transfer)"),
-    ("Fibre event type, unseen days (research-only data)", 0.75, 0.17, "accuracy", "amber", "results_das_events.json (BJTU)"),
+    ("Pipe leak, a city it never heard, no setup\n(Dec 9 re-test, new features + site adaptation: still ~0.5)", 0.49, 0.50, "AUC", "red", "results_pipe_transfer.json (leave-one-source-out mean, pre-registered)"),
+    ("Pipe leak, new city after a 10-minute setup\n(20 labelled clips per class at the new site; HK 0.72, DG 0.94, testbed 0.84, Sheffield 0.90)", 0.85, 0.50, "AUC", "amber", "results_pipe_transfer.json (few-shot k=20, site-only, mean of 4)"),
+    ("Fibre event type, unseen days (research-only data)\n(0.86 after labelling 20 examples per type)", 0.77, 0.19, "accuracy", "amber", "results_das_xsite_v2.json (BJTU, self-training)"),
     ("Fibre event type, unseen campus recordings", 0.29, 0.05, "accuracy", "red", "results_das_events.json (campus)"),
-    ("Fibre: vehicle passing? a city it never saw\n(4 sites: Brno, Granada, Tel Aviv, Xihua)", 0.37, 0.50, "AUC", "red", "results_das_vehicle_xsite.json (leave-one-site-out mean)"),
+    ("Fibre: vehicle passing? a city it never saw, no setup\n(Dec 9 re-test; sites label 'not a vehicle' differently)", 0.49, 0.50, "AUC", "red", "results_das_xsite_v2.json (pre-registered, leave-one-site-out mean)"),
+    ("Fibre: vehicle passing, new city after a short setup\n(20 labelled windows per class; Brno 0.89, Tel Aviv 0.68, Granada 0.54)", 0.71, 0.50, "AUC", "amber", "results_das_xsite_v2.json (few-shot k=20 mean)"),
     ("Groundwater: sandstone or shale? a well it never saw\n(Fox Creek AB, 6 wells; simple gamma cutoff = best, ML adds nothing yet)", 0.71, 0.50, "bal. acc", "amber", "modules/water/results_foxcreek.json (leave-one-well-out mean)"),
     ("Kansas wells: carbonate / shale / sandstone? an AREA it never saw\n(263 KGS wells, tops-proxy labels; guess = gamma cutoff; no transfer to core yet)", 0.66, 0.51, "bal. acc", "amber", "modules/fluid/results_kgs.json followup (v6 pre-registered, 0.5-deg area hold-out, mean per-well)"),
 ]
@@ -37,7 +39,7 @@ COL = {"green": "#3ee07f", "amber": "#ffb74d", "red": "#ff6b6b"}
 def pic_scorecard(save):
     plt.rcParams.update({"figure.facecolor": "#000", "axes.facecolor": "#0b0b0b", "text.color": "#fff",
                          "axes.labelcolor": "#fff", "xtick.color": "#ddd", "ytick.color": "#ddd", "font.size": 13})
-    fig, ax = plt.subplots(figsize=(12, 7.2))
+    fig, ax = plt.subplots(figsize=(12, 0.62 * len(ROWS) + 1.2))
     n = len(ROWS)
     for i, (lab, v, g, metric, verdict, _) in enumerate(ROWS):
         y = n - 1 - i

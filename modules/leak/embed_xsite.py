@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
-    os.environ.setdefault(_v, "4")
+    os.environ.setdefault(_v, "3")       # leave one core free: torch slows sharply when cores are oversubscribed
 
 import argparse
 import json
@@ -117,7 +117,7 @@ class Panns:
     def __init__(self):
         import onnxruntime as ort
         so = ort.SessionOptions()
-        so.intra_op_num_threads = 4
+        so.intra_op_num_threads = 3
         so.log_severity_level = 3
         self.s = ort.InferenceSession(str(WEIGHTS / "panns_onnx" / "Cnn14_16k.onnx"), so,
                                       providers=["CPUExecutionProvider"])
@@ -285,11 +285,12 @@ def pipe_table():
                 A16 = pipe_audio16k(W)
             return cls()(A16)
         embs[name] = _cached(f"pipe_{name}", _do)
-    key = meta.recording.astype(str) + "#" + meta.window.astype(str)
-    pos = pd.Series(np.arange(len(key)), index=key.values)
-    dkey = df.recording.astype(str) + "#" + df.window.astype(str)
-    assert dkey.isin(pos.index).all(), "every hand-feature window must have a raw window"
-    idx = pos.loc[dkey.values].to_numpy()
+    # same loaders in the same order -> rows align one-to-one (recording#window is not unique in Dongguan, so the
+    # alignment is checked position by position instead of joined on a key)
+    key = (meta.recording.astype(str) + "#" + meta.window.astype(str)).to_numpy()
+    dkey = (df.recording.astype(str) + "#" + df.window.astype(str)).to_numpy()
+    assert len(key) == len(dkey) and (key == dkey).all(), "raw windows must align with the hand-feature table"
+    idx = np.arange(len(key))
     cols = {}
     for name, E in embs.items():
         c = [f"{name}_{i}" for i in range(E.shape[1])]
@@ -430,8 +431,11 @@ def _needed_rows(A):
 
 
 def _prep_patch(P):
-    from modules.leak.das_xsite_v2 import _detrend_rows
-    X = sosfiltfilt(_SOS_A, _detrend_rows(np.asarray(P, np.float64)), axis=-1)
+    P = np.asarray(P, np.float64)
+    t = np.arange(P.shape[-1]) - (P.shape[-1] - 1) / 2
+    P = P - P.mean(-1, keepdims=True)
+    P = P - (P @ t)[..., None] * t / (t @ t)                  # remove mean and linear trend per channel
+    X = sosfiltfilt(_SOS_A, P, axis=-1)
     med = np.median(X, axis=(-2, -1), keepdims=True)
     sc = 1.4826 * np.median(np.abs(X - med), axis=(-2, -1), keepdims=True) + 1e-12
     return (X - med) / sc
@@ -655,7 +659,10 @@ def main():
     for part, fn in (("pipe", run_pipe), ("das", run_das), ("bjtu", run_bjtu)):
         if args.part in (part, "all"):
             print(f"=== {part}", flush=True)
-            res[part] = fn()
+            out = fn()
+            res = json.loads(RESULTS.read_text()) if RESULTS.exists() else {}    # re-read: parts may run in parallel
+            res["protocol"] = PROTOCOL
+            res[part] = out
             RESULTS.write_text(json.dumps(res, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
     print(f"results -> {RESULTS}")
 

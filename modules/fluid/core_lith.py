@@ -19,6 +19,8 @@ from __future__ import annotations
 import os
 import sys
 
+os.environ.setdefault("OMP_NUM_THREADS", "1")   # small data: threads only add overhead here
+
 HERE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT_STR = os.path.dirname(os.path.dirname(HERE_DIR))
 if PROJECT_ROOT_STR not in sys.path:
@@ -72,6 +74,23 @@ STEP_FT = 0.5
 # Also reported: pooled balanced accuracy, per-class recall, shale-vs-non-shale. Chance = 0.33 (3-class).
 # =====================================================================================================
 HEADLINE = ("A", "lowo", "M2", "3class", "mean_well_bal_acc")
+
+# =====================================================================================================
+# ROUND 2 (fixed 2026-12-24 AFTER round 1 was scored; written before any round-2 number was computed)
+# -----------------------------------------------------------------------------------------------------
+# Why: round 1's amendment (DPA depths used without Corr) was wrong. A label-blind check (GR correlation of the
+#   SEG contest curves vs the raw KGS LAS of the same wells) shows the SEG curves were moved onto CORE depth:
+#   best raw->SEG offset = -Corr in sign for all 6 shared wells with LAS (e.g. Alexander +2.0 vs Corr -1.5..-3,
+#   Kimzey -3.0 vs Corr +3). So with raw LAS, label at core depth d belongs to log depth d + Corr (arm A_corr).
+#   The round-1 headline (0.50) stays on record as the pre-registered number; it is a depth-misaligned test.
+# Round-2 arm B2: the 11 SEG wells (contest curves, contest labels) + the 6 new DPA wells with Corr applied
+#   (curves from raw LAS -> contest variables). LOWO, same methods and settings as round 1.
+# ROUND-2 HEADLINE: B2, LOWO, M2, 3-class, mean per-well balanced accuracy over the 6 NEW wells (never in any
+#   earlier test). Also reported: B2 over all 17 wells, shale vs non-shale.
+# A_corr (round-1 sensitivity arm, pre-registered) is reported as such; calling it "the" score would be
+#   choosing after seeing.
+# =====================================================================================================
+HEADLINE2 = ("B2", "lowo", "M2", "3class", "new6", "mean_well_bal_acc")
 CARB = re.compile(r"mudstone|mdst|wackestone|wkst|packstone|pkst|grainstone|grnst|bafflestone|dolomite", re.I)
 SHALE = {"marine silt or sh"}
 SAND = {"nm sand", "nm silt", "nm shly silt", "marine sandstone"}
@@ -256,7 +275,7 @@ def arm_a_table(sign=+1):
     return pd.concat(rows, ignore_index=True)
 
 
-def arm_b_table(tab_a):
+def arm_b_table(tab_a):  # tab_a decides the DPA depth convention for the 6 new wells
     seg = seg_table()
     parts = []
     for w, g in seg.groupby("well"):
@@ -445,5 +464,28 @@ def run():
     return res
 
 
+def run2():
+    """Round 2: B2 = SEG 11 + 6 new DPA wells with Corr applied (see ROUND 2 block)."""
+    res = json.loads(RESULTS.read_text())
+    Ac = arm_a_table(+1)
+    B2, new6 = arm_b_table(Ac)
+    r2 = dict(protocol="ROUND 2 block in core_lith.py", headline=list(HEADLINE2),
+              data=dict(wells=int(B2.well.nunique()), samples=int(len(B2)),
+                        per_class=B2.label.value_counts().to_dict(), new_wells=new6))
+    for setup in ("3class", "shale_vs_non"):
+        preds, y, wells, classes = run_cv(B2, B2.well.to_numpy(), setup, SEG_POINT, SEG_CTX)
+        r2[f"B2/lowo/{setup}"] = {m: score(y, p, wells, classes) for m, p in preds.items()}
+        r2[f"B2/lowo/{setup}/new6_only"] = {m: score(y, p, wells, classes, new6) for m, p in preds.items()}
+        r2[f"B2/lowo/{setup}/seg11_only"] = {m: score(y, p, wells, classes, sorted(set(wells) - set(new6)))
+                                             for m, p in preds.items()}
+    r2["headline_value"] = r2["B2/lowo/3class/new6_only"]["M2"]["mean_well_bal_acc"]
+    res["round2"] = r2
+    RESULTS.write_text(json.dumps(res, indent=1, default=str))
+    for k, v in r2.items():
+        if "/" in k:
+            print(k, {m: (s["mean_well_bal_acc"], s["pooled_bal_acc"]) for m, s in v.items()})
+    print("ROUND-2 HEADLINE", HEADLINE2, r2["headline_value"])
+
+
 if __name__ == "__main__":
-    {"qc": qc, "run": run}[sys.argv[1] if len(sys.argv) > 1 else "qc"]()
+    {"qc": qc, "run": run, "run2": run2}[sys.argv[1] if len(sys.argv) > 1 else "qc"]()

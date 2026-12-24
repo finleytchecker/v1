@@ -371,3 +371,13 @@ Settings fixed before scoring (modules/fluid/kgs.py FOLLOW-UP block). Area hold-
 - **v3_context [3-class, train on Kansas proxy, test on core wells]** (Dec 09 03:22 UTC): per-well 0.486, pooled 0.51
 - **v6_full [3-class, train on Kansas proxy, test on core wells]** (Dec 09 03:22 UTC): per-well 0.472, pooled 0.497
 - **Summary** : 3-class drops from 0.66 (well hold-out, v1) to 0.62 under area hold-out; log-context features (v3) bring it to 0.68 per well / 0.64 inside depth bands vs gamma cutoff 0.51 / 0.53. Adding FORCE North Sea wells and well×class weighting made things worse (v6 headline 0.66; v6 collapses on core shale). Training on the Kansas proxy and testing on the 11 core wells fails (3-class ≤0.52, sandstone recall ~0). 0.80 not reached.
+
+## 2026-12-24 — Water: hydraulic conductivity from direct-push logs (Paradis/INRS, 8 holes)
+- Data: Paradis et al. 2015 WRR auxiliary dataset (sent by D. Paradis, Dec 18). 280 depths, 8 holes, St-Lambert QC. Inputs: log sleeve stress, tip stress, dielectric, resistivity. Target: log10 horizontal K (m/s), range -6.2 to -3.9.
+- Test: leave-one-hole-out, settings fixed before scoring (RF 300 trees, min leaf 5; no tuning).
+- Results (MAE in log10 units / share within 0.5 log ≈ factor 3 / R2):
+  - predict training mean: 0.54 / 45% / -0.22
+  - tip stress only, linear: 0.56 / 45% / -0.33
+  - 4 logs, linear: 0.48 / 57% / -0.06
+  - 4 logs, random forest: 0.40 / 66% / 0.25
+- Verdict: real but modest skill in unseen holes; beats the simple baselines. Small dataset (8 holes); not yet product-grade.

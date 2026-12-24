@@ -1299,5 +1299,759 @@
   }
  },
  "headline_value": 0.503,
- "minutes": 7.8
+ "minutes": 7.8,
+ "round2": {
+  "protocol": "ROUND 2 block in core_lith.py",
+  "headline": [
+   "B2",
+   "lowo",
+   "M2",
+   "3class",
+   "new6",
+   "mean_well_bal_acc"
+  ],
+  "data": {
+   "wells": 17,
+   "samples": 6235,
+   "per_class": {
+    "carbonate": 3010,
+    "sandstone": 2759,
+    "shale": 466
+   },
+   "new_wells": [
+    "1003239042",
+    "1003239145",
+    "1006077594",
+    "1006095820",
+    "1006096557",
+    "1006157213"
+   ]
+  },
+  "B2/lowo/3class": {
+   "majority": {
+    "mean_well_bal_acc": 0.333,
+    "wells_scored": 17,
+    "pooled_bal_acc": 0.333,
+    "pooled_recall": {
+     "carbonate": 1.0,
+     "sandstone": 0.0,
+     "shale": 0.0
+    },
+    "per_well": {
+     "ALEXANDER D": 0.333,
+     "CHURCHMAN BIBLE": 0.333,
+     "CRAWFORD": 0.333,
+     "CROSS H CATTLE": 0.333,
+     "KIMZEY A": 0.333,
+     "LUKE G U": 0.333,
+     "NEWBY": 0.333,
+     "NOLAN": 0.333,
+     "SHANKLE": 0.333,
+     "SHRIMPLIN": 0.333,
+     "STUART": 0.333,
+     "1003239042": 0.333,
+     "1003239145": 0.333,
+     "1006077594": 0.333,
+     "1006095820": 0.333,
+     "1006096557": 0.333,
+     "1006157213": 0.333
+    }
+   },
+   "gr_cutoff": {
+    "mean_well_bal_acc": 0.511,
+    "wells_scored": 17,
+    "pooled_bal_acc": 0.533,
+    "pooled_recall": {
+     "carbonate": 0.685,
+     "sandstone": 0.705,
+     "shale": 0.208
+    },
+    "per_well": {
+     "ALEXANDER D": 0.528,
+     "CHURCHMAN BIBLE": 0.529,
+     "CRAWFORD": 0.579,
+     "CROSS H CATTLE": 0.368,
+     "KIMZEY A": 0.558,
+     "LUKE G U": 0.482,
+     "NEWBY": 0.557,
+     "NOLAN": 0.605,
+     "SHANKLE": 0.438,
+     "SHRIMPLIN": 0.576,
+     "STUART": 0.597,
+     "1003239042": 0.594,
+     "1003239145": 0.537,
+     "1006077594": 0.362,
+     "1006095820": 0.47,
+     "1006096557": 0.405,
+     "1006157213": 0.497
+    }
+   },
+   "physics_rule": {
+    "mean_well_bal_acc": 0.5,
+    "wells_scored": 17,
+    "pooled_bal_acc": 0.495,
+    "pooled_recall": {
+     "carbonate": 0.631,
+     "sandstone": 0.004,
+     "shale": 0.85
+    },
+    "per_well": {
+     "ALEXANDER D": 0.53,
+     "CHURCHMAN BIBLE": 0.514,
+     "CRAWFORD": 0.494,
+     "CROSS H CATTLE": 0.457,
+     "KIMZEY A": 0.486,
+     "LUKE G U": 0.54,
+     "NEWBY": 0.532,
+     "NOLAN": 0.47,
+     "SHANKLE": 0.505,
+     "SHRIMPLIN": 0.506,
+     "STUART": 0.488,
+     "1003239042": 0.466,
+     "1003239145": 0.524,
+     "1006077594": 0.445,
+     "1006095820": 0.462,
+     "1006096557": 0.548,
+     "1006157213": 0.534
+    }
+   },
+   "M1": {
+    "mean_well_bal_acc": 0.628,
+    "wells_scored": 17,
+    "pooled_bal_acc": 0.663,
+    "pooled_recall": {
+     "carbonate": 0.835,
+     "sandstone": 0.807,
+     "shale": 0.345
+    },
+    "per_well": {
+     "ALEXANDER D": 0.662,
+     "CHURCHMAN BIBLE": 0.615,
+     "CRAWFORD": 0.608,
+     "CROSS H CATTLE": 0.556,
+     "KIMZEY A": 0.577,
+     "LUKE G U": 0.733,
+     "NEWBY": 0.741,
+     "NOLAN": 0.669,
+     "SHANKLE": 0.663,
+     "SHRIMPLIN": 0.79,
+     "STUART": 0.816,
+     "1003239042": 0.621,
+     "1003239145": 0.599,
+     "1006077594": 0.475,
+     "1006095820": 0.552,
+     "1006096557": 0.667,
+     "1006157213": 0.333
+    }
+   },
+   "M2": {
+    "mean_well_bal_acc": 0.654,
+    "wells_scored": 17,
+    "pooled_bal_acc": 0.676,
+    "pooled_recall": {
+     "carbonate": 0.877,
+     "sandstone": 0.848,
+     "shale": 0.305
+    },
+    "per_well": {
+     "ALEXANDER D": 0.684,
+     "CHURCHMAN BIBLE": 0.702,
+     "CRAWFORD": 0.615,
+     "CROSS H CATTLE": 0.618,
+     "KIMZEY A": 0.636,
+     "LUKE G U": 0.761,
+     "NEWBY": 0.698,
+     "NOLAN": 0.64,
+     "SHANKLE": 0.711,
+     "SHRIMPLIN": 0.642,
+     "STUART": 0.874,
+     "1003239042": 0.57,
+     "1003239145": 0.571,
+     "1006077594": 0.542,
+     "1006095820": 0.614,
+     "1006096557": 0.774,
+     "1006157213": 0.469
+    }
+   }
+  },
+  "B2/lowo/3class/new6_only": {
+   "majority": {
+    "mean_well_bal_acc": 0.333,
+    "wells_scored": 6,
+    "pooled_bal_acc": 0.333,
+    "pooled_recall": {
+     "carbonate": 1.0,
+     "sandstone": 0.0,
+     "shale": 0.0
+    },
+    "per_well": {
+     "1003239042": 0.333,
+     "1003239145": 0.333,
+     "1006077594": 0.333,
+     "1006095820": 0.333,
+     "1006096557": 0.333,
+     "1006157213": 0.333
+    }
+   },
+   "gr_cutoff": {
+    "mean_well_bal_acc": 0.478,
+    "wells_scored": 6,
+    "pooled_bal_acc": 0.489,
+    "pooled_recall": {
+     "carbonate": 0.744,
+     "sandstone": 0.511,
+     "shale": 0.213
+    },
+    "per_well": {
+     "1003239042": 0.594,
+     "1003239145": 0.537,
+     "1006077594": 0.362,
+     "1006095820": 0.47,
+     "1006096557": 0.405,
+     "1006157213": 0.497
+    }
+   },
+   "physics_rule": {
+    "mean_well_bal_acc": 0.497,
+    "wells_scored": 6,
+    "pooled_bal_acc": 0.471,
+    "pooled_recall": {
+     "carbonate": 0.677,
+     "sandstone": 0.015,
+     "shale": 0.722
+    },
+    "per_well": {
+     "1003239042": 0.466,
+     "1003239145": 0.524,
+     "1006077594": 0.445,
+     "1006095820": 0.462,
+     "1006096557": 0.548,
+     "1006157213": 0.534
+    }
+   },
+   "M1": {
+    "mean_well_bal_acc": 0.541,
+    "wells_scored": 6,
+    "pooled_bal_acc": 0.56,
+    "pooled_recall": {
+     "carbonate": 0.875,
+     "sandstone": 0.64,
+     "shale": 0.167
+    },
+    "per_well": {
+     "1003239042": 0.621,
+     "1003239145": 0.599,
+     "1006077594": 0.475,
+     "1006095820": 0.552,
+     "1006096557": 0.667,
+     "1006157213": 0.333
+    }
+   },
+   "M2": {
+    "mean_well_bal_acc": 0.59,
+    "wells_scored": 6,
+    "pooled_bal_acc": 0.571,
+    "pooled_recall": {
+     "carbonate": 0.887,
+     "sandstone": 0.705,
+     "shale": 0.12
+    },
+    "per_well": {
+     "1003239042": 0.57,
+     "1003239145": 0.571,
+     "1006077594": 0.542,
+     "1006095820": 0.614,
+     "1006096557": 0.774,
+     "1006157213": 0.469
+    }
+   }
+  },
+  "B2/lowo/3class/seg11_only": {
+   "majority": {
+    "mean_well_bal_acc": 0.333,
+    "wells_scored": 11,
+    "pooled_bal_acc": 0.333,
+    "pooled_recall": {
+     "carbonate": 1.0,
+     "sandstone": 0.0,
+     "shale": 0.0
+    },
+    "per_well": {
+     "ALEXANDER D": 0.333,
+     "CHURCHMAN BIBLE": 0.333,
+     "CRAWFORD": 0.333,
+     "CROSS H CATTLE": 0.333,
+     "KIMZEY A": 0.333,
+     "LUKE G U": 0.333,
+     "NEWBY": 0.333,
+     "NOLAN": 0.333,
+     "SHANKLE": 0.333,
+     "SHRIMPLIN": 0.333,
+     "STUART": 0.333
+    }
+   },
+   "gr_cutoff": {
+    "mean_well_bal_acc": 0.529,
+    "wells_scored": 11,
+    "pooled_bal_acc": 0.541,
+    "pooled_recall": {
+     "carbonate": 0.666,
+     "sandstone": 0.75,
+     "shale": 0.207
+    },
+    "per_well": {
+     "ALEXANDER D": 0.528,
+     "CHURCHMAN BIBLE": 0.529,
+     "CRAWFORD": 0.579,
+     "CROSS H CATTLE": 0.368,
+     "KIMZEY A": 0.558,
+     "LUKE G U": 0.482,
+     "NEWBY": 0.557,
+     "NOLAN": 0.605,
+     "SHANKLE": 0.438,
+     "SHRIMPLIN": 0.576,
+     "STUART": 0.597
+    }
+   },
+   "physics_rule": {
+    "mean_well_bal_acc": 0.502,
+    "wells_scored": 11,
+    "pooled_bal_acc": 0.502,
+    "pooled_recall": {
+     "carbonate": 0.616,
+     "sandstone": 0.001,
+     "shale": 0.888
+    },
+    "per_well": {
+     "ALEXANDER D": 0.53,
+     "CHURCHMAN BIBLE": 0.514,
+     "CRAWFORD": 0.494,
+     "CROSS H CATTLE": 0.457,
+     "KIMZEY A": 0.486,
+     "LUKE G U": 0.54,
+     "NEWBY": 0.532,
+     "NOLAN": 0.47,
+     "SHANKLE": 0.505,
+     "SHRIMPLIN": 0.506,
+     "STUART": 0.488
+    }
+   },
+   "M1": {
+    "mean_well_bal_acc": 0.675,
+    "wells_scored": 11,
+    "pooled_bal_acc": 0.689,
+    "pooled_recall": {
+     "carbonate": 0.822,
+     "sandstone": 0.846,
+     "shale": 0.399
+    },
+    "per_well": {
+     "ALEXANDER D": 0.662,
+     "CHURCHMAN BIBLE": 0.615,
+     "CRAWFORD": 0.608,
+     "CROSS H CATTLE": 0.556,
+     "KIMZEY A": 0.577,
+     "LUKE G U": 0.733,
+     "NEWBY": 0.741,
+     "NOLAN": 0.669,
+     "SHANKLE": 0.663,
+     "SHRIMPLIN": 0.79,
+     "STUART": 0.816
+    }
+   },
+   "M2": {
+    "mean_well_bal_acc": 0.689,
+    "wells_scored": 11,
+    "pooled_bal_acc": 0.705,
+    "pooled_recall": {
+     "carbonate": 0.873,
+     "sandstone": 0.881,
+     "shale": 0.36
+    },
+    "per_well": {
+     "ALEXANDER D": 0.684,
+     "CHURCHMAN BIBLE": 0.702,
+     "CRAWFORD": 0.615,
+     "CROSS H CATTLE": 0.618,
+     "KIMZEY A": 0.636,
+     "LUKE G U": 0.761,
+     "NEWBY": 0.698,
+     "NOLAN": 0.64,
+     "SHANKLE": 0.711,
+     "SHRIMPLIN": 0.642,
+     "STUART": 0.874
+    }
+   }
+  },
+  "B2/lowo/shale_vs_non": {
+   "majority": {
+    "mean_well_bal_acc": 0.5,
+    "wells_scored": 17,
+    "pooled_bal_acc": 0.5,
+    "pooled_recall": {
+     "non_shale": 1.0,
+     "shale": 0.0
+    },
+    "per_well": {
+     "ALEXANDER D": 0.5,
+     "CHURCHMAN BIBLE": 0.5,
+     "CRAWFORD": 0.5,
+     "CROSS H CATTLE": 0.5,
+     "KIMZEY A": 0.5,
+     "LUKE G U": 0.5,
+     "NEWBY": 0.5,
+     "NOLAN": 0.5,
+     "SHANKLE": 0.5,
+     "SHRIMPLIN": 0.5,
+     "STUART": 0.5,
+     "1003239042": 0.5,
+     "1003239145": 0.5,
+     "1006077594": 0.5,
+     "1006095820": 0.5,
+     "1006096557": 0.5,
+     "1006157213": 0.5
+    }
+   },
+   "gr_cutoff": {
+    "mean_well_bal_acc": 0.615,
+    "wells_scored": 17,
+    "pooled_bal_acc": 0.603,
+    "pooled_recall": {
+     "non_shale": 0.357,
+     "shale": 0.85
+    },
+    "per_well": {
+     "ALEXANDER D": 0.654,
+     "CHURCHMAN BIBLE": 0.692,
+     "CRAWFORD": 0.669,
+     "CROSS H CATTLE": 0.562,
+     "KIMZEY A": 0.604,
+     "LUKE G U": 0.634,
+     "NEWBY": 0.665,
+     "NOLAN": 0.556,
+     "SHANKLE": 0.554,
+     "SHRIMPLIN": 0.607,
+     "STUART": 0.594,
+     "1003239042": 0.576,
+     "1003239145": 0.578,
+     "1006077594": 0.505,
+     "1006095820": 0.625,
+     "1006096557": 0.655,
+     "1006157213": 0.73
+    }
+   },
+   "physics_rule": {
+    "mean_well_bal_acc": 0.615,
+    "wells_scored": 17,
+    "pooled_bal_acc": 0.603,
+    "pooled_recall": {
+     "non_shale": 0.357,
+     "shale": 0.85
+    },
+    "per_well": {
+     "ALEXANDER D": 0.654,
+     "CHURCHMAN BIBLE": 0.692,
+     "CRAWFORD": 0.669,
+     "CROSS H CATTLE": 0.562,
+     "KIMZEY A": 0.604,
+     "LUKE G U": 0.634,
+     "NEWBY": 0.665,
+     "NOLAN": 0.556,
+     "SHANKLE": 0.554,
+     "SHRIMPLIN": 0.607,
+     "STUART": 0.594,
+     "1003239042": 0.576,
+     "1003239145": 0.578,
+     "1006077594": 0.505,
+     "1006095820": 0.625,
+     "1006096557": 0.655,
+     "1006157213": 0.73
+    }
+   },
+   "M1": {
+    "mean_well_bal_acc": 0.658,
+    "wells_scored": 17,
+    "pooled_bal_acc": 0.701,
+    "pooled_recall": {
+     "non_shale": 0.885,
+     "shale": 0.517
+    },
+    "per_well": {
+     "ALEXANDER D": 0.753,
+     "CHURCHMAN BIBLE": 0.599,
+     "CRAWFORD": 0.643,
+     "CROSS H CATTLE": 0.69,
+     "KIMZEY A": 0.739,
+     "LUKE G U": 0.738,
+     "NEWBY": 0.761,
+     "NOLAN": 0.637,
+     "SHANKLE": 0.702,
+     "SHRIMPLIN": 0.766,
+     "STUART": 0.899,
+     "1003239042": 0.592,
+     "1003239145": 0.545,
+     "1006077594": 0.54,
+     "1006095820": 0.482,
+     "1006096557": 0.607,
+     "1006157213": 0.5
+    }
+   },
+   "M2": {
+    "mean_well_bal_acc": 0.649,
+    "wells_scored": 17,
+    "pooled_bal_acc": 0.685,
+    "pooled_recall": {
+     "non_shale": 0.94,
+     "shale": 0.429
+    },
+    "per_well": {
+     "ALEXANDER D": 0.738,
+     "CHURCHMAN BIBLE": 0.821,
+     "CRAWFORD": 0.625,
+     "CROSS H CATTLE": 0.782,
+     "KIMZEY A": 0.728,
+     "LUKE G U": 0.744,
+     "NEWBY": 0.675,
+     "NOLAN": 0.668,
+     "SHANKLE": 0.755,
+     "SHRIMPLIN": 0.498,
+     "STUART": 0.872,
+     "1003239042": 0.607,
+     "1003239145": 0.495,
+     "1006077594": 0.548,
+     "1006095820": 0.485,
+     "1006096557": 0.5,
+     "1006157213": 0.5
+    }
+   }
+  },
+  "B2/lowo/shale_vs_non/new6_only": {
+   "majority": {
+    "mean_well_bal_acc": 0.5,
+    "wells_scored": 6,
+    "pooled_bal_acc": 0.5,
+    "pooled_recall": {
+     "non_shale": 1.0,
+     "shale": 0.0
+    },
+    "per_well": {
+     "1003239042": 0.5,
+     "1003239145": 0.5,
+     "1006077594": 0.5,
+     "1006095820": 0.5,
+     "1006096557": 0.5,
+     "1006157213": 0.5
+    }
+   },
+   "gr_cutoff": {
+    "mean_well_bal_acc": 0.612,
+    "wells_scored": 6,
+    "pooled_bal_acc": 0.587,
+    "pooled_recall": {
+     "non_shale": 0.451,
+     "shale": 0.722
+    },
+    "per_well": {
+     "1003239042": 0.576,
+     "1003239145": 0.578,
+     "1006077594": 0.505,
+     "1006095820": 0.625,
+     "1006096557": 0.655,
+     "1006157213": 0.73
+    }
+   },
+   "physics_rule": {
+    "mean_well_bal_acc": 0.612,
+    "wells_scored": 6,
+    "pooled_bal_acc": 0.587,
+    "pooled_recall": {
+     "non_shale": 0.451,
+     "shale": 0.722
+    },
+    "per_well": {
+     "1003239042": 0.576,
+     "1003239145": 0.578,
+     "1006077594": 0.505,
+     "1006095820": 0.625,
+     "1006096557": 0.655,
+     "1006157213": 0.73
+    }
+   },
+   "M1": {
+    "mean_well_bal_acc": 0.544,
+    "wells_scored": 6,
+    "pooled_bal_acc": 0.568,
+    "pooled_recall": {
+     "non_shale": 0.868,
+     "shale": 0.269
+    },
+    "per_well": {
+     "1003239042": 0.592,
+     "1003239145": 0.545,
+     "1006077594": 0.54,
+     "1006095820": 0.482,
+     "1006096557": 0.607,
+     "1006157213": 0.5
+    }
+   },
+   "M2": {
+    "mean_well_bal_acc": 0.523,
+    "wells_scored": 6,
+    "pooled_bal_acc": 0.552,
+    "pooled_recall": {
+     "non_shale": 0.91,
+     "shale": 0.194
+    },
+    "per_well": {
+     "1003239042": 0.607,
+     "1003239145": 0.495,
+     "1006077594": 0.548,
+     "1006095820": 0.485,
+     "1006096557": 0.5,
+     "1006157213": 0.5
+    }
+   }
+  },
+  "B2/lowo/shale_vs_non/seg11_only": {
+   "majority": {
+    "mean_well_bal_acc": 0.5,
+    "wells_scored": 11,
+    "pooled_bal_acc": 0.5,
+    "pooled_recall": {
+     "non_shale": 1.0,
+     "shale": 0.0
+    },
+    "per_well": {
+     "ALEXANDER D": 0.5,
+     "CHURCHMAN BIBLE": 0.5,
+     "CRAWFORD": 0.5,
+     "CROSS H CATTLE": 0.5,
+     "KIMZEY A": 0.5,
+     "LUKE G U": 0.5,
+     "NEWBY": 0.5,
+     "NOLAN": 0.5,
+     "SHANKLE": 0.5,
+     "SHRIMPLIN": 0.5,
+     "STUART": 0.5
+    }
+   },
+   "gr_cutoff": {
+    "mean_well_bal_acc": 0.617,
+    "wells_scored": 11,
+    "pooled_bal_acc": 0.609,
+    "pooled_recall": {
+     "non_shale": 0.33,
+     "shale": 0.888
+    },
+    "per_well": {
+     "ALEXANDER D": 0.654,
+     "CHURCHMAN BIBLE": 0.692,
+     "CRAWFORD": 0.669,
+     "CROSS H CATTLE": 0.562,
+     "KIMZEY A": 0.604,
+     "LUKE G U": 0.634,
+     "NEWBY": 0.665,
+     "NOLAN": 0.556,
+     "SHANKLE": 0.554,
+     "SHRIMPLIN": 0.607,
+     "STUART": 0.594
+    }
+   },
+   "physics_rule": {
+    "mean_well_bal_acc": 0.617,
+    "wells_scored": 11,
+    "pooled_bal_acc": 0.609,
+    "pooled_recall": {
+     "non_shale": 0.33,
+     "shale": 0.888
+    },
+    "per_well": {
+     "ALEXANDER D": 0.654,
+     "CHURCHMAN BIBLE": 0.692,
+     "CRAWFORD": 0.669,
+     "CROSS H CATTLE": 0.562,
+     "KIMZEY A": 0.604,
+     "LUKE G U": 0.634,
+     "NEWBY": 0.665,
+     "NOLAN": 0.556,
+     "SHANKLE": 0.554,
+     "SHRIMPLIN": 0.607,
+     "STUART": 0.594
+    }
+   },
+   "M1": {
+    "mean_well_bal_acc": 0.721,
+    "wells_scored": 11,
+    "pooled_bal_acc": 0.741,
+    "pooled_recall": {
+     "non_shale": 0.889,
+     "shale": 0.592
+    },
+    "per_well": {
+     "ALEXANDER D": 0.753,
+     "CHURCHMAN BIBLE": 0.599,
+     "CRAWFORD": 0.643,
+     "CROSS H CATTLE": 0.69,
+     "KIMZEY A": 0.739,
+     "LUKE G U": 0.738,
+     "NEWBY": 0.761,
+     "NOLAN": 0.637,
+     "SHANKLE": 0.702,
+     "SHRIMPLIN": 0.766,
+     "STUART": 0.899
+    }
+   },
+   "M2": {
+    "mean_well_bal_acc": 0.719,
+    "wells_scored": 11,
+    "pooled_bal_acc": 0.724,
+    "pooled_recall": {
+     "non_shale": 0.949,
+     "shale": 0.5
+    },
+    "per_well": {
+     "ALEXANDER D": 0.738,
+     "CHURCHMAN BIBLE": 0.821,
+     "CRAWFORD": 0.625,
+     "CROSS H CATTLE": 0.782,
+     "KIMZEY A": 0.728,
+     "LUKE G U": 0.744,
+     "NEWBY": 0.675,
+     "NOLAN": 0.668,
+     "SHANKLE": 0.755,
+     "SHRIMPLIN": 0.498,
+     "STUART": 0.872
+    }
+   }
+  },
+  "headline_value": 0.59,
+  "posthoc_not_honest_clastic_vs_carbonate": {
+   "note": "chosen after seeing round-2 results (shale recall ~0.12); not pre-registered",
+   "majority": {
+    "all17": 0.5,
+    "new6": 0.5,
+    "new6_pooled": 0.5
+   },
+   "gr_cutoff": {
+    "all17": 0.787,
+    "new6": 0.767,
+    "new6_pooled": 0.759
+   },
+   "physics_rule": {
+    "all17": 0.213,
+    "new6": 0.233,
+    "new6_pooled": 0.241
+   },
+   "M1": {
+    "all17": 0.844,
+    "new6": 0.801,
+    "new6_pooled": 0.819
+   },
+   "M2": {
+    "all17": 0.861,
+    "new6": 0.823,
+    "new6_pooled": 0.835
+   }
+  }
+ }
 }

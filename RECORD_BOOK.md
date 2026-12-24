@@ -381,3 +381,13 @@ Settings fixed before scoring (modules/fluid/kgs.py FOLLOW-UP block). Area hold-
   - 4 logs, linear: 0.48 / 57% / -0.06
   - 4 logs, random forest: 0.40 / 66% / 0.25
 - Verdict: real but modest skill in unseen holes; beats the simple baselines. Small dataset (8 holes); not yet product-grade.
+
+## 2026-12-24 — Fluid: rock type from logs scored on CORE-described lithology (KGS DPA + SEG, 17 wells)
+- Data: KGS Digital Petroleum Atlas core pages (core_analysis_wells.xlsx, 146 wells). 24 carry text core lithofacies (Hugoton project); 12 of those also have log LAS (6 are SEG-contest holes, 6 are new: 4 Kansas, 2 Oklahoma Panhandle). Plus the 11 SEG 2016 core wells. Rejected: AGS SPE 006 McMurray "INTELLOG" lithology (comes from log analysis, so circular), 26 DPA wells with numeric codes that have no key, and handwritten KGS core-description PDFs.
+- Labels: carbonate / sandstone-siltstone / marine siltstone-shale. DPA and SEG labels agree on 97% of shared depths.
+- Protocol was fixed in code before scoring (modules/fluid/core_lith.py PROTOCOL block). Leave-one-well-out, HGB with the kgs.py settings (never tuned), compared with a gamma cutoff and chance (0.33).
+- Round 1 headline (pre-registered): 12 DPA wells, depths as listed: **0.50** per-well balanced accuracy (gamma 0.48). After scoring, a label-blind GR-match check showed the depths were misaligned: the KGS "Corr" shift must be applied to raw LAS. The sensitivity arm that applies Corr scores 0.62 (gamma 0.49).
+- Round 2 (protocol fixed before running): SEG 11 + 6 new wells with Corr applied. On the **6 new wells: 0.59** (gamma 0.48). All 17 wells: 0.65 (gamma 0.51). Adding the Kansas tops proxy to training: 0.52 (round 1 alignment).
+- Post-hoc, not honest: clastic vs carbonate on the 6 new wells scores 0.82 (gamma 0.77).
+- Verdict: 0.80 not reached for 3 classes. Marine shale recall is about 0.12: the class is rare (466 samples) and has the same GR as the nonmarine siltstone. Next step: digital logs for the 11 DPA core wells that only have raster logs, or the key to the 26 numeric-code wells.
+- Notes: modules/fluid/CORE_LITH_NOTES.md · results: modules/fluid/results_core_lith.json

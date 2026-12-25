@@ -4,7 +4,7 @@ Code: `modules/leak/embed_xsite.py`. Numbers: `modules/leak/results_embed_xsite.
 
 ## Short answer
 
-**No honest zero-shot row reaches 0.80.** Pretrained embeddings are the first thing that moves pipe-leak
+**No honest zero-shot row on a new SITE reaches 0.80** (BJTU event type on unseen days of the same fibre touches 0.80; section 4). Pretrained embeddings are the first thing that moves pipe-leak
 zero-shot off the coin flip: the AudioSet sound model PANNs CNN14 gives a mean AUC of **0.61** on a new water
 network with the pre-registered arm (0.64 with the simpler pooled-scaling arm), against **0.46-0.49** for our hand
 features on the same windows. Hong Kong and Dongguan reach 0.70-0.78 zero-shot. The two lab rigs (testbed,
@@ -15,7 +15,8 @@ With a short labelled calibration at the new site (k = 20 recordings per class),
 pipe AUC of **0.86** (hand features 0.85); it is better in Hong Kong (0.81 with the prototype head, 0.77 with a
 logistic head, against 0.72-0.78) and on the testbed (0.86 against 0.84), and slightly worse in Dongguan
 (0.89 against 0.94). DAS few-shot does not improve (Chronos 0.72 against hand 0.72; Granada still about 0.55).
-BJTU event type: see section 4.
+BJTU event type on unseen days improves the most: 0.79 with no labels (0.80 with unlabelled scaling of the new
+days; old 0.77) and **0.92** with 20 labelled examples per class (old 0.86).
 
 ## Models used (free, open weights, CPU only)
 
@@ -136,13 +137,36 @@ logistic regression on the shots, with the prototype as a fallback when fewer th
 
 ## 4. BJTU event type on unseen days (accuracy; chance 0.19)
 
-BJTU_PLACEHOLDER
+15,418 one-second files (12 positions each), 6 classes, date-grouped 3-fold (the same folds as before: 7 test days
+per fold, 4,760-5,561 files). PANNs CNN14 on the three positions around the loudest one (chosen without labels),
+samples taken as 10 kHz (the rate is not stated with the files) and resampled to 16 kHz. Head: standardise, PCA to
+256, multinomial logistic regression.
+
+| features | unseen days, no labels | unseen days, unlabelled day-pool scaling | few-shot k=5 / 10 / 20 (training days + shots) | k=20 target only | k=20 prototype |
+|---|---|---|---|---|---|
+| hand v2/v3, gradient boosting (old) | 0.76 (self-training 0.77) | per-day z 0.32 (different arm) | 0.83 / 0.84 / 0.86 | - | - |
+| **PANNs CNN14** | **0.79** | **0.80** | 0.84 / 0.86 / 0.88 | **0.92** (k=5: 0.84, k=10: 0.89) | 0.85 |
+
+Macro recall: 0.79 / 0.80 (old 0.75). Hardest class: shake (recall 0.57-0.58); background, knock and water are
+0.79-0.96. Few-shot shots and scored windows come from different recordings of the held-out days (30 draws).
+
+Two caveats. (1) Both zero-shot arms were pre-registered but **no primary was named between them**, so the 0.80
+is the better of two; the stricter "no use of the new days at all" score is 0.79. (2) BJTU is one fibre in one
+place; "unseen days" is not "unseen site". Still, this is the clearest gain in the study: a general sound model,
+never trained on fibre data, beats our hand-built event features on new days (0.79 vs 0.76) and, with 20 labelled
+examples per class from those days, reaches 0.92 (old best 0.86).
+
+The campus event-type row (0.29 macro recall) was **not** re-tested here: its long-window data are 250 Hz
+21-channel arrays only for campus, and there is no second site to transfer from or to.
 
 ## Honest verdict
 
-* Rows that reach 0.80 honestly: only **few-shot** rows, exactly as before (pipe mean 0.86 with AST and 20
-  labelled recordings per class; Dongguan, Sheffield (optimistic) and campus DAS individually; Hong Kong now 0.81
-  with the AST prototype head, an upper bound). **No zero-shot row reaches 0.80.**
+* **No new-SITE zero-shot row reaches 0.80.** The only label-free row at 0.80 is BJTU event type on unseen
+  **days** of the same fibre: 0.80 with unlabelled day-pool scaling, 0.79 without (better of two pre-registered
+  arms; old 0.77).
+* Few-shot rows at or above 0.80: pipe mean 0.86 (AST, 20 labelled recordings per class; Dongguan, testbed k=20
+  and Sheffield individually, the last two optimistic); Hong Kong 0.81 (AST prototype, an upper bound because of
+  the recorder confound); campus DAS 0.89; BJTU unseen days 0.92 (PANNs, target only, k=20).
 * Best zero-shot improvement: pipe leak, new network, 0.49 -> **0.61** (pre-registered PANNs B1; 0.64 with arm A).
   Real, but a 0.61 detector is not usable without calibration.
 * DAS vehicle zero-shot stays at 0.55; DAS vehicle few-shot stays at 0.72.

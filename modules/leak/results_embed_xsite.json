@@ -1823,5 +1823,133 @@
    }
   },
   "minutes": 31.9
+ },
+ "bjtu": {
+  "n_files": 15418,
+  "folds": [
+   {
+    "test_days": [
+     "220111",
+     "220113",
+     "220116",
+     "220121",
+     "220429",
+     "220518",
+     "220519"
+    ],
+    "n_test": 5561
+   },
+   {
+    "test_days": [
+     "220104",
+     "220112",
+     "220115",
+     "220118",
+     "220415",
+     "220428",
+     "220517"
+    ],
+    "n_test": 5097
+   },
+   {
+    "test_days": [
+     "220110",
+     "220117",
+     "220122",
+     "220402",
+     "220414",
+     "220418",
+     "220509"
+    ],
+    "n_test": 4760
+   }
+  ],
+  "held_out_days": {
+   "zero_shot": {
+    "accuracy": 0.7873,
+    "macro_recall": 0.7869,
+    "per_class_recall": {
+     "background": 0.944,
+     "dig": 0.748,
+     "knock": 0.886,
+     "shake": 0.567,
+     "walk": 0.708,
+     "water": 0.869
+    }
+   },
+   "unseen_day_scaling": {
+    "accuracy": 0.8005,
+    "macro_recall": 0.8009,
+    "per_class_recall": {
+     "background": 0.88,
+     "dig": 0.795,
+     "knock": 0.96,
+     "shake": 0.58,
+     "walk": 0.805,
+     "water": 0.785
+    }
+   }
+  },
+  "chance_majority": 0.191,
+  "few_shot": {
+   "k=5": {
+    "train_plus_shots": {
+     "mean": 0.837,
+     "sd": 0.0773
+    },
+    "prototype": {
+     "mean": 0.8056,
+     "sd": 0.0414
+    },
+    "target_only": {
+     "mean": 0.8404,
+     "sd": 0.0385
+    },
+    "zero_shot_same_half": {
+     "mean": 0.7894,
+     "sd": 0.1272
+    },
+    "draws": 30
+   },
+   "k=10": {
+    "train_plus_shots": {
+     "mean": 0.8587,
+     "sd": 0.0485
+    },
+    "prototype": {
+     "mean": 0.8297,
+     "sd": 0.0409
+    },
+    "target_only": {
+     "mean": 0.8861,
+     "sd": 0.0266
+    },
+    "zero_shot_same_half": {
+     "mean": 0.7829,
+     "sd": 0.1277
+    },
+    "draws": 30
+   },
+   "k=20": {
+    "train_plus_shots": {
+     "mean": 0.8826,
+     "sd": 0.0399
+    },
+    "prototype": {
+     "mean": 0.8547,
+     "sd": 0.0273
+    },
+    "target_only": {
+     "mean": 0.9238,
+     "sd": 0.0249
+    },
+    "zero_shot_same_half": {
+     "mean": 0.7861,
+     "sd": 0.1391
+    },
+    "draws": 30
+   }
+  },
+  "minutes": 31.5
  }
 }

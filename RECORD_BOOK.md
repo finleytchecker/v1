@@ -391,3 +391,13 @@ Settings fixed before scoring (modules/fluid/kgs.py FOLLOW-UP block). Area hold-
 - Post-hoc, not honest: clastic vs carbonate on the 6 new wells scores 0.82 (gamma 0.77).
 - Verdict: 0.80 not reached for 3 classes. Marine shale recall is about 0.12: the class is rare (466 samples) and has the same GR as the nonmarine siltstone. Next step: digital logs for the 11 DPA core wells that only have raster logs, or the key to the 26 numeric-code wells.
 - Notes: modules/fluid/CORE_LITH_NOTES.md · results: modules/fluid/results_core_lith.json
+
+## 2026-12-25 — Leak + fibre: pretrained audio / time-series / image embeddings on new sites
+- Idea: replace hand-made spectral features (which flip meaning between sites) with free pretrained embeddings: PANNs CNN14 and AST (AudioSet sound models), Chronos-Bolt (time-series model), ResNet-18 (ImageNet) on the DAS space-time patch. CPU only, open weights.
+- Protocol fixed in code before any held-out score (commit ed86f6b). Same windows, splits and random draws as pipe_transfer.py and das_xsite_v2.py; the hand features re-run through the same code reproduce the old numbers exactly.
+- Pipe leak, new network, zero-shot (mean AUC of HK / Dongguan / testbed / Sheffield): hand 0.49 → **PANNs 0.61** (pre-registered arm; HK 0.70, Dongguan 0.71, testbed 0.57, Sheffield 0.45); 0.64 with pooled scaling (HK 0.76, Dongguan 0.78). AST 0.47-0.52.
+- Pipe few-shot k=20 per class (target only): hand 0.85 → **AST 0.86** (HK 0.77, Dongguan 0.89, testbed 0.86 / honest k=10 0.78, Sheffield 0.91 optimistic). AST prototype head: **HK 0.81** (old 0.72; upper bound, recorder confound).
+- DAS vehicle, new city: zero-shot best 0.55 (Chronos = hand); k=20 best 0.72 (Chronos = hand; Granada stays ~0.55). Image and "play as audio" arms worse.
+- BJTU event type, unseen days: PANNs **0.79** no labels / **0.80** with unlabelled scaling of the new days (old 0.77; no primary named between the two arms); k=20 target only **0.92** (old 0.86).
+- Verdict: no new-site zero-shot row reaches 0.80. Real gains: pipe zero-shot off the coin flip (0.61), HK few-shot 0.81, BJTU 0.79-0.80 / 0.92. Next step: paired before/after-repair field recordings from several utilities to train a head on the PANNs/AST embeddings (the zero-shot lift is only on the two field networks).
+- Notes: modules/leak/EMBED_XSITE_NOTES.md · results: modules/leak/results_embed_xsite.json · code: modules/leak/embed_xsite.py

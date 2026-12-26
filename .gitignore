@@ -22,3 +22,7 @@ outreach/sent_log.csv
 outreach/replies.md
 outreach/do_not_contact.txt
 outreach/batch*_send.json
+
+# Test vault: encrypted hold-out answers and quarantined runs stay on this machine
+data/vault/
+vault/quarantine/
